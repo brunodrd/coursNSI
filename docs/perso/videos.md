@@ -8,4 +8,6 @@ Liens consultés et appréciés
 * [Chaine de l'EPFL](https://www.youtube.com/c/Wandida)
 * [Chaine LearnLinuxtv](https://www.youtube.com/c/LearnLinuxtv)
 * [Chaine de Derek Molloy](https://www.youtube.com/c/DerekMolloyatDCU)
+* [PyCon 2014](https://www.youtube.com/watch?app=desktop&v=EBRMq2Ioxsc) ... le créateur *himself* ; à 44:29 la programmation fonctionnelle est évoquée
+* [Programmation dynamique - Erick Demaine MIT](https://www.youtube.com/watch?v=OQ5jsbhAv_M)
 

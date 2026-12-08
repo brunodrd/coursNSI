@@ -1,6 +1,10 @@
 TP SQL
 ======
 
+Retrouvez ce TP sur Capytale:  
+
+![TP1](img/tp1.png)
+
 ## Requêtes simples, sans jointure
 
 Soit la base de données de `Livres` disponible sur [le serveur du professeur](http://172.19.20.46:8088) et déjà étudiée.  

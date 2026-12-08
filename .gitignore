@@ -1,5 +1,21 @@
+# --- Déjà présent ---
 site/
 __pycache__
 nsiboisdo
 git_repair.txt
 
+# --- Archives, sauvegardes et brouillons ---
+site.tar.xz
+*.tar.xz
+*.bak
+*.old
+*.1
+*.autosave.ipe
+.ipynb_checkpoints/
+.python-version
+cinder-1.2.0/
+
+# --- Corrigés : jamais dans le dépôt public ---
+# (les *_corr.py de docs/scripts/ ne sont pas concernés : le site en a besoin)
+*corrige*
+*Corrige*

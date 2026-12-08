@@ -1,9 +1,9 @@
-Le TAD dictionnaire ou tableau associatif
-=================================
+Le TAD dictionnaire 
+=================
 
 ## Description
 
-Un dictionnaire ou tableau associatif peut être vu comme la généralisation du tableau vu en 1re, où son index n'est plus forcément un entier naturel.  
+Un dictionnaire (*ou tableau associatif*) peut être vu comme la généralisation du tableau vu en 1re, où son index n'est plus forcément un entier naturel.  
 
 <figure>
 <img src="img/tableau_associatif.png" alt="tab_associatif" />
@@ -42,7 +42,7 @@ On peut remarquer que deux clés peuvent conduire à un même index. Cet événe
 
 ### Exemple (peu efficace)
 
-On utilise une fonction de hachage qui transforme une clé de type chaîne de caractères en entier, à partir de leur code ascii . Voir cet exemple d'implémentation [sur Capytale](https://capytale2.ac-paris.fr/web/c/8ea4-843279)
+On utilise une fonction de hachage qui transforme une clé de type chaîne de caractères en entier, à partir de leur code ascii . Voir cet exemple d'implémentation [sur Capytale](https://capytale2.ac-paris.fr/web/c/3918-2201834)
 
 ## Recherche d'une valeur: comparaison liste / dictionnaire
 
@@ -60,10 +60,15 @@ Dans le cas du dictionnaire, tout va dépendre de la qualité de la fonction de 
 
 Un bon choix peut conduire à des recherches en temps constant (ou $\mathcal{O}(1)$).
 
-Voici un résumé des performances de ces deux types de données ([disponible sur la page wikipedia en anglais](https://en.wikipedia.org/wiki/Associative_array) consacrée aux tableaux associatifs).
+Voici un résumé des performances de ces deux types de données ([disponible sur la page wikipedia en anglais](https://en.wikipedia.org/wiki/Associative_array) consacrée aux tableaux associatifs). Attention c'est l'implémentation avec des tables hachages qui est privilégiée.
 
 |              | Recherche        |                  | Insertion        |                  |
 |--------------|------------------|------------------|------------------|------------------|
 |              | En moyenne       | Pire des cas     | En moyenne       | Pire des cas     |
 | Dictionnaire | $\mathcal{O}(1)$ | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | $\mathcal{O}(n)$ |
 | Liste        | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | $\mathcal{O}(1)$ |
+
+
+```python
+
+```

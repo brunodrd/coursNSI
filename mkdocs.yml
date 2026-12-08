@@ -1,15 +1,17 @@
 site_name: NSI
-site_description: "Support de cours activité TP en spé NSI"
+site_description: "Support de cours, activités et TP en Spécialité NSI & Physique"
 site_author: "Bruno DARID"
 copyright: "CC-BY-NC-SA 4.0"
 docs_dir: docs
 
 theme:
     name: material
-    custom_dir: overrides
     custom_dir: my_theme_customizations/
     font: false
-    language: fr                    # français
+    language: fr                    # Français
+    icon:
+        admonition:
+            question: material/file-document-alert
     palette:                        # Palettes de couleurs jour/nuit
       - media: "(prefers-color-scheme: light)"
         scheme: default
@@ -28,133 +30,203 @@ theme:
     features:
         - navigation.instant
         - navigation.tabs
-        - navigation.expand
+        - navigation.tabs.sticky
+        # - navigation.expand
         - navigation.top
+        - navigation.tracking
+        - navigation.path            # Fil d'Ariane (Ex: Home > NSI1 > Systèmes d'exploitation)
+        - content.code.copy          # Bouton de copie sur les blocs de code Python
         - toc.integrate
         - header.autohide
+
 nav:
-    - "Home": index.md    
+    - "Home": index.md
+    - "Fil d'actu / Blog": blog/index.md   # <--- Ajout de la section Blog   
+    - "Officiel": bo.md
     - "NSI1":
-        - "Seq.1 Intoduction à la programmation":
-            - "ACTIVITE 1": NSI1/S1/S1A1.md
-            - "ACTIVITE 2": NSI1/S1/S1A2.md
-            - "COURS 1": NSI1/S1/S1C1.md
-            - "COURS 2": NSI1/S1/S1C2.md
-            - "EXERCICES 1": NSI1/S1/S1E1.md
-            - "TP 1": NSI1/S1/TP01.pdf
-        - "Seq.2 Systèmes d'exploitation":
-            - "ACTIVITÉ 1": NSI1/S2/S2A1.md
-            - "ACTIVITÉ 2": NSI1/S2/S2A2.md
-            - "ACTIVITÉ 3": NSI1/S2/S2A3.md
-            - "ACTIVITÉ 4": NSI1/S2/S2A4.md
-            - "COURS": NSI1/S2/S2C1.md
-            - "EXERCICES 1": NSI1/S2/S2E1.md
-        - "Seq.3 Codage des nombres":
-            - "ACTIVITE 1": NSI1/S3/S3A1.md
-            - "ACTIVITE 2": NSI1/S3/S3A2.md
-            - "COURS 1": NSI1/S3/S3C1.md
-            - "COURS 2": NSI1/S3/S3C2.md
-            - "COURS 3": NSI1/S3/S3C3.md
-            - "TP 1": NSI1/S3/TP1S3.md
-            - "Annexe TP1": NSI1/S3/Annexe_TP.md
-            - "EXERCICES E1": NSI1/S3/S3E1.md
-            - "EXERCICES E2": NSI1/S3/doc/Exercices_codage_nombre.pdf
-            - "En Résumé": NSI1/S3/S3R1.md
-        - "Seq.4 Au coeur de l'ordinateur":
-            - "COURS 1": NSI1/S4/S4C1.md
-            - "COURS 2": NSI1/S4/S4C2.md
-            - "ACTIVITE 1": NSI1/S4/S4A1.md
-            - "ACTIVITE 2": NSI1/S4/S4A2.md
-            - "TP 1": NSI1/S4/S4TP1.md
-            - "Exercices": NSI1/S4/S4E1.md
-            - "En résumé": NSI1/S4/S4R1.md
-        - "Seq. 5 Représentation de données":
-            - "COURS 1": NSI1/S5/S5C1.md
-            - "COURS 2": NSI1/S5/S5C2.md
-            - "COURS 3": NSI1/S5/S5C3.md
-            - "COURS 3a": NSI1/S5/S5C3a.md
-            - "COURS 3b": NSI1/S5/S5C3b.md
-            - "ACTIVITE 1": NSI1/S5/S5A1.md
-            - "EXERCICES E1": NSI1/S5/S5E1.md
-            - "EXERCICES E2": NSI1/S5/S5E2.md
-            - "EXERCICES E3": NSI1/S5/S5E3.md
-            - "COURS 4": NSI1/S5/S5C4.md
-            - "COURS 5": NSI1/S5/S5C5.md
-            - "COURS 6": NSI1/S5/S5C6.md
-            - "EXERCICES E4": NSI1/S5/S5E4.md
-        - "Seq. 6 IHM sur le web":
+        - "Chap. I: Systèmes d'exploitation":
+            - "ACTIVITÉS":
+                - "ACTIVITÉ 1": NSI1/C1/C1A1.md
+                - "ACTIVITÉ 2": NSI1/C1/C1A2.md
+                - "ACTIVITÉ 3": NSI1/C1/C1A3.md
+                - "ACTIVITÉ 4": NSI1/C1/C1A4.md
+            - "COURS": NSI1/C1/C1C1.md
+            - "EXERCICES 1": NSI1/C1/C1E1.md
+            - "Évaluations": NSI1/C1/C1EV.md
+        - "Chap. II: Intoduction à la programmation":
+            - "ACTIVITÉS":
+                - "ACTIVITE 1": NSI1/C2/C2A1.md
+                - "ACTIVITE 2": NSI1/C2/C2A2.md
+            - "COURS":
+                - "COURS 1": NSI1/C2/C2C1.md
+                - "COURS 2": NSI1/C2/C2C2.md
+            - "EXERCICES 1": NSI1/C2/C2E1.md
+            - "TP 2 ASCII Art": NSI1/C2/C2TP2.md
+        - "Chap. III: Représentation des données":
+            - "📖 Cours 1 : écrire un entier naturel": NSI1/C3/C3C1.md
+            - "✏️ Exercices 1 : bases 2, 10 et 16": NSI1/C3/C3E1.md
+            - "📖 Cours 2 : coder un entier relatif": NSI1/C3/C3C2.md
+            - "✏️ Exercices 2 : complément à 2": NSI1/C3/C3E2.md
+            - "✏️ Problème : le bug de 2038": NSI1/C3/C3E4.md
+            - "🧪 TP -partie 1- : lire une image octet par octet": NSI1/C3/C3TP3a.md
+            - "🧪 TP -partie 2- : lire une image octet par octet": NSI1/C3/C3TP3b.md
+            - "📖 Cours 3 : coder un nombre réel": NSI1/C3/C3C3.md
+            - "✏️ Exercices 3 : flottants": NSI1/C3/C3E3a.md
+            - "✏️ Problème : le missile Patriot (1991)": NSI1/C3/C3E3.md
+            - "🧠 L'essentiel du chapitre": NSI1/C3/C3R1.md
+            - "📖 Cours 4 : coder un texte ASCII, ISO-8859-1, Unicode": NSI1/C3/C3C4.md
+            - "✏️ Exercices 4 : textes": NSI1/C3/C3E5.md
+        - "Chap. IV: Au coeur de l'ordinateur":
+            - "📖 COURS-ACTIVITÉ 1": NSI1/S4/C4C1.md
+            - "🧪 TP 1": NSI1/S4/C4TP1.md
+            - "✏️ Exercices 1": NSI1/S4/C4E1.md
+            - "📖 COURS 2": NSI1/S4/C4C2.md
+            - "🧪 TP 2": NSI1/S4/C4TP2.md 
+            - "✏️ Exercices 2": NSI1/S4/C4E2.md  
+        - "Chap. V: Types construits":
+            - "📖 COURS 1": NSI1/S5/C5C1.md
+            - "✏️ EXERCICES E1": NSI1/S5/C5E1.md
+            - "📖 COURS 2": NSI1/S5/C5C2.md                        
+            - "✏️ EXERCICES E2": NSI1/S5/C5E2.md
+            - "COURS 3": NSI1/S5/S5C4.md
+            - "COURS 4": NSI1/S5/S5C5.md
+            - "COURS 5": NSI1/S5/S5C6.md
+            - "EXERCICES E3": NSI1/S5/S5E4.md
+        - "Chap. VI: IHM sur le web":
             - "COURS 1": NSI1/S6/S6C1.md
             - "ACTIVITÉ 1": NSI1/S6/S6A1.md
             - "EXERCICES E2": NSI1/S6/S6E2.md
             - "COURS 2": NSI1/S6/S6C2.md
             - "COURS 3": NSI1/S6/S6C3.md
-        - "Séq. 7 Données tabulées":
-            - "COURS 1": NSI1/S7/S7C1.md
-            - "COURS 2": NSI1/S7/S7C2.md
-            - "EXERCICE 1": NSI1/S7/S7E1.md
-        - "Seq. 8 Algorithmique":
+        - "Chap. VII: Algorithmique":
             - "COURS 1": NSI1/S8/S8C1.md
-            - "COURS 2": NSI1/S8/S8C2.md           
+            - "COURS 2": NSI1/S8/S8C2.md
+            - "COURS 3": NSI1/S8/S8C3.md
+            - "COURS 4": NSI1/S8/S8C4.md
+            - "COURS 5: Algorithme glouton": NSI1/S8/S8C5.md
+            - "COURS 6: knn": NSI1/S8/S8C6.md
+            - "TP Iris de Fisher": NSI1/S8/correction_tp.md
+            - "Mini projet 1": NSI1/S8/pr3.md
+        - "Chap. VIII: Réseau":
+            - "COURS 1": NSI1/Reseau/c16c3.md
+            - "ACTIVITÉ 1": NSI1/Reseau/c16a.md
+            - "COURS 2": NSI1/Reseau/c17c2.md
+            - "ACTIVITÉ 2": NSI1/Reseau/c17a.md    
+            - "COURS 3": NSI1/Reseau/c18c2.md
+            - "ACTIVITÉ 3": NSI1/Reseau/c18a.md
+            - "ACTIVITÉ 4": NSI1/Reseau/c19a.md       
     - "NSITerm":
         - "Chap. I Récursivité":
-            - "Cours": NSITerm/LP2/C1C1.md
-            - "Exercices": NSITerm/LP2/C1E1.md
-            - "Vers le bac": NSITerm/LP2/C1TD1.md
-            - "Correction": NSITerm/LP2/C1TD1C.md
-        - "Chap. II Mise au point - Bugs":
-            - "Cours": NSITerm/LP2/C5C1.md
-            - "Exercices 1": NSITerm/LP2/C5E1.md
-            - "Exercices 2": NSITerm/LP2/C2E2.md
-        - "Chap. III Prog. modulaire":
-            - "TP": NSITerm/LP2/C3TP1.md
-            - "Actvité": NSITerm/LP2/C3A1.md
-#            - "Actvité 2": NSITerm/LP2/C4A2.md        
-        - "Chap. IV SDD1 Pile & File":
-            - "Cours": NSITerm/SD/C2C1.md
-            - "Exercices": NSITerm/SD/C2E1.md
-        - "Chap. V Vocabulaire POO":
-            - "Cours": NSITerm/SD/C3C1.md
-            - "Exercices 1": NSITerm/SD/C3E1.md
-            - "Exercices 2": NSITerm/SD/C3E2.md
-        - "Chap. VI Du TAD à la structure de donnée Liste":
-            - "Cours": NSITerm/SD/C6C1.md
-            - "Exercices": NSITerm/SD/C6E1.md
-        - "Chap. VI(b) Le TAD Dictionnaire":
-            - "Cours": NSITerm/SD/C6bC1.md
-        - "Chap. VII Gestion des ressources par un SE":
-            - "Cours": NSITerm/ARSE/C7C1.md
-            - "Exercices": NSITerm/ARSE/C7E1.md
-        - "Chap. VIII Base de données":
-            - "Activité de découverte": NSITerm/BDD/C8A1.md
-            - "Cours 1: Le modèle relationnel": NSITerm/BDD/C8C1.md
-            - "Cours 2: Structure des bases de données relationnelles": NSITerm/BDD/C8C2.md
-            - "Cours 3: Langage SQL": NSITerm/BDD/C8C3.md
-            - "TP 1": NSITerm/BDD/C8TP1.md
-            - "TP 2": NSITerm/BDD/C8TP2.md 
-            - "Exercices 1: Schémas relationnels": NSITerm/BDD/C8E1.md
-            - "Correction Ex. 1": NSITerm/BDD/CorC8.md
-            - "Correction TP1": NSITerm/BDD/C8TP1Cor.md
-            - "Correction TP2": NSITerm/BDD/C8TP2C.md
+            - "📖 Cours": NSITerm/LP2/C1C1.md
+            - "✏️ Exercices - Série 1": NSITerm/LP2/C1E1.md
+            - "✏️ Exercices - Série 2": NSITerm/LP2/C1E2.md
+            - "💻 TP Fractales": NSITerm/LP2/C1TP1.md 
+
+        - "Chap. II Mise au point & Bugs":
+            - "📖 Cours": NSITerm/LP2/C5C1.md
+            - "✏️ Exercices 1": NSITerm/LP2/C5E1.md
+            - "✏️ Exercices 2": NSITerm/LP2/C2E2.md
+
+        - "Chap. III Programmation modulaire":
+            - "📖 Activité": NSITerm/LP2/C3A1.md
+            - "💻 TP Modularité": NSITerm/LP2/C3TP1.md
+
+        - "Chap. IV Piles & Files":
+            - "📖 Cours": NSITerm/SD/C2C1.md
+            - "✏️ Exercices": NSITerm/SD/C2E1.md
+            - "💻 TP Piles et Files": NSITerm/SD/C4TP1.md
+
+        - "Chap. V Programmation Objet":
+            - "📖 Cours": NSITerm/SD/C3C1.md
+            - "✏️ Exercices - Série 1": NSITerm/SD/C3E1.md
+            - "✏️ Exercices - Série 2": NSITerm/SD/C3E2.md
+
+        - "Chap. VI Listes & Dictionnaires":
+            - "📖 Cours Listes": NSITerm/SD/C6C1.md
+            - "📖 Cours Dictionnaires": NSITerm/SD/C6C2b.md
+            - "✏️ Exercices Listes (Série 1)": NSITerm/SD/C6E1.md
+            - "✏️ Exercices Listes (Série 2)": NSITerm/SD/C6E2.md
+            - "✏️ Exercices Dictionnaires": NSITerm/SD/C6E3.md
+
+        - "Chap. VII Gestion des ressources (SE)":
+            - "📖 Cours Processus & Ressources": NSITerm/ARSE/C7C1.md
+            - "✏️ Exercices": NSITerm/ARSE/C7E1.md
+
+        - "Chap. VIII Bases de données & SQL":
+            - "📖 Activité de découverte": NSITerm/BDD/C8A1.md
+            - "📖 Cours 1: Modèle relationnel": NSITerm/BDD/C8C1.md
+            - "📖 Cours 2: BDD Relationnelles": NSITerm/BDD/C8C2.md
+            - "✏️ Exercices Schémas relationnels (série 1)": NSITerm/BDD/C8E1.md
+            - "📖 Cours 3: Langage SQL": NSITerm/BDD/C8C3.md
+            - "📖 Cours 4: Les SGBDR": NSITerm/BDD/C8C4.md            
+            - "✏️ Exercices Bases de données (Série 2) : vers le bac": NSITerm/BDD/C8E2.md
+            - "💻 TP 1 SQL": NSITerm/BDD/C8TP1.md
+            - "💻 TP 2 SQL": NSITerm/BDD/C8TP2.md
+            - "💻 TP 3 SQL": NSITerm/BDD/C8TP3.md
+
         - "Chap. IX Protocoles de routage":
-            - "Cours 1: Routage": NSITerm/ARSE/C9C1.md
-            - "Exercices 1": NSITerm/ARSE/c11e.md
-        - "Chap. X Algorithmique - diviser pour régner":
-            - "Cours 1: Paradigme diviser pour régner": NSITerm/ALGO/C10C1.md
-            - "TD 1: Un exemple d'application (difficile)": NSITerm/ALGO/C11TD1.md
-            - "TP 1: Préambule au tri fusion": NSITerm/ALGO/C10TP1.md
-            - "TP 2: Tourner R2D2": NSITerm/ALGO/C10TP2.md  
+            - "📖 Cours Routage RIP/OSPF": NSITerm/ARSE/C9C1.md
+            - "✏️ Exercices": NSITerm/ARSE/c11e.md
+
+        - "Chap. X Algorithmique avancée":
+            - "📖 Cours 1: Diviser pour régner": NSITerm/ALGO/C10C1.md
+            - "📖 Cours 2: Parcours de graphes": NSITerm/ALGO/C10C2.md
+            - "📖 Cours 3: Recherche textuelle (Boyer-Moore)": NSITerm/ALGO/C10C3.md
+            - "📖 Cours 4: Programmation dynamique": NSITerm/ALGO/C10C4.md
+            - "✏️ TD 1: Application complexe": NSITerm/ALGO/C11TD1.md
+            - "✏️ Exercices: Parcours de graphes": NSITerm/ALGO/C10E2.md
+            - "💻 TP 1: Tri fusion": NSITerm/ALGO/C10TP1.md
+            - "💻 TP 2: Tourner R2D2": NSITerm/ALGO/C10TP2.md
+            - "💻 TP 3: Labyrinthe": NSITerm/ALGO/C10TP3.md
+
         - "Chap. XI Arbres binaires":
-            - "Cours 1": NSITerm/SD/C11C1.md
-            - "Cours 2": NSITerm/SD/C11C2.md
-            - "Exercices 1": NSITerm/SD/C11E1.md
-        - "EP":
-            - "EP 26 janvier": NSITerm/EP/EP260123.md
+            - "📖 Cours 1: Structures arborescentes": NSITerm/SD/C11C1b.md
+            - "📖 Cours 2: ABR & Parcours": NSITerm/SD/C11C2.md
+            - "✏️ Exercices": NSITerm/SD/C11E1.md
+
+        - "Chap. XII Paradigmes de programmation":
+            - "📖 Cours: Impératif, Fonctionnel & Objet": NSITerm/LP2/C12C1.md
+            - "✏️ Exercices - Série 1": NSITerm/LP2/C12E2.md
+            - "✏️ Exercices - Série 2": NSITerm/LP2/C12E1.md
+
+        - "Chap. XIII Théorie des Graphes":
+            - "📖 Cours 1: Modélisation": NSITerm/SD/C13C1.md
+            - "✏️ Exercices": NSITerm/SD/C13E1b.md
+
+        - "Chap. XIV Sécurisation des données":
+            - "📖 Cours: Chiffrement & HTTPS": NSITerm/ARSE/C14C1.md
+            - "💻 TP 1: Analyse réseau (Bob & Alice)": NSITerm/ARSE/C14TP1.md
+
+        - "Chap. XV Systèmes sur puce (SoC)":
+            - "📖 Cours: Architecture SoC": NSITerm/ARSE/C15C1.md
+
+        - "Chap. XVI Calculabilité & Décidabilité":
+            - "📖 Cours: Halting Problem & Turing": NSITerm/ALGO/C16C1.md
+
+        - "📝 Évaluations & Sujets bac":
+            - "📄 DS 2 (09/10/2026)": NSITerm/EVAL/DS-2_NSI_2026.md
+            - "✅ DS 2 - Corrigé": NSITerm/EVAL/DS-2_NSI_2026_COR.md
+            - "📄 DS 19/11/2026": NSITerm/EVAL/EF-liste-2026.md
+            - "✅ DS 19/11/2026 - Bilan détaillé": NSITerm/EVAL/EF-liste-2026-COR.md
+            - "📁 Bacs Blancs": 
+                - "Révisions 12/2023": NSITerm/EVAL/revisions.md
+                - "Corrections exo niveau 1re": NSITerm/EVAL/correction1re.md
+                - "Sujet bac blanc 04/2024": NSITerm/EVAL/sujet_042024.md
+                - "Corrigé bac blanc 04/2024": NSITerm/EVAL/bblanc2024.md
+                - "Corrigé bac blanc déc. 2024": NSITerm/EVAL/correction_bblanc_dec24.md
+            - "📁 Annales Sujets Officiels":
+                - "🔎 Catalogue interactif": NSITerm/ANNALES/catalogue.md
+                - "📊 Analyse statistique": NSITerm/ANNALES/statistiques.md
+            - "💻 Épreuves Pratiques (EP)":
+                - "Sujets EP 2024": NSITerm/EVAL/EP2024.md
     - "Projets":
         - "Terminale":
             - "Projet 1: Autour de la POO - Jeu de cartes": Projets/jeu_carte.md
         - "Première":
             - "Projet 1: en période 2": Projets/web.md
+            - "Projet fin d'année": NSI1/projet/projet_fin_NSI1.md
     - "Physique":
+        - "Interface Bluetooth SEM3600 d'un compteur d'énergie": PC/sem3600.md
         - "Micro contrôleur": PC/ucontroleur.md
         - "Connexions": PC/connexion.md
         - "Mode de fonctionnement": PC/mode_fonctionnement.md
@@ -165,42 +237,45 @@ nav:
     - "Liens divers":
         - "Videos": perso/videos.md
         - "Textes": perso/textes.md
+    - "Pythonneries":
+        - "Pythonnerie 1: définir une classe": pythonneries/pythonnerie1.md
 
 markdown_extensions:
     - meta
     - abbr
-
-    - def_list                      # Les listes de définition.
-    - attr_list                     # Un peu de CSS et des attributs HTML.
+    - def_list                      # Listes de définition
+    - attr_list                     # Attributs CSS/HTML sur-mesure
     - md_in_html
-    - footnotes                     # Notes[^1] de bas de page.  [^1]: ma note.
-    - admonition                    # Blocs colorés  !!! info "ma remarque"
-    - pymdownx.details              #   qui peuvent se plier/déplier.
-    - pymdownx.caret                # Passage ^^souligné^^ ou en ^exposant^.
-    - pymdownx.mark                 # Passage ==surligné==.
-    - pymdownx.tilde                # Passage ~~barré~~ ou en ~indice~.
-    - pymdownx.highlight:           # Coloration syntaxique du code
+    - footnotes                     # Notes de bas de page
+    - admonition                    # Blocs colorés !!! info
+    - pymdownx.details              # Blocs repliables
+    - pymdownx.caret:
+        superscript: false
+    - pymdownx.mark
+    - pymdownx.tilde
+    - pymdownx.highlight:           # Coloration syntaxique
         linenums: true
-    - pymdownx.inlinehilite         # pour  `#!python  <python en ligne>`
-    - pymdownx.snippets             # Inclusion de fichiers externe.
-    - pymdownx.tasklist:            # Cases à cocher  - [ ]  et - [x]
-        custom_checkbox:    false   #   avec cases d'origine
-        clickable_checkbox: true    #   et cliquables.
-    - pymdownx.tabbed               # Volets glissants.  === "Mon volet"
-    - pymdownx.superfences          # Imbrication de blocs.
-    - pymdownx.superfences:
+    - pymdownx.inlinehilite
+    - pymdownx.snippets             # Inclusion de fichiers externes
+    - pymdownx.tasklist:            # Checkboxes cliquables
+        custom_checkbox: false
+        clickable_checkbox: true
+    - pymdownx.tabbed:              # Onglets
+        alternate_style: true
+    - pymdownx.superfences:          # Bloc unique corrigé
         custom_fences:
             - name: mermaid
               class: mermaid
               format: !!python/name:pymdownx.superfences.fence_code_format
-
-    - pymdownx.keys:                # Touches du clavier.  ++ctrl+d++
+            - name: logic
+              class: logic
+              format: !!python/name:logic_superfence.formatter
+              validator: !!python/name:logic_superfence.validator
+    - pymdownx.keys:                # Touches du clavier ++ctrl+c++
         separator: "\uff0b"
-    - pymdownx.emoji:               # Émojis  :boom:
-        emoji_index:     !!python/name:materialx.emoji.twemoji
-        emoji_generator: !!python/name:materialx.emoji.to_svg
-
-
+    - pymdownx.emoji:
+        emoji_index: !!python/name:material.extensions.emoji.twemoji
+        emoji_generator: !!python/name:material.extensions.emoji.to_svg
     - pymdownx.arithmatex:
         generic: true
     - toc:
@@ -209,15 +284,27 @@ markdown_extensions:
 
 extra_javascript:
   - javascripts/config.js
-  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - javascripts/catalogue.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/mathjax_details.js
   - https://unpkg.com/mermaid@8.9.2/dist/mermaid.min.js
-  - javascripts/mermaid.js
+# - https://mkdocs-logic.forge.apps.education.fr/javascripts/bundle.js
+  - https://logic.modulo-info.ch/simulator/lib/bundle.js
+  # - javascripts/mermaid.js
 
 extra_css:
     - stylesheets/extra.css
+    - stylesheets/catalogue.css
 
 plugins:
-  - search
+  - search:
+      lang: fr
+      separator: '[\s\-\.]+'
   - macros
-#  - pdf-with-js
+  - blog:
+      blog_dir: blog            # Le dossier qui contiendra les billets/articles
+      blog_toc: true
+      post_excerpt: optional           # Nombre de paragraphes affichés en résumé sur le fil
+      archive: true
+      categories: true
+      post_url_format: "{date}/{slug}"
