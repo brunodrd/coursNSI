@@ -88,10 +88,12 @@ nav:
             - "✏️ EXERCICES E1": NSI1/S5/C5E1.md
             - "📖 COURS 2": NSI1/S5/C5C2.md                        
             - "✏️ EXERCICES E2": NSI1/S5/C5E2.md
-            - "COURS 3": NSI1/S5/S5C4.md
-            - "COURS 4": NSI1/S5/S5C5.md
+            - "📖 COURS 3": NSI1/S5/C5C3.md
+            - "✏️ EXERCICES E3": NSI1/S5/C5E3.md
+            - "📖 COURS 4": NSI1/S5/C5C4.md
+            - "✏️ EXERCICES E4": NSI1/S5/C5E4.md
             - "COURS 5": NSI1/S5/S5C6.md
-            - "EXERCICES E3": NSI1/S5/S5E4.md
+            
         - "Chap. VI: IHM sur le web":
             - "COURS 1": NSI1/S6/S6C1.md
             - "ACTIVITÉ 1": NSI1/S6/S6A1.md
