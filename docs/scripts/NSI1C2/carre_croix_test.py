@@ -28,5 +28,5 @@ test13 = [88, 32, 88, 32, 88, 32, 88, 32, 88, 32, 88, 32, 88,
           32, 88, 32, 88, 32, 88, 32, 88, 32, 88, 32, 88, 32, 
           88, 32]
 
-assert croixcarre(5) == ''.join([chr(c) for c in test5])
-assert croixcarre(13) == ''.join([chr(c) for c in test13])
+assert carre_croix(5) == ''.join([chr(c) for c in test5])
+assert carre_croix(13) == ''.join([chr(c) for c in test13])

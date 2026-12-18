@@ -53,15 +53,14 @@ nav:
             - "COURS": NSI1/C1/C1C1.md
             - "EXERCICES 1": NSI1/C1/C1E1.md
             - "Évaluations": NSI1/C1/C1EV.md
-        - "Chap. II: Intoduction à la programmation":
-            - "ACTIVITÉS":
-                - "ACTIVITE 1": NSI1/C2/C2A1.md
-                - "ACTIVITE 2": NSI1/C2/C2A2.md
-            - "COURS":
-                - "COURS 1": NSI1/C2/C2C1.md
-                - "COURS 2": NSI1/C2/C2C2.md
-            - "EXERCICES 1": NSI1/C2/C2E1.md
-            - "TP 2 ASCII Art": NSI1/C2/C2TP2.md
+        - "Chap. II: Introduction à la programmation":
+            - "🔎 Activité 1 : les mêmes briques dans plusieurs langages": NSI1/C2/C2A1.md
+            - "📖 Cours 1 : constructions élémentaires": NSI1/C2/C2C1.md
+            - "🔎 Activité 2 : une fonction fiable": NSI1/C2/C2A2.md
+            - "📖 Cours 2 : écrire, spécifier et tester une fonction": NSI1/C2/C2C2.md
+            - "✏️ Exercices": NSI1/C2/C2E1.md
+            - "🧪 TP ASCII Art (séance 1) : dessiner des carrés": NSI1/C2/C2TP2a.md
+            - "🧪 TP ASCII Art (séance 2) : le sapin": NSI1/C2/C2TP2b.md
         - "Chap. III: Représentation des données":
             - "📖 Cours 1 : écrire un entier naturel": NSI1/C3/C3C1.md
             - "✏️ Exercices 1 : bases 2, 10 et 16": NSI1/C3/C3E1.md
@@ -300,7 +299,8 @@ extra_javascript:
 extra_css:
     - stylesheets/extra.css
     - stylesheets/catalogue.css
-
+exclude_docs: |
+  *.old
 plugins:
   - search:
       lang: fr
