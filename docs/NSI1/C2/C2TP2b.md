@@ -6,10 +6,11 @@
     3. **Assembler** plusieurs fonctions pour résoudre un problème.
     4. **Utiliser** une fonction d'une bibliothèque après avoir lu sa documentation.
 
-Ce TP est **noté**. Il se fait en classe, en binôme, dans un notebook Capytale dont le code d'accès est donné en début de séance.
+Ce TP est **noté**. Il se fait en classe, en binôme, dans un notebook Capytale.
 
 | | |
 |---|---|
+| **Code Capytale** | `d338-13766397` |
 | **Durée** | 1 h 30 |
 | **Barème** | 20 points, dont 2 pour la maîtrise de la langue |
 | **Documents autorisés** | les cours C2C1 et C2C2, la séance 1 de ce TP |
