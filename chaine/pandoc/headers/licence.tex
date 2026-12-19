@@ -1,0 +1,7 @@
+% licence.tex — métadonnées de licence (XMP), pour pdf.yaml
+\AddToHook{package/hyperref/after}{\RequirePackage{hyperxmp}\hypersetup{keeppdfinfo}}
+\AtBeginDocument{\hypersetup{
+  pdfcopyright={© \the\year\ Bruno DARID – CC BY-NC-SA 4.0},
+  pdflicenseurl={https://creativecommons.org/licenses/by-nc-sa/4.0/},
+  pdfpublisher={Lycée Bois Olives – Académie de La Réunion},
+}}

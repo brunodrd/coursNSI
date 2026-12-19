@@ -1,0 +1,29 @@
+% preambule.tex — LaTeX commun à tous les documents imprimés
+% Installé dans le dossier de pandoc (à côté de defaults/ et custom/),
+% chargé automatiquement par mkdocs.lua.
+% On y met les paquets et les macros ; on les APPELLE dans un cours
+% avec un commentaire :  <!-- latex: \lignes{4} -->
+
+\usepackage{needspace}   % <!-- latex: \needspace{8cm} -->
+
+% Lignes pointillées pour répondre : <!-- latex: \lignes{4} -->
+\newcount\nlig
+\newcommand{\lignes}[1]{%
+  \par\medskip\nlig=#1\relax
+  \loop\ifnum\nlig>0
+    \noindent\makebox[\linewidth]{\dotfill}\par\vspace{0.6em}%
+    \advance\nlig by -1
+  \repeat}
+% --- Licence (métadonnées XMP) -------------------------------------------
+% hyperxmp doit être chargé APRÈS hyperref, que le modèle pandoc charge
+% après ce préambule : on attend donc hyperref grâce à un hook.
+\makeatletter
+\AddToHook{package/hyperref/after}{%
+  \RequirePackage{hyperxmp}\hypersetup{keeppdfinfo}%
+  \renewcommand*{\hyxmp@xmptpg@schema}{\hyxmp@add@simple{xmpTPg:NPages}{\@pdfnumpages}}}
+\makeatother
+\AtBeginDocument{\hypersetup{
+  pdfcopyright={© \the\year\ Bruno DARID – CC BY-NC-SA 4.0},
+  pdflicenseurl={https://creativecommons.org/licenses/by-nc-sa/4.0/},
+  pdfpublisher={Lycée Bois Olives – Académie de La Réunion},
+}}

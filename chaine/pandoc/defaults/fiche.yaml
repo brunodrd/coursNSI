@@ -1,0 +1,21 @@
+# fiche.yaml — habillage « fiche » des cours MkDocs imprimés en PDF
+# Usage, depuis le dossier du cours :
+#     pandoc -d fiche C6C1.md -o C6C1.pdf
+#
+# La lecture du Markdown reste confiée à mkdocs.lua (inchangé).
+# fiche.lua et fiche.tex ne font que l'habillage.
+
+from: mkdocs.lua
+pdf-engine: lualatex
+
+filters:
+  - ${.}/../custom/fiche.lua
+
+highlight-style: ${.}/../custom/fiche.theme
+
+resource-path:
+  - .
+
+table-of-contents: true
+toc-depth: 2
+number-sections: true     # les numéros viennent du source, voir fiche.lua

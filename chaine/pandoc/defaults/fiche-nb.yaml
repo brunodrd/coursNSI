@@ -1,0 +1,8 @@
+# fiche-nb.yaml — comme fiche.yaml, mais pour la photocopie en noir et blanc :
+# bandeau sans aplat, encadrés distingués par leur forme, code sans couleur.
+# Usage :  pandoc -d fiche-nb C6C1.md -o C6C1-nb.pdf
+defaults:
+  - fiche
+highlight-style: monochrome
+metadata:
+  impression: nb

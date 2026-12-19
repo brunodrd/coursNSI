@@ -1,0 +1,14 @@
+\newfontfamily\symbolfont{DejaVu Sans}
+
+\directlua{
+  luaotfload.add_fallback(
+    "emojifallback",
+    {
+      "NotoColorEmoji:mode=harf;"
+    }
+  )
+}
+
+\setmainfont{Latin Modern Roman}[
+  RawFeature={fallback=emojifallback}
+]

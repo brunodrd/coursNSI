@@ -1,0 +1,195 @@
+% ---------------------------------------------------------------- fiche.tex
+% Habillage « fiche ». Pour l'adapter : les couleurs et les polices ci-dessous.
+
+% --- Couleurs
+\usepackage{xcolor}
+\definecolor{ficheOrange}{HTML}{EB6821}    % filets, étiquettes
+\definecolor{ficheBandeau}{HTML}{B4531B}   % fond du bandeau (assez foncé pour le texte blanc)
+\definecolor{ficheBleu}{HTML}{0000D0}      % exercices, exemples
+\definecolor{ficheRouge}{HTML}{B3261E}     % danger
+
+% --- Polices (repli automatique si une police manque)
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("ficheemoji", {"NotoColorEmoji:mode=harf;", "DejaVuSans:mode=harf;"})}
+\defaultfontfeatures{RawFeature={fallback=ficheemoji}}
+% (ligatures TeX seulement hors du code : sinon >>> et " seraient altérés)
+\defaultfontfeatures[\rmfamily,\sffamily]{Ligatures=TeX}
+\defaultfontfeatures[\ttfamily]{Ligatures={NoCommon,TeXOff}}
+\IfFontExistsTF{Gentium Basic}{\setmainfont{Gentium Basic}}{%
+  \IfFontExistsTF{Gentium}{\setmainfont{Gentium}}{}}
+\setsansfont{Latin Modern Sans}
+\IfFontExistsTF{Source Code Pro}%
+  {\setmonofont[Scale=0.86,Ligatures=TeXOff]{Source Code Pro}}%
+  {\setmonofont[Scale=0.82,Ligatures=TeXOff]{DejaVu Sans Mono}}
+
+% --- Encadrés
+\usepackage[most]{tcolorbox}
+\newcommand{\fichelabel}{}
+\newcommand{\fichecouleur}{ficheOrange}
+\newcommand{\fichetitre}{{\sffamily\bfseries\small\color{\fichecouleur}\fichelabel}\hspace{0.8em}\ignorespaces}
+% Titre seul sur sa ligne (l'encadré commence par une liste, un tableau, du code).
+% \@setminipage annule l'espace que LaTeX ajoute avant une liste : l'écart
+% sous le titre est donc réglé ici, et ici seulement.
+\makeatletter
+\newcommand{\fichetitreseul}{{\sffamily\bfseries\small\color{\fichecouleur}\fichelabel\par}%
+  \nobreak\vskip 4pt\relax\@setminipage}
+\makeatother
+\tcbset{fichebase/.style 2 args={enhanced, breakable, sharp corners,
+  boxrule=0.8pt, colframe=#1, colback=#1!3,
+  left=4pt, right=4pt, top=3pt, bottom=3pt,
+  before skip=9pt plus 2pt, after skip=11pt plus 2pt,
+  before upper={\def\fichecouleur{#1}\def\fichelabel{#2}%
+    \setlength{\parskip}{5pt plus 1pt}\setlength{\parindent}{0pt}}}}
+% styles vides, remplis par la version noir et blanc (\fichenoiretblanc)
+\tcbset{nbcours/.style={}, nbexercice/.style={}, nbremarque/.style={},
+  nbdanger/.style={}, nbcode/.style={}}
+% filet TRACÉ (et non rempli) : reste visible à l'écran même en zoom réduit
+\tcbset{fichefilet/.style 2 args={frame hidden, boxrule=#1, borderline={#1}{0pt}{#2}}}
+\newtcolorbox{fichecours}[2][]{fichebase={ficheOrange}{#2}, fichefilet={0.8pt}{ficheOrange}, nbcours, #1}
+\newtcolorbox{ficheexercice}[2][]{fichebase={ficheBleu}{#2}, fichefilet={0.8pt}{ficheBleu}, nbexercice, #1}
+\newtcolorbox{ficheremarque}[2][]{fichebase={ficheOrange}{#2},
+  boxrule=0pt, leftrule=2pt, rightrule=2pt, nbremarque, #1}
+\newtcolorbox{fichedanger}[2][]{fichebase={ficheRouge}{#2},
+  fichefilet={1.4pt}{ficheRouge}, nbdanger, #1}
+% Mêmes habits, à partir du nom de couleur donné par mkdocs.lua
+\tcbset{
+  mkd-cours/.style={fichefilet={0.8pt}{ficheOrange}, nbcours},
+  mkd-remarque/.style={boxrule=0pt, leftrule=2pt, rightrule=2pt, nbremarque},
+  mkd-exercice/.style={colframe=ficheBleu, colback=ficheBleu!3,
+    fichefilet={0.8pt}{ficheBleu}, before upper app={\def\fichecouleur{ficheBleu}}, nbexercice},
+  mkd-admRouge/.style={colframe=ficheRouge, colback=ficheRouge!3,
+    fichefilet={1.4pt}{ficheRouge}, before upper app={\def\fichecouleur{ficheRouge}}, nbdanger},
+  mkd-admBleu/.style={mkd-cours}, mkd-admCyan/.style={mkd-cours}, mkd-admVert/.style={mkd-cours},
+  mkd-admVertClair/.style={mkd-exercice}, mkd-admViolet/.style={mkd-exercice},
+  mkd-admTurquoise/.style={mkd-remarque}, mkd-admOrange/.style={mkd-remarque},
+  mkd-admGris/.style={mkd-remarque}}
+% Correction : sans cadre, entre deux petits carrés
+\makeatletter
+\newenvironment{fichecorrection}[1]{\par\medskip\@endparpenalty=10000 % le carré final reste avec le texte
+
+  \def\fichecouleur{black}\def\fichelabel{\rule[0.15ex]{0.9ex}{0.9ex}~#1}}%
+  {\par\nobreak\noindent\hfill\rule{0.9ex}{0.9ex}\par\medskip}
+\makeatother
+\newenvironment{fichecorrectionfixe}[1]{\begin{tcolorbox}[blanker, unbreakable,
+    before skip=4pt, after skip=4pt]\begin{fichecorrection}{#1}}%
+  {\end{fichecorrection}\end{tcolorbox}}
+
+% --- Version noir et blanc (impression: nb) : la forme remplace la couleur
+\newcommand{\fichenoiretblanc}{%
+  \colorlet{ficheOrange}{black}\colorlet{ficheBandeau}{black}%
+  \colorlet{ficheBleu}{black}\colorlet{ficheRouge}{black}%
+  \tcbset{%
+    nbcours/.style={colback=white},          % cadre fin
+    nbexercice/.style={colback=white, no borderline, boxrule=0pt, leftrule=4.5pt, left=8pt,
+      borderline west={4.5pt}{0pt}{black}}, % filet epais
+    nbremarque/.style={colback=white, boxrule=0pt, leftrule=0pt, rightrule=0pt,
+      borderline={0.6pt}{0pt}{black, dashed}},               % cadre en tirets
+    nbdanger/.style={colback=white, no borderline, fichefilet={2pt}{black}},            % cadre epais
+    nbcode/.style={colback=white, no borderline, fichefilet={0.6pt}{black!45}}}}
+
+% --- Code
+\def\fichelangage{}
+\AtBeginDocument{%
+  \ifcsname Shaded\endcsname
+    % mkdocs.lua place le code court dans une minipage : un cadre sécable s'y
+    % effondre. Dans une boîte (\ifinner), le cadre est donc insécable.
+    \renewenvironment{Shaded}{%
+      \ifinner \tcbset{fichecoupe/.style={unbreakable, before skip=0pt, after skip=0pt,
+          enlarge top initially by=4pt, enlarge bottom finally by=5pt}}%
+      \else \tcbset{fichecoupe/.style={breakable}}\fi
+      \begin{tcolorbox}[enhanced,
+      arc=2pt, fichefilet={0.6pt}{ficheOrange}, colback=ficheOrange!3,
+      left=5pt, right=5pt, top=1pt, bottom=1pt,
+      before skip=8pt, after skip=10pt, fontupper=\small, nbcode, fichecoupe,
+      overlay unbroken and last={\ifx\fichelangage\empty\else
+        \node[anchor=south east, inner sep=2pt, text=ficheOrange!55,
+          font=\footnotesize\sffamily] at ([xshift=-4pt,yshift=1pt]frame.south east)
+          {\fichelangage};\fi}]}{\end{tcolorbox}}%
+  \fi
+  % filet de sécurité : encadrés de mkdocs.lua que fiche.lua n'aurait pas reconnus
+  \ifcsname mkdadm\endcsname
+    \RenewTColorBox{mkdadm}{ O{} m m }{fichebase={ficheOrange}{#3}, mkd-#2,
+      before upper app={\fichetitreseul}, #1}%
+  \fi
+  \ifcsname mkdadmfixe\endcsname
+    \RenewTColorBox{mkdadmfixe}{ O{} m m }{fichebase={ficheOrange}{#3}, mkd-#2,
+      before upper app={\fichetitreseul}, unbreakable, #1}%
+  \fi
+  % onglets de mkdocs.lua
+  \ifcsname mkdtab\endcsname
+    \renewtcolorbox{mkdtab}[2]{enhanced, breakable, arc=2pt, boxrule=0.5pt,
+      colframe=black!35, colback=white, coltitle=black, colbacktitle=white,
+      fonttitle=\sffamily\bfseries\small, title={#2}, titlerule=0pt,
+      left=5pt, right=5pt, top=0pt, bottom=2pt, before skip=8pt, after skip=8pt}%
+  \fi}
+
+% --- Titres
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{18pt plus 4pt}{6pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 3pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt}{4pt}
+
+% --- Sommaire
+\usepackage{titletoc}
+\titlecontents{section}[1.15cm]{\addvspace{5pt}\sffamily\bfseries}
+  {\contentslabel{1.15cm}}{\hspace*{-1.15cm}}{\hfill\contentspage}
+\titlecontents{subsection}[1.15cm]{\addvspace{1pt}\sffamily\small}
+  {\contentslabel{1.15cm}}{\hspace*{-1.15cm}}{~\titlerule*[0.55em]{.}\contentspage}
+\makeatletter
+\renewcommand{\tableofcontents}{\par\hrule height 0.5pt\smallskip
+  {\hypersetup{linkcolor=black}\@starttoc{toc}}\smallskip\hrule height 0.5pt\bigskip}
+
+% --- En-tête courant
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\fancyhf{}
+\fancyhead[L]{\rightmark}
+\fancyhead[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}
+\AtBeginDocument{%
+  \renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}%
+  \renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad #1}}}
+
+% --- Bandeau de titre (suit automatiquement les marges du document)
+\usetikzlibrary{calc}
+\newsavebox{\fichebox}
+\newcommand{\fichereduit}[1]{\sbox{\fichebox}{#1}% titre long : réduit à la largeur
+  \ifdim\wd\fichebox>\textwidth \resizebox{\textwidth}{!}{\usebox{\fichebox}}\else\usebox{\fichebox}\fi}
+\newlength{\fichemarge}
+% Bandeau plein (défaut)
+\newcommand{\fichebandeauplein}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (hg) at (current page.north west);
+    \coordinate (hd) at (current page.north east);
+    \fill[ficheBandeau] (hg) rectangle ($(hd)+(0,-3.6cm)$);
+    \node[anchor=base west, inner sep=0pt, white, font=\sffamily\bfseries]
+      at ($(hg)+(\fichemarge,-1.35cm)$) {\ficheniveau};
+    \node[anchor=base east, inner sep=0pt, white, font=\sffamily]
+      at ($(hg)+(\fichemarge+\textwidth,-1.35cm)$) {\@author};
+    \draw[white, line width=0.5pt]
+      ($(hg)+(\fichemarge,-1.65cm)$) -- +(\textwidth,0);
+    \node[anchor=base west, inner sep=0pt, white, font=\sffamily\bfseries\huge]
+      at ($(hg)+(\fichemarge,-2.75cm)$) {\fichereduit{\@title}};
+  \end{tikzpicture}\par\vspace*{1.7cm}}
+% Bandeau sobre (bandeau: sobre) : pas d'aplat, pour le noir et blanc
+\newcommand{\fichebandeausobre}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (hg) at (current page.north west);
+    \node[anchor=base west, inner sep=0pt, ficheBandeau, font=\sffamily\bfseries]
+      at ($(hg)+(\fichemarge,-1.8cm)$) {\ficheniveau};
+    \node[anchor=base east, inner sep=0pt, font=\sffamily]
+      at ($(hg)+(\fichemarge+\textwidth,-1.8cm)$) {\@author};
+    \node[anchor=base west, inner sep=0pt, font=\sffamily\bfseries\huge]
+      at ($(hg)+(\fichemarge,-2.9cm)$) {\fichereduit{\@title}};
+    \fill[ficheOrange] ($(hg)+(\fichemarge,-3.35cm)$) rectangle +(\textwidth,-2.5pt);
+  \end{tikzpicture}\par\vspace*{1.5cm}}
+\let\fichebandeau\fichebandeauplein
+\renewcommand{\maketitle}{\thispagestyle{plain}%
+  \setlength{\fichemarge}{\dimexpr 1in+\hoffset+\oddsidemargin\relax}%
+  \fichebandeau}
+\makeatother

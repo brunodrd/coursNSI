@@ -1,0 +1,31 @@
+# examen.yaml — réglages pandoc pour imprimer un sujet d'examen (bac blanc…)
+#
+# Usage, depuis le dossier du sujet :
+#     pandoc -d examen sujet.md -o sujet.pdf                   (sujet candidat)
+#     CORRECTIONS=oui pandoc -d examen sujet.md -o corrige.pdf (corrigé)
+#
+# Même chaîne que cours.yaml (même lecteur mkdocs.lua), plus le filtre
+# examen.lua (dans le dossier filters/, à côté de defaults/), qui produit
+# la page de garde, le pied de page et contrôle le barème.
+
+# Lecteur : Markdown MkDocs (encadrés, onglets, emoji, schémas)
+from: mkdocs.lua
+
+# Moteur PDF
+pdf-engine: lualatex
+
+# Mise en forme « sujet d'examen »
+filters:
+  - examen.lua
+
+# Code sans couleur : le sujet reste lisible en photocopie noir et blanc
+highlight-style: monochrome
+
+# Dossiers où chercher les images (img/…) : celui où vous lancez la commande
+resource-path:
+  - .
+
+# Pas de table des matières ; titres non numérotés (« Exercice 1 (6 points) »
+# porte déjà son numéro)
+table-of-contents: false
+number-sections: false

@@ -1,0 +1,8 @@
+pdf-engine: lualatex
+
+include-in-header:
+  - /home/brunoadmn/.local/share/pandoc/headers/pandoc-unicode.tex
+  - /home/brunoadmn/.local/share/pandoc/headers/licence.tex
+
+filters:
+  - /home/brunoadmn/.local/share/pandoc/filters/unicode.lua

@@ -1,0 +1,33 @@
+# cours.yaml — réglages pandoc pour imprimer les cours MkDocs en PDF
+#
+# Usage, depuis le dossier du cours :
+#     pandoc -d cours C6C1.md -o C6C1.pdf
+#
+# Ce fichier règle la CHAÎNE DE TRAITEMENT (lecteur, moteur, code).
+# La MISE EN PAGE par défaut (marges, langue, police, liens) est réglée
+# en tête de mkdocs.lua, pour qu'un cours puisse la modifier dans son
+# propre en-tête YAML. (Un réglage écrit ici l'emporterait toujours sur
+# l'en-tête du cours.)
+
+# Lecteur : Markdown MkDocs (encadrés, onglets, emoji, schémas)
+from: mkdocs.lua
+
+# Moteur PDF (obligatoire pour les emoji en couleur)
+pdf-engine: lualatex
+
+# Le LaTeX commun à tous les documents (paquets, macros) va dans
+# preambule.tex, à côté de ce dossier defaults/ : mkdocs.lua le charge.
+# (Ne pas utiliser include-in-header ici : il effacerait l'en-tête des cours.)
+
+# Coloration du code : pygments, tango, kate, espresso, zenburn, monochrome…
+highlight-style: tango
+
+# Dossiers où chercher les images (img/…) : celui où vous lancez la commande
+resource-path:
+  - .
+
+# Table des matières et numérotation (vos titres sont déjà numérotés à la main,
+# d'où number-sections désactivé)
+table-of-contents: false
+toc-depth: 2
+number-sections: false

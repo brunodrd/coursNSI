@@ -17,6 +17,9 @@ git commit -m "$MSG" || echo "⚠️ Aucun changement à valider."
 git push --set-upstream origin main
 cd ..
 
+echo "💾 Sauvegarde de la chaîne d'impression..."
+bash chaine/sauvegarder.sh || echo "⚠️ Chaîne non sauvegardée : voir le message ci-dessus."
+
 echo "📝 Commit & push des sources (dépôt coursNSI)..."
 git add -A
 git commit -m "$MSG" || echo "⚠️ Aucune modification des sources."
