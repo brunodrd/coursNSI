@@ -29,3 +29,8 @@ git show 1a2b3c4:chaine/pandoc/custom/fiche.tex > /tmp/fiche.tex
 ```
 
 `1a2b3c4` est à remplacer par l'identifiant affiché par `git log`.
+
+## Crédit
+
+Mise en page inspirée des polycopiés « Informatique en MP(2)I » de Marc de Falco.
+Code LaTeX et Lua écrit indépendamment.
