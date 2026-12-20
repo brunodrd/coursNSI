@@ -15,7 +15,7 @@ Support de cours, activités, travaux pratiques et projets pour les élèves du 
 !!! info "Dernières mises à jour & Annonces"
     Toutes les nouveautés, mise à jour de cours / exercices, ajouts de TP et autres, sont désormais publiés sur le **[Fil d'actualité / Blog](blog/index.md)**.
     
-    *Dernière mise à jour : **18 septembre 2026** — [Actualisation du cours Pile / File](blog/index.md)*
+    *Dernière mise à jour : {{ derniere_maj() }}*
 
 ---
 

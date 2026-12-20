@@ -9,10 +9,38 @@ from urllib.parse import unquote
 
 MAX_EMPTY_IDE = 10**8
 # Fin copie
+import datetime
+from pathlib import Path
+
+import yaml
+
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+        "août", "septembre", "octobre", "novembre", "décembre"]
 
 
 def define_env(env):
     "Hook function"
+
+    @env.macro
+    def derniere_maj() -> str:
+        "Renvoie la date et le lien du billet de blog le plus récent (page d'accueil)"
+        billets = []
+        for fichier in Path(env.conf["docs_dir"], "blog", "posts").glob("*.md"):
+            texte = fichier.read_text(encoding="utf-8")
+            morceaux = texte.split("---", 2)
+            titre = re.search(r"^# (.+)$", texte, re.MULTILINE)
+            if len(morceaux) < 3 or titre is None:
+                continue
+            quand = (yaml.safe_load(morceaux[1]) or {}).get("date")
+            if isinstance(quand, datetime.datetime):
+                quand = quand.date()
+            if isinstance(quand, datetime.date) and quand <= datetime.date.today():
+                billets.append((quand, fichier.name, titre.group(1).strip()))
+        if not billets:
+            return ""
+        quand, nom, titre = max(billets)
+        jour = "1er" if quand.day == 1 else str(quand.day)
+        return f"**{jour} {MOIS[quand.month - 1]} {quand.year}** — [{titre}](blog/posts/{nom})"
 
     @env.macro
     def script(lang: str, nom: str) -> str:
