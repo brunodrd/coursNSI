@@ -19,3 +19,6 @@ cinder-1.2.0/
 # (les *_corr.py de docs/scripts/ ne sont pas concernés : le site en a besoin)
 *corrige*
 *Corrige*
+
+*.tar.gz
+*_analyse_*
