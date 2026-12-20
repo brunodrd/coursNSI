@@ -37,8 +37,8 @@ Le **Chapitre VIII** consacré aux bases de données relationnelles et au langag
 
 ### 🛠️ Ce qui évolue dans cette mise à jour :
 
-1. **Structure et repères conservés :** L'organisation du chapitre ainsi que l'enchaînement de l'activité de découverte, des 4 cours, des exercices et des TP restent inchangés pour garder vos repères de travail[cite: 1].
+1. **Structure et repères conservés :** L'organisation du chapitre ainsi que l'enchaînement de l'activité de découverte, des 4 cours, des exercices et des TP restent inchangés pour garder vos repères de travail.
 2. **Focus sur les attendus du Bac :** Le contenu a été réajusté pour mettre davantage en avant les points clés évalués à l'écrit et à la pratique (clés primaires et étrangères, contraintes d'intégrité, écriture et lecture de requêtes SQL).
-3. **Consolidation pratique :** Les supports de TP et d'exercices accompagnent cette mise à jour pour renforcer la rigueur sur la modélisation et l'interrogation de bases[cite: 1].
+3. **Consolidation pratique :** Les supports de TP et d'exercices accompagnent cette mise à jour pour renforcer la rigueur sur la modélisation et l'interrogation de bases.
 
 Bonnes révisions et bon travail sur les requêtes SQL en vue des prochaines évaluations !
