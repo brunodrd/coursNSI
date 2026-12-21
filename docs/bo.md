@@ -2,7 +2,7 @@
 
 Cette page répond à trois questions : que faut-il savoir faire en NSI, dans quel chapitre le travaille-t-on, et comment se passe l'épreuve du baccalauréat ?
 
-!!! success "Les textes officiels, en version intégrale"
+!!! info "Les textes officiels, en version intégrale"
     [Programme de Première (PDF)](officiel/spe633_annexe_1063268.pdf){ .md-button .md-button--primary } [Programme de Terminale (PDF)](officiel/spe247_annexe_1158933.pdf){ .md-button .md-button--primary } [Épreuve du baccalauréat (BO)](https://www.education.gouv.fr/bo/2026/Special4/MENE2622643N){ .md-button }
 
 ## 1. 🧭 Lire un programme officiel

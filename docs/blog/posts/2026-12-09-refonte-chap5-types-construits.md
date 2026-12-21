@@ -20,7 +20,7 @@ Le **Chapitre V** de Première est entièrement réécrit : **six cours** courts
 
 <!-- more -->
 
-!!! success "Accès direct aux ressources du Chapitre V"
+!!! info "Accès direct aux ressources du Chapitre V"
     - 📖 **Les types construits :**
         - [Cours 1 : Les tableaux](../../NSI1/C5/C5C1.md){ .md-button } [Exercices 1](../../NSI1/C5/C5E1.md){ .md-button .md-button--primary }
         - [Cours 2 : P-uplets et dictionnaires](../../NSI1/C5/C5C2.md){ .md-button } [Exercices 2](../../NSI1/C5/C5E2.md){ .md-button .md-button--primary }

@@ -17,7 +17,7 @@ Afin de faciliter vos révisions pour le Baccalauréat, un **catalogue interacti
 
 <!-- more -->
 
-!!! success "Accès au catalogue"
+!!! info "Accès au catalogue"
     - 🔎 **Moteur de recherche des annales :** [Explorer le catalogue des sujets](../../NSITerm/ANNALES/catalogue.md){ .md-button .md-button--primary }
 
 ---

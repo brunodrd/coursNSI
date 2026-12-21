@@ -17,7 +17,7 @@ Le **Chapitre VI** consacré aux structures de données linéaires (listes chaî
 
 <!-- more -->
 
-!!! success "Nouveautés et accès direct"
+!!! info "Nouveautés et accès direct"
     - 📖 **Cours mis à jour :** 
         - [Cours : Les listes](../../NSITerm/SD/C6C1.md){ .md-button }
         - [Cours : Les dictionnaires](../../NSITerm/SD/C6C2b.md){ .md-button }

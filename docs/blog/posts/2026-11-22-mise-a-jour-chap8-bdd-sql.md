@@ -18,7 +18,7 @@ Le **Chapitre VIII** consacré aux bases de données relationnelles et au langag
 
 <!-- more -->
 
-!!! success "Accès direct aux ressources du Chapitre VIII"
+!!! info "Accès direct aux ressources du Chapitre VIII"
     - 🔍 **Découverte :**
         - [Activité de découverte](../../NSITerm/BDD/C8A1.md){ .md-button }
     - 📖 **Cours :**

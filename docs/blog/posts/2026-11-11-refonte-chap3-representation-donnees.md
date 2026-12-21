@@ -18,7 +18,7 @@ Le **Chapitre III** consacré à la représentation des données en Première NS
 
 <!-- more -->
 
-!!! success "Accès direct aux ressources mises à jour"
+!!! info "Accès direct aux ressources mises à jour"
     - 📖 **Cours & Fondamentaux :**
         - [Cours 2 — Entiers signés et normes](../../NSI1/C3/C3C2.md){ .md-button }
         - [Cours 3 — Nombres en virgule flottante](../../NSI1/C3/C3C3.md){ .md-button }

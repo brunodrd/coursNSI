@@ -20,7 +20,7 @@ Le **Chapitre IX** de Terminale est entièrement réécrit. Un même réseau de 
 
 <!-- more -->
 
-!!! success "Accès direct aux ressources du Chapitre IX"
+!!! info "Accès direct aux ressources du Chapitre IX"
     - 📖 **Cours :**
         - [Cours : Protocoles de routage](../../NSITerm/ARSE/C9C1.md){ .md-button }
     - ✏️ **Pour s'entraîner :**

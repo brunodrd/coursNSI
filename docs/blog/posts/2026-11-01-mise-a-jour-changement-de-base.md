@@ -19,7 +19,7 @@ Le chapitre sur la **représentation des données** s'enrichit ! Le support de c
 
 <!-- more -->
 
-!!! success "Accès rapide aux contenus"
+!!! info "Accès rapide aux contenus"
     - 📖 **Cours :** [Représentation des données & Changements de base](../../NSI1/C3/C3C1.md){ .md-button }
     - ✏️ **Nouvelle fiche d'exercices :** [Exercices E1 — Changements de base](../../NSI1/C3/C3E1.md){ .md-button .md-button--primary }
 

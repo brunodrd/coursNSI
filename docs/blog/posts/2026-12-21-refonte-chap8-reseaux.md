@@ -21,7 +21,7 @@ Le **Chapitre VIII** de Première est entièrement réécrit. On part du réseau
 
 <!-- more -->
 
-!!! success "Accès direct aux ressources du Chapitre VIII"
+!!! info "Accès direct aux ressources du Chapitre VIII"
     - 🔌 **Architecture d'un réseau :**
         - [Cours 1 : Architecture d'un réseau et adresses IP](../../NSI1/C8/C8C1.md){ .md-button } [Exercices 1](../../NSI1/C8/C8E1.md){ .md-button .md-button--primary }
     - 📦 **Paquets et protocoles :**

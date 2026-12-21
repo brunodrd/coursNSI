@@ -20,7 +20,7 @@ Le **Chapitre II** de Première fait peau neuve : deux activités, deux cours, q
 
 <!-- more -->
 
-!!! success "Accès direct aux ressources du Chapitre II"
+!!! info "Accès direct aux ressources du Chapitre II"
     - 🔎 **Activités :**
         - [Activité 1 : Les mêmes briques dans plusieurs langages](../../NSI1/C2/C2A1.md){ .md-button }
         - [Activité 2 : Une fonction fiable](../../NSI1/C2/C2A2.md){ .md-button }

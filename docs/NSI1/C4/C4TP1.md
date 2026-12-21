@@ -24,7 +24,7 @@ Dans une cage d'escalier, la lampe peut être commandée par deux interrupteurs,
 
 <iframe style="width: 100%; height: 450px; border: 0" src="https://logic.modulo-info.ch/?showonly=in,out,and,or,not"></iframe>
 
-??? success "À retenir : le ou exclusif"
+!!! note "Définition : le ou exclusif"
     Le **ou exclusif**, noté **xor** (\(\oplus\)), est vrai si **une seule** des deux entrées est vraie, c'est-à-dire si elles sont **différentes**.
 
     | a | b | a xor b |
@@ -57,7 +57,7 @@ Dans une cage d'escalier, la lampe peut être commandée par deux interrupteurs,
 
 <iframe style="width: 100%; height: 450px; border: 0" src="https://logic.modulo-info.ch/?showonly=in,out,and,or,not"></iframe>
 
-??? success "À retenir : les lois de De Morgan"
+!!! note "Propriété : les lois de De Morgan"
     Deux expressions sont **équivalentes** si elles ont la même table de vérité.
 
     - `not (a or b)` est équivalent à `(not a) and (not b)`
@@ -165,7 +165,7 @@ print(t[i] == 5 and i < len(t))
 1. Dans chaque cas, pourquoi une ligne fonctionne-t-elle et pas l'autre ?
 2. Complétez : « dans `x and y`, Python n'évalue `y` que si … » ; « dans `x or y`, Python n'évalue `y` que si … ».
 
-??? success "À retenir : évaluation séquentielle"
+!!! note "Propriété : évaluation séquentielle"
     Python évalue `and` et `or` **de gauche à droite** et s'arrête dès que le résultat est connu :
 
     - dans `x and y`, `y` n'est évalué que si `x` est vrai ;
