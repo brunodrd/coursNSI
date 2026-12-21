@@ -6,7 +6,7 @@
     placé sous le titre. Le bouton n'existe que sur le site : le PDF,
     produit par pandoc à partir du .md, ne le contient pas.
     Les autres pages gardent le rendu standard de Material (super()). -#}
-{% if page and page.meta and page.meta.pdf and "</h1>" in page.content %}
+{% if page and page.meta and page.meta.pdf %}
   {% set bouton_pdf %}
 <p class="bouton-pdf"><a href="{{ base_url }}/{{ page.file.src_uri[:-3] }}.pdf" class="md-button" download>
   <span class="twemoji">{% include ".icons/material/file-pdf-box.svg" %}</span> Télécharger le cours en PDF
@@ -15,7 +15,14 @@
   {#- Reprise de partials/content.html de Material, titre suivi du bouton -#}
   {% include "partials/tags.html" %}
   {% include "partials/actions.html" %}
+  {% if "</h1>" in page.content %}
   {{ page.content | replace("</h1>", "</h1>" ~ bouton_pdf, 1) }}
+  {% else %}
+  {#- titre donné par « title: » dans l'en-tête, sans « # » dans le texte -#}
+  <h1>{{ page.title | d(config.site_name, true) }}</h1>
+  {{ bouton_pdf }}
+  {{ page.content }}
+  {% endif %}
   {% include "partials/source-file.html" %}
   {% include "partials/feedback.html" %}
   {% include "partials/comments.html" %}
