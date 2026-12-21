@@ -18,7 +18,7 @@
 --        - nombre d'exercices différent de « nb-exercices » (3 par défaut,
 --          note de service du 11/09/2026) ;
 --        - somme des points des exercices + « langue » différente de « total » ;
---        - sujet compilé avec ses corrections sans l'avoir demandé ;
+--        - lecteur autre que mkdocs.lua à jour (sujet ou corrigé indécidable) ;
 --        - « legendes: true » absent (les figures perdraient leur numéro).
 --      et un simple avertissement si un exercice ne commence pas par
 --      « Cet exercice porte sur » (phrase mise en italique, comme sur les
@@ -28,7 +28,8 @@
 --   entete, epreuve, session, matiere, date-epreuve, duree, code-sujet,
 --   calculatrice (true/false), langue (points), langue-criteres (true/false),
 --   total (20 par défaut), nb-exercices (3 par défaut),
---   corrections: false, legendes: true
+--   legendes: true (« corrections: false » est désormais facultatif : le
+--   sujet est la version par défaut, le corrigé demande CORRECTIONS=oui)
 -- Un champ de la page de garde laissé vide ("") supprime sa ligne ;
 -- absent, il prend sa valeur par défaut (celle d'un sujet de bac).
 -- Gabarits : gabarit_sujet.md (bac blanc), gabarit_devoir.md (devoir type bac).
@@ -98,17 +99,17 @@ local EN_LETTRES = { "un", "deux", "trois", "quatre", "cinq", "six" }
 -- Corrections : sujet ou corrigé ?
 ------------------------------------------------------------------------
 
--- Le lecteur mkdocs.lua a déjà retiré (ou non) les encadrés success.
--- On vérifie seulement que la situation est voulue.
+-- Le lecteur mkdocs.lua a déjà retiré (ou non) les encadrés success, et
+-- transmet sa décision dans la métadonnée corrections-imprimees : on la
+-- reprend telle quelle (page de garde « CORRIGÉ » si et seulement si les
+-- corrections sont dans le PDF). Sujet par défaut ; corrigé avec
+-- CORRECTIONS=oui.
 local function mode_corrige(meta)
-  local env = os.getenv("CORRECTIONS")
-  if env and env ~= "" then return not vaut_non(env) end
-  if meta.corrections ~= nil and not vrai(meta.corrections, true) then
-    return false
-  end
-  stop("ce sujet serait imprimé AVEC ses corrections.\n"
-    .. "  - pour le sujet : ajoutez « corrections: false » dans l'en-tête YAML ;\n"
-    .. "  - pour le corrigé : CORRECTIONS=oui pandoc -d examen …")
+  local v = meta["corrections-imprimees"]
+  if v == true then return true end
+  if v == false then return false end
+  stop("le lecteur n'a pas dit si les corrections sont imprimées.\n"
+    .. "  Le sujet doit être lu par mkdocs.lua à jour (pandoc -d examen …).")
 end
 
 ------------------------------------------------------------------------

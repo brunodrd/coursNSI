@@ -15,12 +15,15 @@
 -- puces) sont reconnus : le contenu des éléments de liste est aligné sur
 -- 4 espaces, comme l'exige MkDocs (voir « Listes » plus bas).
 --
--- Version élève sans corrections : les encadrés success (corrections,
--- section 2 de la charte) sont retirés du PDF ; le site n'est pas concerné.
+-- Version élève par défaut : les encadrés success (corrections, section 2
+-- de la charte) sont retirés du PDF ; le site n'est pas concerné.
+-- Le corrigé ne s'obtient que sur demande explicite :
 --   - pour un seul tirage, sans toucher au fichier :
---       CORRECTIONS=non pandoc -d cours fiche.md -o fiche_eleve.pdf
---   - pour un document qui ne s'imprime jamais avec ses corrections :
---       « corrections: false » dans son en-tête YAML.
+--       CORRECTIONS=oui pandoc -d cours fiche.md -o fiche_corrige.pdf
+--   - pour un document qui s'imprime toujours avec ses corrections :
+--       « corrections: true » dans son en-tête YAML.
+-- La variable l'emporte : CORRECTIONS=non donne toujours la version élève.
+-- Une valeur non reconnue (CORRECTIONS=ouii) donne la version élève.
 -- (pandoc -M corrections=false ne marche pas : les métadonnées de -M
 -- n'arrivent pas jusqu'au lecteur.)
 --
@@ -507,17 +510,28 @@ local function vaut_non(s)
   return s == "false" or s == "non" or s == "no" or s == "0"
 end
 
--- Vrai si la variable d'environnement CORRECTIONS ou, à défaut, l'en-tête
--- YAML demande de retirer les corrections. La variable l'emporte : elle
--- permet d'imprimer le corrigé d'un document marqué « corrections: false ».
--- Sans l'une ni l'autre, les corrections sont imprimées, comme avant.
-local function corrections_masquees(meta)
+local function vaut_oui(s)
+  s = s:lower()
+  return s == "true" or s == "oui" or s == "yes" or s == "1"
+end
+
+-- Vrai seulement si la variable d'environnement CORRECTIONS ou, à défaut,
+-- l'en-tête YAML demande d'imprimer les corrections. La variable l'emporte.
+-- Sans l'une ni l'autre, ou avec une valeur non reconnue : version élève.
+local function corrections_imprimees(meta)
   local env = os.getenv("CORRECTIONS")
-  if env and env ~= "" then return vaut_non(env) end
+  if env and env ~= "" then
+    if vaut_oui(env) then return true end
+    if not vaut_non(env) then
+      io.stderr:write("mkdocs.lua : CORRECTIONS=" .. env
+        .. " non reconnu (oui/non) ; version élève\n")
+    end
+    return false
+  end
   local v = meta.corrections
-  if v == nil or v == true then return false end
-  if v == false then return true end
-  return vaut_non(pandoc.utils.stringify(v))
+  if v == true then return true end
+  if v == nil or v == false then return false end
+  return vaut_oui(pandoc.utils.stringify(v))
 end
 
 -- Supprime les encadrés success, où qu'ils soient (y compris dans un autre
@@ -585,11 +599,7 @@ end
 --   - pour un document qui s'imprime toujours avec ses coups de pouce :
 --       « coups-de-pouce: true » dans son en-tête YAML.
 -- Comme pour CORRECTIONS, la variable d'environnement l'emporte sur l'en-tête.
-
-local function vaut_oui(s)
-  s = s:lower()
-  return s == "true" or s == "oui" or s == "yes" or s == "1"
-end
+-- (vaut_oui est définie en section 5.)
 
 local function coups_de_pouce_imprimes(meta)
   local env = os.getenv("COUPS_DE_POUCE")
@@ -624,7 +634,13 @@ function Reader(input, opts)
         .. " coup(s) de pouce retiré(s) ; COUPS_DE_POUCE=oui pour les imprimer\n")
     end
   end
-  if corrections_masquees(doc.meta) then
+  -- La décision est transmise aux filtres (examen.lua) par la métadonnée
+  -- corrections-imprimees : un seul endroit décide, le lecteur.
+  local corrige = corrections_imprimees(doc.meta)
+  doc.meta["corrections-imprimees"] = corrige
+  if corrige then
+    io.stderr:write("mkdocs.lua : CORRIGÉ, corrections imprimées (à ne pas publier)\n")
+  else
     doc = doc:walk({ Div = sans_corrections })
     io.stderr:write("mkdocs.lua : version élève, corrections retirées\n")
   end
