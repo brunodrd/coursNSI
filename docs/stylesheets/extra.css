@@ -46,3 +46,31 @@
           mask-image: var(--md-admonition-icon--savoir);
 }
 
+
+/* Bouton « Télécharger le cours en PDF » sous le titre (pages « pdf: true »,
+   injecté par my_theme_customizations/main.html) : compact, contour bleu
+   sur fond clair, coins légèrement arrondis ; se remplit au survol. */
+.md-typeset .bouton-pdf {
+  margin: -0.4rem 0 1.2rem;
+}
+.md-typeset .bouton-pdf .md-button {
+  padding: 0.35em 1em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--md-primary-fg-color);
+  background: transparent;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 0.3rem;
+  box-shadow: none;
+}
+.md-typeset .bouton-pdf .md-button:hover,
+.md-typeset .bouton-pdf .md-button:focus {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+}
+.md-typeset .bouton-pdf .md-button .twemoji svg {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+}
