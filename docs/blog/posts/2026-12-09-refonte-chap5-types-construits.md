@@ -22,13 +22,13 @@ Le **Chapitre V** de Première est entièrement réécrit : **six cours** courts
 
 !!! success "Accès direct aux ressources du Chapitre V"
     - 📖 **Les types construits :**
-        - [Cours 1 : Les tableaux](../../NSI1/S5/C5C1.md){ .md-button } [Exercices 1](../../NSI1/S5/C5E1.md){ .md-button .md-button--primary }
-        - [Cours 2 : P-uplets et dictionnaires](../../NSI1/S5/C5C2.md){ .md-button } [Exercices 2](../../NSI1/S5/C5E2.md){ .md-button .md-button--primary }
-        - [Cours 3 : Tableaux de tableaux](../../NSI1/S5/C5C3.md){ .md-button } [Exercices 3](../../NSI1/S5/C5E3.md){ .md-button .md-button--primary }
+        - [Cours 1 : Les tableaux](../../NSI1/C5/C5C1.md){ .md-button } [Exercices 1](../../NSI1/C5/C5E1.md){ .md-button .md-button--primary }
+        - [Cours 2 : P-uplets et dictionnaires](../../NSI1/C5/C5C2.md){ .md-button } [Exercices 2](../../NSI1/C5/C5E2.md){ .md-button .md-button--primary }
+        - [Cours 3 : Tableaux de tableaux](../../NSI1/C5/C5C3.md){ .md-button } [Exercices 3](../../NSI1/C5/C5E3.md){ .md-button .md-button--primary }
     - 🗂️ **Les données en table :**
-        - [Cours 4 : Importer une table](../../NSI1/S5/C5C4.md){ .md-button } [Exercices 4](../../NSI1/S5/C5E4.md){ .md-button .md-button--primary }
-        - [Cours 5 : Rechercher dans une table](../../NSI1/S5/C5C5.md){ .md-button } [Exercices 5](../../NSI1/S5/C5E5.md){ .md-button .md-button--primary }
-        - [Cours 6 : Trier et fusionner des tables](../../NSI1/S5/C5C6.md){ .md-button } [Exercices 6](../../NSI1/S5/C5E6.md){ .md-button .md-button--primary }
+        - [Cours 4 : Importer une table](../../NSI1/C5/C5C4.md){ .md-button } [Exercices 4](../../NSI1/C5/C5E4.md){ .md-button .md-button--primary }
+        - [Cours 5 : Rechercher dans une table](../../NSI1/C5/C5C5.md){ .md-button } [Exercices 5](../../NSI1/C5/C5E5.md){ .md-button .md-button--primary }
+        - [Cours 6 : Trier et fusionner des tables](../../NSI1/C5/C5C6.md){ .md-button } [Exercices 6](../../NSI1/C5/C5E6.md){ .md-button .md-button--primary }
 
 ---
 

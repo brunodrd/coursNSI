@@ -76,41 +76,40 @@ nav:
             - "📖 Cours 4 : coder un texte ASCII, ISO-8859-1, Unicode": NSI1/C3/C3C4.md
             - "✏️ Exercices 4 : textes": NSI1/C3/C3E5.md
         - "Chap. IV: Au coeur de l'ordinateur":
-            - "📖 COURS-ACTIVITÉ 1": NSI1/S4/C4C1.md
-            - "🧪 TP 1": NSI1/S4/C4TP1.md
-            - "✏️ Exercices 1": NSI1/S4/C4E1.md
-            - "📖 COURS 2": NSI1/S4/C4C2.md
-            - "🧪 TP 2": NSI1/S4/C4TP2.md 
-            - "✏️ Exercices 2": NSI1/S4/C4E2.md  
+            - "📖 COURS-ACTIVITÉ 1": NSI1/C4/C4C1.md
+            - "🧪 TP 1": NSI1/C4/C4TP1.md
+            - "✏️ Exercices 1": NSI1/C4/C4E1.md
+            - "📖 COURS 2": NSI1/C4/C4C2.md
+            - "🧪 TP 2": NSI1/C4/C4TP2.md 
+            - "✏️ Exercices 2": NSI1/C4/C4E2.md  
         - "Chap. V: Types construits":
-            - "📖 COURS 1": NSI1/S5/C5C1.md
-            - "✏️ EXERCICES E1": NSI1/S5/C5E1.md
-            - "📖 COURS 2": NSI1/S5/C5C2.md                        
-            - "✏️ EXERCICES E2": NSI1/S5/C5E2.md
-            - "📖 COURS 3": NSI1/S5/C5C3.md
-            - "✏️ EXERCICES E3": NSI1/S5/C5E3.md
-            - "📖 COURS 4": NSI1/S5/C5C4.md
-            - "✏️ EXERCICES E4": NSI1/S5/C5E4.md
-            - "📖 COURS 5": NSI1/S5/C5C5.md
-            - "✏️ EXERCICES E5": NSI1/S5/C5E5.md
-            - "📖 COURS 6": NSI1/S5/C5C6.md
-            - "✏️ EXERCICES E6": NSI1/S5/C5E6.md
+            - "📖 COURS 1": NSI1/C5/C5C1.md
+            - "✏️ EXERCICES E1": NSI1/C5/C5E1.md
+            - "📖 COURS 2": NSI1/C5/C5C2.md                        
+            - "✏️ EXERCICES E2": NSI1/C5/C5E2.md
+            - "📖 COURS 3": NSI1/C5/C5C3.md
+            - "✏️ EXERCICES E3": NSI1/C5/C5E3.md
+            - "📖 COURS 4": NSI1/C5/C5C4.md
+            - "✏️ EXERCICES E4": NSI1/C5/C5E4.md
+            - "📖 COURS 5": NSI1/C5/C5C5.md
+            - "✏️ EXERCICES E5": NSI1/C5/C5E5.md
+            - "📖 COURS 6": NSI1/C5/C5C6.md
+            - "✏️ EXERCICES E6": NSI1/C5/C5E6.md
             
         - "Chap. VI: IHM sur le web":
-            - "COURS 1": NSI1/S6/S6C1.md
-            - "ACTIVITÉ 1": NSI1/S6/S6A1.md
-            - "EXERCICES E2": NSI1/S6/S6E2.md
-            - "COURS 2": NSI1/S6/S6C2.md
-            - "COURS 3": NSI1/S6/S6C3.md
+            - "COURS 1": NSI1/C6/C6C1.md
+            - "ACTIVITÉ 1": NSI1/C6/C6A1.md
+            - "EXERCICES E2": NSI1/C6/C6E2.md
+            - "COURS 2": NSI1/C6/C6C2.md
+            - "COURS 3": NSI1/C6/C6C3.md
         - "Chap. VII: Algorithmique":
-            - "COURS 1": NSI1/S8/S8C1.md
-            - "COURS 2": NSI1/S8/S8C2.md
-            - "COURS 3": NSI1/S8/S8C3.md
-            - "COURS 4": NSI1/S8/S8C4.md
-            - "COURS 5: Algorithme glouton": NSI1/S8/S8C5.md
-            - "COURS 6: knn": NSI1/S8/S8C6.md
-            - "TP Iris de Fisher": NSI1/S8/correction_tp.md
-            - "Mini projet 1": NSI1/S8/pr3.md
+            - "COURS 1": NSI1/C7/C7C1.md
+            - "COURS 2": NSI1/C7/C7C2.md
+            - "COURS 3": NSI1/C7/C7C3.md
+            - "COURS 4": NSI1/C7/C7C4.md
+            - "COURS 5: Algorithme glouton": NSI1/C7/C7C5.md
+            - "COURS 6: knn": NSI1/C7/C7C6.md
+            - "Mini projet 1": NSI1/C7/C7P1.md
         - "Chap. VIII: Réseaux":
             - "📖 Cours 1 : architecture d'un réseau et adresses IP": NSI1/C8/C8C1.md
             - "✏️ Exercices 1 : adresses IP": NSI1/C8/C8E1.md
@@ -315,3 +314,58 @@ plugins:
       archive: true
       categories: true
       post_url_format: "{date}/{slug}"
+  # Anciennes URL de NSI1 (dossiers S4–S8 renommés C4–C7, décembre 2026)
+  - redirects:
+      redirect_maps:
+        'NSI1/C3/S3TP1.md': 'NSI1/C3/C3E1.md'
+        'NSI1/S1/S1C1.md': 'NSI1/C2/C2C1.md'
+        'NSI1/S4/C4C1.md': 'NSI1/C4/C4C1.md'
+        'NSI1/S4/C4C2.md': 'NSI1/C4/C4C2.md'
+        'NSI1/S4/C4E1.md': 'NSI1/C4/C4E1.md'
+        'NSI1/S4/C4E2.md': 'NSI1/C4/C4E2.md'
+        'NSI1/S4/C4TP1.md': 'NSI1/C4/C4TP1.md'
+        'NSI1/S4/C4TP2.md': 'NSI1/C4/C4TP2.md'
+        'NSI1/S4/S4A1.md': 'NSI1/C4/C4C1.md'
+        'NSI1/S4/S4C2.md': 'NSI1/C4/C4C2.md'
+        'NSI1/S4/S4E2.md': 'NSI1/C4/C4E2.md'
+        'NSI1/S5/C5C1.md': 'NSI1/C5/C5C1.md'
+        'NSI1/S5/C5C2.md': 'NSI1/C5/C5C2.md'
+        'NSI1/S5/C5C3.md': 'NSI1/C5/C5C3.md'
+        'NSI1/S5/C5C4.md': 'NSI1/C5/C5C4.md'
+        'NSI1/S5/C5C5.md': 'NSI1/C5/C5C5.md'
+        'NSI1/S5/C5C6.md': 'NSI1/C5/C5C6.md'
+        'NSI1/S5/C5E1.md': 'NSI1/C5/C5E1.md'
+        'NSI1/S5/C5E2.md': 'NSI1/C5/C5E2.md'
+        'NSI1/S5/C5E3.md': 'NSI1/C5/C5E3.md'
+        'NSI1/S5/C5E4.md': 'NSI1/C5/C5E4.md'
+        'NSI1/S5/C5E5.md': 'NSI1/C5/C5E5.md'
+        'NSI1/S5/C5E6.md': 'NSI1/C5/C5E6.md'
+        'NSI1/S5/S5A1.md': 'NSI1/C5/C5C1.md'
+        'NSI1/S5/S5C1.md': 'NSI1/C5/C5C1.md'
+        'NSI1/S5/S5C2.md': 'NSI1/C5/C5C2.md'
+        'NSI1/S5/S5C3.md': 'NSI1/C5/C5C3.md'
+        'NSI1/S5/S5C3a.md': 'NSI1/C5/C5C3.md'
+        'NSI1/S5/S5C3b.md': 'NSI1/C5/C5C3.md'
+        'NSI1/S5/S5C4.md': 'NSI1/C5/C5C4.md'
+        'NSI1/S5/S5C5.md': 'NSI1/C5/C5C5.md'
+        'NSI1/S5/S5C6.md': 'NSI1/C5/C5C6.md'
+        'NSI1/S5/S5E1.md': 'NSI1/C5/C5E1.md'
+        'NSI1/S5/S5E2.md': 'NSI1/C5/C5E2.md'
+        'NSI1/S5/S5E3.md': 'NSI1/C5/C5E3.md'
+        'NSI1/S5/S5E4.md': 'NSI1/C5/C5E4.md'
+        'NSI1/S6/S6A1.md': 'NSI1/C6/C6A1.md'
+        'NSI1/S6/S6C1.md': 'NSI1/C6/C6C1.md'
+        'NSI1/S6/S6C2.md': 'NSI1/C6/C6C2.md'
+        'NSI1/S6/S6C3.md': 'NSI1/C6/C6C3.md'
+        'NSI1/S6/S6E2.md': 'NSI1/C6/C6E2.md'
+        'NSI1/S7/S7C1.md': 'NSI1/C5/C5C2.md'
+        'NSI1/S7/S7C2.md': 'NSI1/C5/C5C4.md'
+        'NSI1/S7/S7E1.md': 'NSI1/C5/C5E3.md'
+        'NSI1/S8/S8C1.md': 'NSI1/C7/C7C1.md'
+        'NSI1/S8/S8C2.md': 'NSI1/C7/C7C2.md'
+        'NSI1/S8/S8C3.md': 'NSI1/C7/C7C3.md'
+        'NSI1/S8/S8C4.md': 'NSI1/C7/C7C4.md'
+        'NSI1/S8/S8C5.md': 'NSI1/C7/C7C5.md'
+        'NSI1/S8/S8C6.md': 'NSI1/C7/C7C6.md'
+        'NSI1/S8/correction_tp.md': 'NSI1/C7/C7C6.md'
+        'NSI1/S8/pr3.md': 'NSI1/C7/C7P1.md'

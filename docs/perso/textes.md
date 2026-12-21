@@ -24,7 +24,7 @@ Pour compléter, la page [Vidéos](videos.md) propose des conférences sur des s
 
 **Ce qu'on y lit.** Pourquoi `b = a` ne copie-t-il pas un tableau ? Pourquoi `t.sort()` modifie-t-il aussi `u` ? Judicaël Courant répond avec une seule « règle d'or » : en Python, une variable contient l'**adresse** d'un objet. Il en tire une « distinction fondamentale » : **modifier une variable** (lui faire désigner un autre objet) n'est pas **modifier un objet**. Chaque exemple est accompagné d'un schéma de la mémoire.
 
-**L'intérêt en NSI.** C'est l'explication complète des pièges du [cours C5C1](../NSI1/S5/C5C1.md) (section 5, alias et copie) et du [cours C5C3](../NSI1/S5/C5C3.md) (la fausse grille `[[0] * p] * n`). C'est aussi le texte le plus accessible de cette page, et le complément écrit de la [vidéo de Nina Zakharenko](videos.md#memoire).
+**L'intérêt en NSI.** C'est l'explication complète des pièges du [cours C5C1](../NSI1/C5/C5C1.md) (section 5, alias et copie) et du [cours C5C3](../NSI1/C5/C5C3.md) (la fausse grille `[[0] * p] * n`). C'est aussi le texte le plus accessible de cette page, et le complément écrit de la [vidéo de Nina Zakharenko](videos.md#memoire).
 
 ??? info "Hors programme"
     Le modèle de la mémoire (tas et pile), l'opérateur `+=` sur un tableau, `copy`, `deepcopy` et les tableaux NumPy sont hors programme.
@@ -280,7 +280,7 @@ Pour compléter, la page [Vidéos](videos.md) propose des conférences sur des s
 
 **Ce qu'on y lit.** Que se passe-t-il vraiment quand une fonction est appelée ? L'article compile de petits programmes en C, puis lit le code machine produit, en assembleur x86-64. On y voit la fonction réserver sa place sur la **pile**, ranger ses variables locales, puis rendre la main grâce à une **adresse de retour** stockée juste à côté. Pour finir, l'auteur modifie cette adresse, et son programme exécute une fonction qu'il n'a jamais appelée.
 
-**L'intérêt en NSI.** On y retrouve les registres et le langage machine du [cours sur l'architecture de von Neumann](../NSI1/S4/C4C2.md), et la **pile d'appels** qui rend possible la [récursivité](../NSITerm/LP2/C1C1.md). Le dernier exemple montre aussi pourquoi un débordement de tableau, en C, est une faille de sécurité, et pas un simple bug.
+**L'intérêt en NSI.** On y retrouve les registres et le langage machine du [cours sur l'architecture de von Neumann](../NSI1/C4/C4C2.md), et la **pile d'appels** qui rend possible la [récursivité](../NSITerm/LP2/C1C1.md). Le dernier exemple montre aussi pourquoi un débordement de tableau, en C, est une faille de sécurité, et pas un simple bug.
 
 ??? info "Hors programme"
     Le langage C, l'assembleur x86-64, les registres `rbp` et `rsp` et la mémoire virtuelle sont hors programme.

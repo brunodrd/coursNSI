@@ -28,7 +28,7 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| Événements clés de l'histoire de l'informatique | Situer dans le temps les principaux événements de l'histoire de l'informatique et leurs protagonistes. | [I, cours 1](NSI1/C1/C1C1.md), [II, cours 1](NSI1/C2/C2C1.md), [IV, cours 2](NSI1/S4/C4C2.md), au fil des chapitres |
+| Événements clés de l'histoire de l'informatique | Situer dans le temps les principaux événements de l'histoire de l'informatique et leurs protagonistes. | [I, cours 1](NSI1/C1/C1C1.md), [II, cours 1](NSI1/C2/C2C1.md), [IV, cours 2](NSI1/C4/C4C2.md), au fil des chapitres |
 
 ### Représentation des données : types et valeurs de base
 
@@ -38,7 +38,7 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 | Représentation binaire d'un entier relatif | Évaluer le nombre de bits nécessaires à l'écriture en base 2 d'un entier, de la somme ou du produit de deux nombres entiers. | [III, cours 1](NSI1/C3/C3C1.md), [III, cours 2](NSI1/C3/C3C2.md) |
 |  | Utiliser le complément à 2. | [III, cours 2](NSI1/C3/C3C2.md) |
 | Représentation approximative des nombres réels : notion de nombre flottant | Calculer sur quelques exemples la représentation de nombres réels : 0.1, 0.25 ou 1/3. | [III, cours 3](NSI1/C3/C3C3.md) |
-| Valeurs booléennes : 0, 1. Opérateurs booléens : and, or, not. Expressions booléennes | Dresser la table d'une expression booléenne. | [IV, cours 1](NSI1/S4/C4C1.md) |
+| Valeurs booléennes : 0, 1. Opérateurs booléens : and, or, not. Expressions booléennes | Dresser la table d'une expression booléenne. | [IV, cours 1](NSI1/C4/C4C1.md) |
 | Représentation d'un texte en machine. Exemples des encodages ASCII, ISO-8859-1, Unicode | Identifier l'intérêt des différents systèmes d'encodage. | [III, cours 4](NSI1/C3/C3C4.md) |
 |  | Convertir un fichier texte dans différents formats d'encodage. | [III, cours 4](NSI1/C3/C3C4.md) |
 
@@ -46,49 +46,49 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| p-uplets. p-uplets nommés | Écrire une fonction renvoyant un p-uplet de valeurs. | [V, cours 2](NSI1/S5/C5C2.md) |
-| Tableau indexé, tableau donné en compréhension | Lire et modifier les éléments d'un tableau grâce à leurs index. | [V, cours 1](NSI1/S5/C5C1.md) |
-|  | Construire un tableau par compréhension. | [V, cours 1](NSI1/S5/C5C1.md) |
-|  | Utiliser des tableaux de tableaux pour représenter des matrices : notation `a [i] [j]`. | [V, cours 3](NSI1/S5/C5C3.md) |
-|  | Itérer sur les éléments d'un tableau. | [V, cours 1](NSI1/S5/C5C1.md) |
-| Dictionnaires par clés et valeurs | Construire une entrée de dictionnaire. | [V, cours 2](NSI1/S5/C5C2.md) |
-|  | Itérer sur les éléments d'un dictionnaire. | [V, cours 2](NSI1/S5/C5C2.md) |
+| p-uplets. p-uplets nommés | Écrire une fonction renvoyant un p-uplet de valeurs. | [V, cours 2](NSI1/C5/C5C2.md) |
+| Tableau indexé, tableau donné en compréhension | Lire et modifier les éléments d'un tableau grâce à leurs index. | [V, cours 1](NSI1/C5/C5C1.md) |
+|  | Construire un tableau par compréhension. | [V, cours 1](NSI1/C5/C5C1.md) |
+|  | Utiliser des tableaux de tableaux pour représenter des matrices : notation `a [i] [j]`. | [V, cours 3](NSI1/C5/C5C3.md) |
+|  | Itérer sur les éléments d'un tableau. | [V, cours 1](NSI1/C5/C5C1.md) |
+| Dictionnaires par clés et valeurs | Construire une entrée de dictionnaire. | [V, cours 2](NSI1/C5/C5C2.md) |
+|  | Itérer sur les éléments d'un dictionnaire. | [V, cours 2](NSI1/C5/C5C2.md) |
 
 ### Traitement de données en tables
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| Indexation de tables | Importer une table depuis un fichier texte tabulé ou un fichier CSV. | [V, cours 4](NSI1/S5/C5C4.md) |
-| Recherche dans une table | Rechercher les lignes d'une table vérifiant des critères exprimés en logique propositionnelle. | [V, cours 5](NSI1/S5/C5C5.md) |
-| Tri d'une table | Trier une table suivant une colonne. | [V, cours 6](NSI1/S5/C5C6.md) |
-| Fusion de tables | Construire une nouvelle table en combinant les données de deux tables. | [V, cours 6](NSI1/S5/C5C6.md) |
+| Indexation de tables | Importer une table depuis un fichier texte tabulé ou un fichier CSV. | [V, cours 4](NSI1/C5/C5C4.md) |
+| Recherche dans une table | Rechercher les lignes d'une table vérifiant des critères exprimés en logique propositionnelle. | [V, cours 5](NSI1/C5/C5C5.md) |
+| Tri d'une table | Trier une table suivant une colonne. | [V, cours 6](NSI1/C5/C5C6.md) |
+| Fusion de tables | Construire une nouvelle table en combinant les données de deux tables. | [V, cours 6](NSI1/C5/C5C6.md) |
 
 ### Interactions entre l'homme et la machine sur le Web
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| Modalités de l'interaction entre l'homme et la machine. Événements | Identifier les différents composants graphiques permettant d'interagir avec une application Web. | [VI, activité 1](NSI1/S6/S6A1.md) |
-|  | Identifier les événements que les fonctions associées aux différents composants graphiques sont capables de traiter. | [VI, activité 1](NSI1/S6/S6A1.md) |
-| Interaction avec l'utilisateur dans une page Web | Analyser et modifier les méthodes exécutées lors d'un clic sur un bouton d'une page Web. | [VI, activité 1](NSI1/S6/S6A1.md) |
-| Interaction client-serveur. Requêtes HTTP, réponses du serveur | Distinguer ce qui est exécuté sur le client ou sur le serveur et dans quel ordre. | [VI, cours 2](NSI1/S6/S6C2.md) |
+| Modalités de l'interaction entre l'homme et la machine. Événements | Identifier les différents composants graphiques permettant d'interagir avec une application Web. | [VI, activité 1](NSI1/C6/C6A1.md) |
+|  | Identifier les événements que les fonctions associées aux différents composants graphiques sont capables de traiter. | [VI, activité 1](NSI1/C6/C6A1.md) |
+| Interaction avec l'utilisateur dans une page Web | Analyser et modifier les méthodes exécutées lors d'un clic sur un bouton d'une page Web. | [VI, activité 1](NSI1/C6/C6A1.md) |
+| Interaction client-serveur. Requêtes HTTP, réponses du serveur | Distinguer ce qui est exécuté sur le client ou sur le serveur et dans quel ordre. | [VI, cours 2](NSI1/C6/C6C2.md) |
 |  | Distinguer ce qui est mémorisé dans le client et retransmis au serveur. | page à venir |
-|  | Reconnaître quand et pourquoi la transmission est chiffrée. | [VI, cours 3](NSI1/S6/S6C3.md) |
-| Formulaire d'une page Web | Analyser le fonctionnement d'un formulaire simple. | [VI, cours 3](NSI1/S6/S6C3.md) |
-|  | Distinguer les transmissions de paramètres par les requêtes POST ou GET. | [VI, cours 3](NSI1/S6/S6C3.md) |
+|  | Reconnaître quand et pourquoi la transmission est chiffrée. | [VI, cours 3](NSI1/C6/C6C3.md) |
+| Formulaire d'une page Web | Analyser le fonctionnement d'un formulaire simple. | [VI, cours 3](NSI1/C6/C6C3.md) |
+|  | Distinguer les transmissions de paramètres par les requêtes POST ou GET. | [VI, cours 3](NSI1/C6/C6C3.md) |
 
 ### Architectures matérielles et systèmes d'exploitation
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| Modèle d'architecture séquentielle (von Neumann) | Distinguer les rôles et les caractéristiques des différents constituants d'une machine. | [IV, cours 2](NSI1/S4/C4C2.md) |
-|  | Dérouler l'exécution d'une séquence d'instructions simples du type langage machine. | [IV, cours 2](NSI1/S4/C4C2.md) |
+| Modèle d'architecture séquentielle (von Neumann) | Distinguer les rôles et les caractéristiques des différents constituants d'une machine. | [IV, cours 2](NSI1/C4/C4C2.md) |
+|  | Dérouler l'exécution d'une séquence d'instructions simples du type langage machine. | [IV, cours 2](NSI1/C4/C4C2.md) |
 | Transmission de données dans un réseau. Protocoles de communication. Architecture d'un réseau | Mettre en évidence l'intérêt du découpage des données en paquets et de leur encapsulation. | [VIII, cours 2](NSI1/C8/C8C2.md), [exercices 2](NSI1/C8/C8E2.md) |
 |  | Dérouler le fonctionnement d'un protocole simple de récupération de perte de paquets (bit alterné). | [VIII, cours 3](NSI1/C8/C8C3.md), [exercices 3](NSI1/C8/C8E3.md) |
 |  | Simuler ou mettre en œuvre un réseau. | [VIII, cours 1](NSI1/C8/C8C1.md), [TP 1](NSI1/C8/C8TP1.md), [TP 2](NSI1/C8/C8TP2.md) |
 | Systèmes d'exploitation | Identifier les fonctions d'un système d'exploitation. | [I, cours 1](NSI1/C1/C1C1.md) |
 |  | Utiliser les commandes de base en ligne de commande. | [I, cours 2](NSI1/C1/C1C2.md) |
 |  | Gérer les droits et permissions d'accès aux fichiers. | [I, cours 3](NSI1/C1/C1C3.md) |
-| Périphériques d'entrée et de sortie. Interface Homme-Machine (IHM) | Identifier le rôle des capteurs et actionneurs. | [IV, cours 2](NSI1/S4/C4C2.md) |
+| Périphériques d'entrée et de sortie. Interface Homme-Machine (IHM) | Identifier le rôle des capteurs et actionneurs. | [IV, cours 2](NSI1/C4/C4C2.md) |
 |  | Réaliser par programmation une IHM répondant à un cahier des charges donné. | page à venir |
 
 ### Langages et programmation
@@ -107,13 +107,13 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| Parcours séquentiel d'un tableau | Écrire un algorithme de recherche d'une occurrence sur des valeurs de type quelconque. | [VII, cours 3](NSI1/S8/S8C3.md) |
-|  | Écrire un algorithme de recherche d'un extremum, de calcul d'une moyenne. | [VII, cours 3](NSI1/S8/S8C3.md) |
-| Tris par insertion, par sélection | Écrire un algorithme de tri. | [VII, cours 1](NSI1/S8/S8C1.md), [VII, cours 2](NSI1/S8/S8C2.md) |
-|  | Décrire un invariant de boucle qui prouve la correction des tris par insertion, par sélection. | [VII, cours 1](NSI1/S8/S8C1.md), [VII, cours 2](NSI1/S8/S8C2.md) |
-| Algorithme des k plus proches voisins | Écrire un algorithme qui prédit la classe d'un élément en fonction de la classe majoritaire de ses k plus proches voisins. | [VII, cours 6](NSI1/S8/S8C6.md) |
-| Recherche dichotomique dans un tableau trié | Montrer la terminaison de la recherche dichotomique à l'aide d'un variant de boucle. | [VII, cours 4](NSI1/S8/S8C4.md) |
-| Algorithmes gloutons | Résoudre un problème grâce à un algorithme glouton. | [VII, cours 5](NSI1/S8/S8C5.md) |
+| Parcours séquentiel d'un tableau | Écrire un algorithme de recherche d'une occurrence sur des valeurs de type quelconque. | [VII, cours 3](NSI1/C7/C7C3.md) |
+|  | Écrire un algorithme de recherche d'un extremum, de calcul d'une moyenne. | [VII, cours 3](NSI1/C7/C7C3.md) |
+| Tris par insertion, par sélection | Écrire un algorithme de tri. | [VII, cours 1](NSI1/C7/C7C1.md), [VII, cours 2](NSI1/C7/C7C2.md) |
+|  | Décrire un invariant de boucle qui prouve la correction des tris par insertion, par sélection. | [VII, cours 1](NSI1/C7/C7C1.md), [VII, cours 2](NSI1/C7/C7C2.md) |
+| Algorithme des k plus proches voisins | Écrire un algorithme qui prédit la classe d'un élément en fonction de la classe majoritaire de ses k plus proches voisins. | [VII, cours 6](NSI1/C7/C7C6.md) |
+| Recherche dichotomique dans un tableau trié | Montrer la terminaison de la recherche dichotomique à l'aide d'un variant de boucle. | [VII, cours 4](NSI1/C7/C7C4.md) |
+| Algorithmes gloutons | Résoudre un problème grâce à un algorithme glouton. | [VII, cours 5](NSI1/C7/C7C5.md) |
 
 ## 3. 📗 Le programme de Terminale
 
