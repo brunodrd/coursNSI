@@ -1,0 +1,17 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[sommet] (A) at (0,0) {A};
+\node[sommet] (B) at (3.4,1.8) {B};
+\node[sommet] (C) at (3.4,-1.8) {C};
+\node[sommet] (E) at (7.2,1.8) {E};
+\node[sommet] (D) at (7.2,-1.8) {D};
+\draw[lien] (A) -- node[poids]{10} (B);
+\draw[lien] (A) -- node[poids]{1} (C);
+\draw[lien] (B) -- node[poids]{10} (C);
+\draw[lien] (B) -- node[poids]{1} (E);
+\draw[lien] (C) -- node[poids]{1} (D);
+\draw[lien] (D) -- node[poids]{0,1} (E);
+\node[font=\sffamily\small, text=gray, align=left, anchor=west] at (8.3,0) {sommet = routeur\\arête = liaison\\poids = coût OSPF};
+\end{tikzpicture}
+\end{document}

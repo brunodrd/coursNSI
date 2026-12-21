@@ -1,0 +1,11 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\foreach \i in {1,...,4} {
+  \node[routeur] (R\i) at ({3*(\i-1)},0) {R\i};
+  \node[reseau] (N\i) at ({3*(\i-1)},-1.6) {N\i};
+  \draw[lien] (R\i) -- (N\i);
+}
+\foreach \a/\b in {1/2,2/3,3/4} \draw[lien] (R\a) -- (R\b);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,12 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[routeur] (A) at (0,0) {A};
+\node[routeur] (B) at (2.8,1.4) {B};
+\node[routeur] (C) at (2.8,-1.4) {C};
+\node[routeur] (D) at (5.6,1.4) {D};
+\node[routeur] (E) at (5.6,-1.4) {E};
+\node[routeur] (F) at (8.4,0) {F};
+\foreach \a/\b in {A/B,A/C,B/C,B/D,C/E,D/E,D/F,E/F} \draw[lien] (\a) -- (\b);
+\end{tikzpicture}
+\end{document}

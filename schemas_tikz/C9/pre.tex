@@ -1,0 +1,18 @@
+\documentclass[tikz, border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning, arrows.meta, decorations.pathreplacing, calc, shapes.geometric}
+\definecolor{valcol}{HTML}{DCEBFA}
+\definecolor{refcol}{HTML}{FDEBD3}
+\definecolor{trait}{HTML}{2B3A55}
+\definecolor{accent}{HTML}{C0392B}
+\tikzset{
+  routeur/.style={draw=trait, very thick, fill=valcol, rounded corners=3pt, minimum width=10mm, minimum height=8mm, font=\sffamily\bfseries},
+  reseau/.style={draw=trait, thick, fill=refcol, ellipse, inner sep=2pt, font=\sffamily\small, align=center},
+  sommet/.style={draw=trait, very thick, fill=valcol, circle, minimum size=9mm, font=\sffamily\bfseries},
+  lien/.style={draw=trait, thick},
+  etiq/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.5pt, text=trait},
+  oct/.style={font=\sffamily\scriptsize, text=gray},
+  poids/.style={font=\sffamily\small, fill=white, inner sep=1.5pt, text=accent},
+}

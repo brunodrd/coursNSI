@@ -1,0 +1,21 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[routeur] (A) at (0,4.2) {A};
+\node[routeur] (B) at (5,4.2) {B};
+\node[routeur] (D) at (5,2.4) {D};
+\node[routeur] (C) at (0,2.0) {C};
+\node[routeur] (F) at (-3,0.6) {F};
+\node[routeur] (E) at (3,0.6) {E};
+\node[routeur] (G) at (0,-0.8) {G};
+\draw[lien] (A) -- node[etiq]{10 Gbit/s} (B);
+\draw[lien] (A) -- node[etiq, sloped]{10 Gbit/s} (D);
+\draw[lien] (B) -- node[etiq]{?} (D);
+\draw[lien] (A) -- node[etiq]{10 Mbit/s} (C);
+\draw[lien] (C) -- node[etiq, sloped]{100 Mbit/s} (F);
+\draw[lien] (C) -- node[etiq, sloped]{50 Mbit/s} (E);
+\draw[lien] (D) -- node[etiq, sloped]{100 Gbit/s} (E);
+\draw[lien] (F) -- node[etiq, sloped]{100 Mbit/s} (G);
+\draw[lien] (E) -- node[etiq, sloped]{100 Mbit/s} (G);
+\end{tikzpicture}
+\end{document}
