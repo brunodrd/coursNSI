@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 📖 Cours Dictionnaires
 
 !!! abstract "Les objectifs du cours"
