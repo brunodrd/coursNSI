@@ -111,14 +111,15 @@ nav:
             - "COURS 6: knn": NSI1/S8/S8C6.md
             - "TP Iris de Fisher": NSI1/S8/correction_tp.md
             - "Mini projet 1": NSI1/S8/pr3.md
-        - "Chap. VIII: Réseau":
-            - "COURS 1": NSI1/Reseau/c16c3.md
-            - "ACTIVITÉ 1": NSI1/Reseau/c16a.md
-            - "COURS 2": NSI1/Reseau/c17c2.md
-            - "ACTIVITÉ 2": NSI1/Reseau/c17a.md    
-            - "COURS 3": NSI1/Reseau/c18c2.md
-            - "ACTIVITÉ 3": NSI1/Reseau/c18a.md
-            - "ACTIVITÉ 4": NSI1/Reseau/c19a.md       
+        - "Chap. VIII: Réseaux":
+            - "📖 Cours 1 : architecture d'un réseau et adresses IP": NSI1/C8/C8C1.md
+            - "✏️ Exercices 1 : adresses IP": NSI1/C8/C8E1.md
+            - "📖 Cours 2 : paquets et protocoles": NSI1/C8/C8C2.md
+            - "✏️ Exercices 2 : paquets et encapsulation": NSI1/C8/C8E2.md
+            - "🧪 TP 1 : un réseau local avec Filius": NSI1/C8/C8TP1.md
+            - "📖 Cours 3 : le protocole du bit alterné": NSI1/C8/C8C3.md
+            - "✏️ Exercices 3 : bit alterné": NSI1/C8/C8E3.md
+            - "🧪 TP 2 : relier deux réseaux avec Filius": NSI1/C8/C8TP2.md
     - "NSITerm":
         - "Chap. I Récursivité":
             - "📖 Cours": NSITerm/LP2/C1C1.md

@@ -1,0 +1,13 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[poste] (a) at (0,0) {A};
+\node[routeur] (r) at (5.5,0) {R};
+\node[poste] (b) at (11,0) {B};
+\draw[lien] (a) -- (r) -- (b);
+\node[draw=trait, thick, fill=gray!15, font=\sffamily\scriptsize, align=left, anchor=north] at (2.75,-0.8) {trame 1 :\\MAC source : A\\MAC destination : R};
+\node[draw=trait, thick, fill=gray!15, font=\sffamily\scriptsize, align=left, anchor=north] at (8.25,-0.8) {trame 2 :\\MAC source : R\\MAC destination : B};
+\node[draw=accent, thick, fill=refcol!60, font=\sffamily\scriptsize, align=left, anchor=south] at (5.5,0.8) {paquet IP (identique de bout en bout) :\\IP source : A \quad IP destination : B};
+\end{tikzpicture}
+\end{document}

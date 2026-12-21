@@ -32,9 +32,10 @@ def define_env(env):
             if len(morceaux) < 3 or titre is None:
                 continue
             quand = (yaml.safe_load(morceaux[1]) or {}).get("date")
-            if isinstance(quand, datetime.datetime):
-                quand = quand.date()
-            if isinstance(quand, datetime.date) and quand <= datetime.date.today():
+            # une date seule compte pour minuit ; une heure départage deux billets du même jour
+            if isinstance(quand, datetime.date) and not isinstance(quand, datetime.datetime):
+                quand = datetime.datetime.combine(quand, datetime.time.min)
+            if isinstance(quand, datetime.datetime) and quand <= datetime.datetime.now():
                 billets.append((quand, fichier.name, titre.group(1).strip()))
         if not billets:
             return ""

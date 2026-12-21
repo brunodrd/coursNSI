@@ -1,0 +1,19 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[switch] (s1) at (0,0) {commutateur 1};
+\node[switch] (s2) at (9,0) {commutateur 2};
+\node[poste] (a) at (-1.2,-2) {A\\\texttt{.1}};
+\node[poste] (b) at (1.2,-2) {B\\\texttt{.2}};
+\node[poste] (c) at (7.8,-2) {C\\\texttt{.1}};
+\node[poste] (d) at (10.2,-2) {D\\\texttt{.2}};
+\foreach \p/\s in {a/s1,b/s1,c/s2,d/s2} \draw[lien] (\p.north) -- (\p.north |- \s.south);
+\node[routeur] (r) at (4.5,0) {R};
+\draw[lien] (s1.east) -- node[font=\ttfamily\scriptsize, above, near end]{.254} (r.west);
+\draw[lien] (r.east) -- node[font=\ttfamily\scriptsize, above, near start]{.254} (s2.west);
+\node[note, align=center] at (0,1.3) {réseau 192.168.1.0/24};
+\node[note, align=center] at (9,1.3) {réseau 192.168.2.0/24};
+\node[note, align=center, anchor=north] at (4.5,-0.8) {routeur :\\une interface\\dans chaque\\réseau};
+\end{tikzpicture}
+\end{document}

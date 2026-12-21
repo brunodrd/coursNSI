@@ -1,0 +1,16 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[draw=trait, thick, fill=valcol, minimum width=9cm, minimum height=8mm, font=\sffamily\small] (f) at (4.5,0) {};
+\foreach \i in {1,...,6} {\draw[trait, thick, dashed] (\i*9/6,0.4) -- (\i*9/6,-0.4);}
+\foreach \i in {1,...,6} {
+ \node[draw=trait, thick, fill=refcol, minimum width=4mm, minimum height=7mm, inner sep=0pt, font=\sffamily\scriptsize] at (\i*1.55-1.2,-2.0) {};
+ \node[draw=trait, thick, fill=valcol, minimum width=9mm, minimum height=7mm, font=\sffamily\small] (p\i) at (\i*1.55-0.55,-2.0) {\i};
+}
+\node[note] at (4.5,0.75) {fichier à envoyer (une suite de bits)};
+\draw[fleche] (4.5,-0.5) -- (4.5,-1.5);
+\node[note, anchor=west] at (4.7,-1.0) {découpage};
+\node[note, anchor=north, align=center] at (4.5,-2.5) {6 paquets numérotés ; chacun a son en-tête (adresses, numéro…)};
+\end{tikzpicture}
+\end{document}

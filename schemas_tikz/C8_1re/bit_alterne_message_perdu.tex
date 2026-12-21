@@ -1,0 +1,32 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[font=\sffamily\bfseries] at (2.4,0.5) {Alice};
+\node[font=\sffamily\bfseries] at (8.6,0.5) {Bob};
+\draw[trait, thick, -{Stealth[length=3mm]}] (2.4,0.15) -- (2.4,-6.2);
+\draw[trait, thick, -{Stealth[length=3mm]}] (8.6,0.15) -- (8.6,-6.2);
+\node[note, anchor=north west] at (8.7,-6.05) {temps};
+\node[font=\sffamily\small, text=trait, anchor=west, align=left] at (8.75,-0.3) {attend le drapeau 0};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-0.4) {M0, drapeau 0};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-0.4) -- (8.6,-1.1);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (5.50,-0.75) {M0 · 0};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-1.1) {M0 gardé ;\\attend maintenant le drapeau 1};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-1.2) -- (2.4,-1.9);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (5.50,-1.55) {ACK 0};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-2.1) {M1, drapeau 1};
+\draw[trait, thick] (2.4,-2.1) -- (5.81,-2.48);
+\node[accent, font=\sffamily\bfseries\Large] at (5.81,-2.48) {$\times$};
+\node[accent, font=\sffamily\scriptsize, anchor=south] at (5.81,-2.36) {perdu};
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (4.26,-2.31) {M1 · 1};
+\draw[decorate, decoration={brace, amplitude=4pt}, accent] (2.28,-3.9) -- (2.28,-2.1);
+\node[font=\sffamily\small, text=accent, anchor=east, align=right] at (2.25,-3.2) {délai dépassé};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-3.9) {M1 renvoyé, drapeau 1};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-3.9) -- (8.6,-4.6);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (5.50,-4.25) {M1 · 1};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-4.6) {M1 gardé ;\\attend maintenant le drapeau 0};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-4.7) -- (2.4,-5.4);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (5.50,-5.05) {ACK 1};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-5.7) {M2, drapeau 0};
+\end{tikzpicture}
+\end{document}

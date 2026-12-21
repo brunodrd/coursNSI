@@ -82,9 +82,9 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 |:--|:--|:--|
 | Modèle d'architecture séquentielle (von Neumann) | Distinguer les rôles et les caractéristiques des différents constituants d'une machine. | [IV, cours 2](NSI1/S4/C4C2.md) |
 |  | Dérouler l'exécution d'une séquence d'instructions simples du type langage machine. | [IV, cours 2](NSI1/S4/C4C2.md) |
-| Transmission de données dans un réseau. Protocoles de communication. Architecture d'un réseau | Mettre en évidence l'intérêt du découpage des données en paquets et de leur encapsulation. | [VIII, cours 2](NSI1/Reseau/c17c2.md) |
-|  | Dérouler le fonctionnement d'un protocole simple de récupération de perte de paquets (bit alterné). | [VIII, cours 3](NSI1/Reseau/c18c2.md) |
-|  | Simuler ou mettre en œuvre un réseau. | [VIII, cours 1](NSI1/Reseau/c16c3.md), [VIII, activité 4](NSI1/Reseau/c19a.md) |
+| Transmission de données dans un réseau. Protocoles de communication. Architecture d'un réseau | Mettre en évidence l'intérêt du découpage des données en paquets et de leur encapsulation. | [VIII, cours 2](NSI1/C8/C8C2.md), [exercices 2](NSI1/C8/C8E2.md) |
+|  | Dérouler le fonctionnement d'un protocole simple de récupération de perte de paquets (bit alterné). | [VIII, cours 3](NSI1/C8/C8C3.md), [exercices 3](NSI1/C8/C8E3.md) |
+|  | Simuler ou mettre en œuvre un réseau. | [VIII, cours 1](NSI1/C8/C8C1.md), [TP 1](NSI1/C8/C8TP1.md), [TP 2](NSI1/C8/C8TP2.md) |
 | Systèmes d'exploitation | Identifier les fonctions d'un système d'exploitation. | [I, cours 1](NSI1/C1/C1C1.md) |
 |  | Utiliser les commandes de base en ligne de commande. | [I, cours 2](NSI1/C1/C1C2.md) |
 |  | Gérer les droits et permissions d'accès aux fichiers. | [I, cours 3](NSI1/C1/C1C3.md) |

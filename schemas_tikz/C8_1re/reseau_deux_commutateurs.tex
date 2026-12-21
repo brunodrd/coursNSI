@@ -1,0 +1,12 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[switch, minimum width=60mm] (S1) at (2.7,0) {commutateur 1};
+\node[switch, minimum width=40mm] (S2) at (10,0) {commutateur 2};
+\foreach \n/\x in {A/0.5,B/2.7,C/4.9} {\node[poste] at (\x,-2.1) {\n}; \draw[lien] (\x,-1.65) -- (\x,-0.35);}
+\foreach \n/\x in {D/9,E/11} {\node[poste] at (\x,-2.1) {\n}; \draw[lien] (\x,-1.65) -- (\x,-0.35);}
+\draw[lien, very thick] (S1.east) -- node[note, below=4pt, align=center]{câble entre\\commutateurs} (S2.west);
+\node[note, anchor=north] at (6,-2.9) {les cinq postes forment un seul réseau local};
+\end{tikzpicture}
+\end{document}

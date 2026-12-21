@@ -1,0 +1,33 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[font=\sffamily\bfseries] at (2.4,0.5) {Alice};
+\node[font=\sffamily\bfseries] at (8.6,0.5) {Bob};
+\draw[trait, thick, -{Stealth[length=3mm]}] (2.4,0.15) -- (2.4,-6.0);
+\draw[trait, thick, -{Stealth[length=3mm]}] (8.6,0.15) -- (8.6,-6.0);
+\node[note, anchor=north west] at (8.7,-5.85) {temps};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-0.4) {M0};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-0.4) -- (8.6,-1.1);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (5.50,-0.75) {M0};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-1.1) {M0 gardé};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-1.2) -- (2.4,-1.9);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (5.50,-1.55) {ACK};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-2.1) {M1};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-2.1) -- (8.6,-2.8);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (5.50,-2.45) {M1};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-2.8) {M1 gardé};
+\draw[vert, thick] (8.6,-2.9) -- (5.19,-3.29);
+\node[accent, font=\sffamily\bfseries\Large] at (5.19,-3.29) {$\times$};
+\node[accent, font=\sffamily\scriptsize, anchor=south] at (5.19,-3.17) {perdu};
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (6.74,-3.11) {ACK};
+\draw[decorate, decoration={brace, amplitude=4pt}, accent] (2.28,-4.2) -- (2.28,-2.1);
+\node[font=\sffamily\small, text=accent, anchor=east, align=right] at (2.25,-3.5) {délai dépassé};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-4.2) {M1 renvoyé};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-4.2) -- (8.6,-4.9);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (5.50,-4.55) {M1};
+\node[font=\sffamily\small, text=accent, anchor=west, align=left] at (8.75,-4.9) {M1 gardé\\une 2\textsuperscript{e} fois !};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-5.1) -- (2.4,-5.8);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (5.50,-5.45) {ACK};
+\end{tikzpicture}
+\end{document}

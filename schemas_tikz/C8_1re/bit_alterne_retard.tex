@@ -1,0 +1,31 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[font=\sffamily\bfseries] at (2.4,0.5) {Alice};
+\node[font=\sffamily\bfseries] at (8.6,0.5) {Bob};
+\draw[trait, thick, -{Stealth[length=3mm]}] (2.4,0.15) -- (2.4,-6.6);
+\draw[trait, thick, -{Stealth[length=3mm]}] (8.6,0.15) -- (8.6,-6.6);
+\node[note, anchor=north west] at (8.7,-6.449999999999999) {temps};
+\node[font=\sffamily\small, text=trait, anchor=west, align=left] at (8.75,-0.3) {attend le drapeau 1};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-0.5) {M1, drapeau 1};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-0.5) -- (8.6,-3.6);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (3.76,-1.18) {M1 · 1};
+\draw[decorate, decoration={brace, amplitude=4pt}, accent] (2.28,-1.9) -- (2.28,-0.5);
+\node[font=\sffamily\small, text=accent, anchor=east, align=right] at (2.25,-1.3) {délai dépassé};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-1.9) {M1 renvoyé, drapeau 1};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-1.9) -- (8.6,-2.6);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (7.05,-2.42) {M1 · 1};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-2.6) {M1 gardé ;\\attend maintenant le drapeau 0};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-2.7) -- (2.4,-3.4);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (7.67,-2.81) {ACK 1};
+\node[font=\sffamily\small, text=accent, anchor=west, align=left] at (8.75,-3.6) {drapeau 1 reçu, mais Bob attend 0 :\\le retardataire est jeté};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-3.9) -- (2.4,-4.6);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (5.50,-4.25) {ACK 1};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-3.6) {M2, drapeau 0};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-3.6) -- (8.6,-5.6);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (7.36,-5.20) {M2 · 0};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-5.6) {M2 gardé ;\\attend maintenant le drapeau 1};
+\node[font=\sffamily\small, text=accent, anchor=east, align=right] at (2.25,-4.6) {ACK 1 en double :\\ignoré};
+\end{tikzpicture}
+\end{document}

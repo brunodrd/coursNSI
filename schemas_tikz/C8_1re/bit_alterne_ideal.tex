@@ -1,0 +1,29 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[font=\sffamily\bfseries] at (2.4,0.5) {Alice};
+\node[font=\sffamily\bfseries] at (8.6,0.5) {Bob};
+\draw[trait, thick, -{Stealth[length=3mm]}] (2.4,0.15) -- (2.4,-5.6);
+\draw[trait, thick, -{Stealth[length=3mm]}] (8.6,0.15) -- (8.6,-5.6);
+\node[note, anchor=north west] at (8.7,-5.449999999999999) {temps};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-0.4) {M0, drapeau 0};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-0.4) -- (8.6,-1.1);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (5.50,-0.75) {M0 · 0};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-1.1) {M0 gardé};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-1.2) -- (2.4,-1.9);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (5.50,-1.55) {ACK 0};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-2.1) {M1, drapeau 1};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-2.1) -- (8.6,-2.8);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (5.50,-2.45) {M1 · 1};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-2.8) {M1 gardé};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-2.9) -- (2.4,-3.6);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (5.50,-3.25) {ACK 1};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (2.25,-3.8) {M2, drapeau 0};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (2.4,-3.8) -- (8.6,-4.5);
+\node[font=\sffamily\small, text=trait, fill=white, inner sep=1pt] at (5.50,-4.15) {M2 · 0};
+\node[font=\sffamily\small, text=vert, anchor=west, align=left] at (8.75,-4.5) {M2 gardé};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (8.6,-4.6) -- (2.4,-5.3);
+\node[font=\sffamily\small, text=vert, fill=white, inner sep=1pt] at (5.50,-4.95) {ACK 0};
+\end{tikzpicture}
+\end{document}

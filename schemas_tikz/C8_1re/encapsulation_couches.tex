@@ -1,0 +1,22 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\tikzset{bloc/.style={draw=trait, thick, minimum height=7mm, inner sep=1pt, font=\sffamily\scriptsize, anchor=west}}
+\newcommand{\eth}[1]{\node[bloc, fill=gray!25, minimum width=15mm] at (3.0,#1) {en-tête Eth.};}
+\newcommand{\ip}[1]{\node[bloc, fill=refcol!50, minimum width=15mm] at (4.5,#1) {en-tête IP};}
+\newcommand{\tcp}[1]{\node[bloc, fill=refcol, minimum width=16mm] at (6.0,#1) {en-tête TCP};}
+\newcommand{\don}[1]{\node[bloc, fill=valcol, minimum width=30mm, font=\sffamily\small] at (7.6,#1) {données};}
+\foreach \y/\c/\p in {0/application/HTTP, -1.2/transport/TCP, -2.4/internet/IP, -3.6/accès réseau/Ethernet}
+  \node[anchor=east, font=\sffamily\small, align=right] at (2.8,\y) {\textbf{\c}\\\p};
+\don{0}
+\tcp{-1.2}\don{-1.2}
+\ip{-2.4}\tcp{-2.4}\don{-2.4}
+\eth{-3.6}\ip{-3.6}\tcp{-3.6}\don{-3.6}
+\node[bloc, fill=gray!25, minimum width=7mm] at (10.6,-3.6) {fin};
+\foreach \y/\t in {0/message, -1.2/segment, -2.4/paquet, -3.6/trame} \node[note, anchor=west] at (11.45,\y) {\t};
+\draw[fleche, accent] (13.0,0.3) -- (13.0,-3.9);
+\node[font=\sffamily\small, text=accent, align=left, anchor=west] at (13.1,-1.8) {envoi :\\on ajoute\\un en-tête\\à chaque\\couche};
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, gray] (4.5,-4.05) -- (10.6,-4.05) node[midway, below=6pt, note]{contenu de la trame : le paquet IP};
+\end{tikzpicture}
+\end{document}

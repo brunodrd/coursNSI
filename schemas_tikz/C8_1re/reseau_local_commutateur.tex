@@ -1,0 +1,10 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[switch, minimum width=95mm] (S) at (4.5,0) {commutateur (switch)};
+\foreach \n/\x in {A/0,B/3,C/6,D/9} {\node[poste] (\n) at (\x,-2.2) {poste \n};
+  \draw[lien] (\n.north) -- (\x,-0.35);}
+\node[note, anchor=north] at (4.5,-3.0) {un câble par poste ; chaque poste peut joindre les trois autres};
+\end{tikzpicture}
+\end{document}
