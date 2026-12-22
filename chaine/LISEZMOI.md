@@ -10,6 +10,7 @@ Ce dossier est hors de `docs/` : il n'apparaît pas sur le site.
 | `installer.sh` | dépôt → poste ; à lancer sur un poste neuf |
 | `versions.txt` | versions des outils lors de la dernière sauvegarde |
 | `pdf_chapitre.sh` | PDF élève des cours d'un chapitre, publiés avec un bouton sur le site |
+| `livre_exercices.sh` | livre d'exercices de Première (PDF élève), hors du site |
 
 On modifie toujours les fichiers dans `~/.local/share/pandoc/`, jamais ici :
 la sauvegarde suivante écraserait la modification.
@@ -25,6 +26,21 @@ Le script ajoute `pdf: true` à l'en-tête du cours (bouton « Télécharger le 
 en PDF » sous le titre), produit `CxCy.pdf` à côté du `.md` en version élève, et
 refuse d'écrire un PDF où subsiste une correction. `pdf: false` dans l'en-tête
 exclut un cours. Vérifier avec `mkdocs serve`, puis lancer `deploy.sh`.
+
+## Livre d'exercices de Première
+
+```bash
+bash chaine/livre_exercices.sh                    # ~/Téléchargements/livre_exercices_NSI1.pdf
+bash chaine/livre_exercices.sh --coups-de-pouce   # avec les coups de pouce
+```
+
+Le script relit la navigation de `mkdocs.yml` à chaque lancement et prend les
+feuilles `CnEk.md` de la section NSI1, dans l'ordre (ni TP, ni activité). Un
+chapitre = un chapitre du livre, au numéro du site ; une feuille = une section
+(III.2) ; les exercices gardent leur numéro. Version élève imposée : le livre
+n'est pas écrit si une correction subsiste. Les feuilles « provisoires »
+(chapitre en réécriture) se règlent en tête du script (`PROVISOIRES`).
+Profil pandoc : `defaults/livre.yaml`, `custom/livre.lua`, `custom/livre.tex`.
 
 ## Réinstaller sur un poste neuf
 

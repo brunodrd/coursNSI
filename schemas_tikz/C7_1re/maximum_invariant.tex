@@ -1,0 +1,23 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[trie, minimum width=10mm] (c0) at (0.00,0.00) {12};
+\node[ind] at (0.00,-0.62) {0};
+\node[trie, minimum width=10mm] (c1) at (1.00,0.00) {7};
+\node[ind] at (1.00,-0.62) {1};
+\node[trie, minimum width=10mm] (c2) at (2.00,0.00) {25};
+\node[ind] at (2.00,-0.62) {2};
+\node[cle, minimum width=10mm] (c3) at (3.00,0.00) {3};
+\node[ind] at (3.00,-0.62) {3};
+\node[case, minimum width=10mm] (c4) at (4.00,0.00) {18};
+\node[ind] at (4.00,-0.62) {4};
+\node[case, minimum width=10mm] (c5) at (5.00,0.00) {9};
+\node[ind] at (5.00,-0.62) {5};
+\node[etiq, anchor=east] at (-0.8,0) {\texttt{t}};
+\draw[vert, decorate, decoration={brace, amplitude=5pt}, very thick] (-0.5,0.6) -- (2.5,0.6) node[midway, above=4pt, font=\sffamily\small, text=vert, align=center] {déjà examinés\\le plus grand : 25};
+\draw[flecheR] (3,1.9) node[above, text=accent, font=\sffamily\small] {\texttt{i = 3}} -- (c3.north);
+\node[boite, fill=refcol, anchor=west] (m) at (6.0,0) {\texttt{maxi = 25}};
+\node[note, anchor=north] at (2.9,-1.0) {Avant chaque tour : \texttt{maxi} est le plus grand des éléments déjà examinés.};
+\end{tikzpicture}
+\end{document}

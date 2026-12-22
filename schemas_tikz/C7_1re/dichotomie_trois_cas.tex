@@ -1,0 +1,19 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[case, minimum width=10mm] (c0) at (0.00,0.00) {};
+\node[case, minimum width=10mm] (c1) at (1.00,0.00) {};
+\node[case, minimum width=10mm] (c2) at (2.00,0.00) {};
+\node[case, minimum width=10mm] (c3) at (3.00,0.00) {};
+\node[cle, minimum width=10mm] (c4) at (4.00,0.00) {$t[m]$};
+\node[case, minimum width=10mm] (c5) at (5.00,0.00) {};
+\node[case, minimum width=10mm] (c6) at (6.00,0.00) {};
+\node[case, minimum width=10mm] (c7) at (7.00,0.00) {};
+\node[case, minimum width=10mm] (c8) at (8.00,0.00) {};
+\node[ind] at (0,-0.62) {g}; \node[ind] at (4,-0.62) {m}; \node[ind] at (8,-0.62) {d};
+\draw[trait, decorate, decoration={brace, amplitude=5pt}, very thick] (-0.5,0.6) -- (3.5,0.6) node[midway, above=4pt, etiq] {si $x < t[m]$ : on cherche ici\\(nouvelle borne $d = m-1$)};
+\draw[trait, decorate, decoration={brace, amplitude=5pt}, very thick] (4.5,0.6) -- (8.5,0.6) node[midway, above=4pt, etiq] {si $x > t[m]$ : on cherche ici\\(nouvelle borne $g = m+1$)};
+\node[etiq, text=accent] at (4,-1.3) {si $x = t[m]$ : trouvé};
+\end{tikzpicture}
+\end{document}

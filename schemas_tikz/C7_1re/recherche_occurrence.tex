@@ -1,0 +1,30 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[case, minimum width=10mm] (c0) at (0.00,0.00) {12};
+\node[ind] at (0.00,-0.62) {0};
+\node[case, minimum width=10mm] (c1) at (1.00,0.00) {7};
+\node[ind] at (1.00,-0.62) {1};
+\node[case, minimum width=10mm] (c2) at (2.00,0.00) {25};
+\node[ind] at (2.00,-0.62) {2};
+\node[cle, minimum width=10mm] (c3) at (3.00,0.00) {3};
+\node[ind] at (3.00,-0.62) {3};
+\node[case, minimum width=10mm] (c4) at (4.00,0.00) {18};
+\node[ind] at (4.00,-0.62) {4};
+\node[case, minimum width=10mm] (c5) at (5.00,0.00) {9};
+\node[ind] at (5.00,-0.62) {5};
+\node[etiq, anchor=east] at (-0.8,0) {\texttt{t}};
+\draw[fleche] (0,1.4) -- (c0.north);
+\node[font=\sffamily\small, text=trait] at (0,1.75) {$\neq$ 3};
+\draw[fleche] (1,1.4) -- (c1.north);
+\node[font=\sffamily\small, text=trait] at (1,1.75) {$\neq$ 3};
+\draw[fleche] (2,1.4) -- (c2.north);
+\node[font=\sffamily\small, text=trait] at (2,1.75) {$\neq$ 3};
+\draw[flecheR] (3,1.4) -- (c3.north);
+\node[font=\sffamily\small, text=accent] at (3,1.75) {3 = 3};
+\node[note, anchor=west] at (4.6,1.6) {4 comparaisons :\\on s'arrête, on renvoie \texttt{True}};
+\node[note, anchor=west] at (3.6,-1.15) {cases 4 et 5 jamais examinées};
+\draw[gray, decorate, decoration={brace, amplitude=5pt}, thick] (5.45,-0.75) -- (3.55,-0.75);
+\end{tikzpicture}
+\end{document}

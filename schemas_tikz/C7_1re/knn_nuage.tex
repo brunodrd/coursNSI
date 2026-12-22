@@ -1,0 +1,32 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\begin{scope}[xshift=0cm]
+\draw[gray!40] (0,0) grid[step=0.72] (7.20,7.20);
+\draw[fleche] (0,0) -- (7.49,0) node[below left, etiq] {force};
+\draw[fleche] (0,0) -- (0,7.49) node[above, etiq] {courage};
+\node[ind] at (0.00,-0.25) {0};
+\node[ind, anchor=east] at (-0.05,0.00) {0};
+\node[ind] at (3.60,-0.25) {10};
+\node[ind, anchor=east] at (-0.05,3.60) {10};
+\node[ind, anchor=east] at (-0.05,7.20) {20};
+\node[draw=trait, fill=valcol, circle, inner sep=0pt, minimum size=2.6mm] at (1.44,5.40) {};
+\node[draw=trait, fill=valcol, circle, inner sep=0pt, minimum size=2.6mm] at (2.16,6.48) {};
+\node[draw=trait, fill=valcol, circle, inner sep=0pt, minimum size=2.6mm] at (1.08,3.96) {};
+\node[draw=trait, fill=valcol, circle, inner sep=0pt, minimum size=2.6mm] at (2.88,5.04) {};
+\node[draw=trait, fill=valcol, circle, inner sep=0pt, minimum size=2.6mm] at (2.52,3.60) {};
+\node[draw=trait, fill=valcol, circle, inner sep=0pt, minimum size=2.6mm] at (3.96,5.76) {};
+\node[draw=accent, fill=refcol, regular polygon, regular polygon sides=3, inner sep=0pt, minimum size=3.6mm] at (5.04,2.16) {};
+\node[draw=accent, fill=refcol, regular polygon, regular polygon sides=3, inner sep=0pt, minimum size=3.6mm] at (4.32,1.44) {};
+\node[draw=accent, fill=refcol, regular polygon, regular polygon sides=3, inner sep=0pt, minimum size=3.6mm] at (5.76,3.24) {};
+\node[draw=accent, fill=refcol, regular polygon, regular polygon sides=3, inner sep=0pt, minimum size=3.6mm] at (3.60,2.52) {};
+\node[draw=accent, fill=refcol, regular polygon, regular polygon sides=3, inner sep=0pt, minimum size=3.6mm] at (6.12,1.44) {};
+\node[draw=accent, fill=refcol, regular polygon, regular polygon sides=3, inner sep=0pt, minimum size=3.6mm] at (4.68,3.24) {};
+\node[draw=accent, fill=refcol, regular polygon, regular polygon sides=3, inner sep=0pt, minimum size=3.6mm] at (3.24,3.96) {};
+\node[draw=trait, very thick, fill=white, star, star points=5, inner sep=0pt, minimum size=4.2mm] at (3.60,4.32) {};
+\end{scope}
+\node[draw=trait, fill=valcol, circle, inner sep=0pt, minimum size=2.6mm] at (8.0,6.5) {};\node[etiq, anchor=west] at (8.2,6.5) {Chevalier};\node[draw=accent, fill=refcol, regular polygon, regular polygon sides=3, inner sep=0pt, minimum size=3.6mm] at (8.0,6.0) {};\node[etiq, anchor=west] at (8.2,6.0) {Fantassin};\node[draw=trait, very thick, fill=white, star, star points=5, inner sep=0pt, minimum size=4.2mm] at (8.0,5.5) {};\node[etiq, anchor=west] at (8.2,5.5) {inconnu};
+\node[note, anchor=west, text width=5.5cm] at (7.8,4.0) {Nouveau personnage :\\force 10, courage 12.\\Quel est son type ?};
+\end{tikzpicture}
+\end{document}

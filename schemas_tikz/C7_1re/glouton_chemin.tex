@@ -1,0 +1,36 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\begin{scope}[xshift=0cm]
+\node[etiq, text=accent] at (0.93,2.67) {\textbf{Glouton : le plus proche d'abord}};
+\draw[accent, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (0.00,0.00) -- (1.24,0.62);
+\draw[accent, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (1.24,0.62) -- (3.72,0.62);
+\draw[accent, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (3.72,0.62) -- (4.34,1.86);
+\draw[accent, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (4.34,1.86) -- (-1.86,0.00);
+\draw[accent, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (-1.86,0.00) -- (-2.48,1.86);
+\node[draw=trait, thick, circle, fill=refcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (0.00,0.00) {O};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (1.24,0.62) {A};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (-1.86,0.00) {B};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (-2.48,1.86) {C};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (3.72,0.62) {D};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (4.34,1.86) {E};
+\node[note] at (0.93,-0.81) {O – A – D – E – B – C\quad longueur totale $\approx$ 22{,}1};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\node[etiq, text=vert] at (0.93,2.67) {\textbf{Meilleur parcours}};
+\draw[vert, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (0.00,0.00) -- (-1.86,0.00);
+\draw[vert, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (-1.86,0.00) -- (-2.48,1.86);
+\draw[vert, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (-2.48,1.86) -- (1.24,0.62);
+\draw[vert, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (1.24,0.62) -- (3.72,0.62);
+\draw[vert, very thick, -{Stealth[length=2.5mm]}, shorten >=5pt, shorten <=5pt] (3.72,0.62) -- (4.34,1.86);
+\node[draw=trait, thick, circle, fill=refcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (0.00,0.00) {O};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (1.24,0.62) {A};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (-1.86,0.00) {B};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (-2.48,1.86) {C};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (3.72,0.62) {D};
+\node[draw=trait, thick, circle, fill=valcol, inner sep=1.5pt, minimum size=5mm, font=\sffamily\small] at (4.34,1.86) {E};
+\node[note] at (0.93,-0.81) {O – B – C – A – D – E\quad longueur totale $\approx$ 18{,}7};
+\end{scope}
+\end{tikzpicture}
+\end{document}

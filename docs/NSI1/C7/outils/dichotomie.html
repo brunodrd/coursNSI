@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche dichotomique, pas à pas</title>
+<style>
+  :root {
+    --valcol: #DCEBFA; --vertclair: #DFF2E3; --refcol: #FDEBD3;
+    --trait: #2B3A55; --accent: #C0392B; --vert: #1E8449; --gris: #EEEEEE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--trait); background: #fff; max-width: 980px; margin-inline: auto;
+  }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .sous-titre { margin: 0 0 14px; color: #555; font-size: .95rem; }
+  .barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .barre label { font-size: .9rem; }
+  input[type=text] { font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; padding: 5px 8px;
+    border: 1px solid #aab; border-radius: 4px; width: 15em; }
+  button {
+    font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--trait); background: #fff; color: var(--trait);
+  }
+  button.principal { background: var(--trait); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0b400; outline-offset: 1px; }
+  .grille { display: grid; grid-template-columns: minmax(0, 1fr) 345px; gap: 18px; }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } }
+  .scene { border: 1px solid #dde; border-radius: 8px; padding: 18px 14px 12px; min-height: 250px; }
+  .zone-tableau { position: relative; display: flex; gap: 0; justify-content: center; margin-top: 34px; }
+  .case { width: 54px; position: relative; text-align: center; }
+  .valeur {
+    height: 50px; line-height: 48px; font-size: 1.35rem; border: 2px solid var(--trait); margin-left: -2px;
+    background: var(--valcol); transition: background .25s, color .25s;
+  }
+  .case:first-child .valeur { margin-left: 0; }
+  .valeur.trie { background: var(--vertclair); }
+  .valeur.ancien { background: var(--gris); color: #999; }
+  .valeur.actif { background: var(--refcol); outline: 3px solid var(--accent); outline-offset: -3px; position: relative; z-index: 1; }
+  .indice { font-size: .78rem; color: #888; margin-top: 3px; }
+  .pointeur { position: absolute; top: -30px; left: 0; right: 0; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .85rem; font-weight: bold; }
+  .pointeur.i { color: var(--vert); }
+  .pointeur.j { color: var(--accent); }
+  .sous { display: flex; justify-content: center; gap: 22px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .cle { border: 2px solid var(--accent); background: var(--refcol); border-radius: 4px; padding: 6px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; min-width: 8.5em; text-align: center; }
+  .compteurs { font-size: .9rem; color: #555; }
+  .message { margin-top: 16px; padding: 10px 12px; background: #f6f8fb; border-left: 4px solid var(--trait);
+    border-radius: 3px; font-size: 1rem; line-height: 1.45; min-height: 3.2em; }
+  .message code, .legende code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #e9edf3; padding: 0 3px; border-radius: 3px; }
+  pre.code { margin: 0; padding: 10px 0; background: #fafafa; border: 1px solid #dde; border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.55; overflow-x: auto; }
+  pre.code span { display: block; padding: 0 10px; white-space: pre; }
+  pre.code span.courante { background: var(--refcol); box-shadow: inset 4px 0 0 var(--accent); }
+  pre.code .num { color: #999; display: inline; padding: 0; margin-right: 8px; }
+  .legende { font-size: .82rem; color: #555; margin-top: 10px; line-height: 1.6; }
+  .pastille { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--trait); vertical-align: -2px; margin-right: 4px; }
+  .controle { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .progression { font-size: .85rem; color: #666; margin-left: auto; }
+  .erreur { color: var(--accent); font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Recherche dichotomique, pas à pas</h1>
+<p class="sous-titre">Cours C7C5 – Avancez étape par étape et suivez la ligne du programme exécutée.</p>
+
+<div class="barre">
+  <label for="saisie">Tableau trié :</label>
+  <input id="saisie" type="text" value="2, 5, 8, 12, 16, 23, 38, 56, 72, 91" style="width:20em" aria-describedby="aide-saisie">
+  <label for="cherche">valeur cherchée :</label>
+  <input id="cherche" type="text" value="40" style="width:4em">
+  <button id="charger">Charger</button>
+  <button id="hasard">Au hasard</button>
+  <span id="aide-saisie" class="erreur" role="status"></span>
+</div>
+
+<div class="grille">
+  <div>
+    <div class="scene">
+      <div class="zone-tableau" id="tableau" aria-label="État du tableau"></div>
+      <div class="sous">
+        <div class="cle" id="cle">x = –</div>
+        <div class="compteurs" id="compteurs"></div>
+      </div>
+      <div class="message" id="message" aria-live="polite"></div>
+    </div>
+    <div class="controle">
+      <button id="debut" title="Revenir au début">⏮ Début</button>
+      <button id="prec" title="Étape précédente (flèche gauche)">◀ Précédent</button>
+      <button id="suiv" class="principal" title="Étape suivante (flèche droite)">Suivant ▶</button>
+      <button id="auto">▶ Lecture</button>
+      <label for="vitesse" style="font-size:.85rem">vitesse</label>
+      <input id="vitesse" type="range" min="300" max="2000" step="100" value="1100" style="direction: rtl; width: 90px">
+      <span class="progression" id="progression"></span>
+    </div>
+  </div>
+  <div>
+    <pre class="code" id="code" aria-label="Programme Python"></pre>
+    <div class="legende">
+      <span class="pastille" style="background:var(--valcol)"></span>zone de recherche, de <code>t[g]</code> à <code>t[d]</code><br>
+      <span class="pastille" style="background:var(--gris)"></span>case éliminée<br>
+      <span class="pastille" style="background:var(--refcol); border-color:var(--accent)"></span>case du milieu <code>t[m]</code><br>
+      <span class="pastille" style="background:var(--vertclair)"></span>valeur trouvée<br>
+      <b style="color:var(--vert)">g</b> et <b style="color:var(--vert)">d</b> : bornes de la zone ; <b style="color:var(--accent)">m</b> : milieu.
+    </div>
+  </div>
+</div>
+
+<script>
+const CODE = [
+  "def recherche_dichotomique(x, t):",
+  "    g = 0",
+  "    d = len(t) - 1",
+  "    while g <= d:",
+  "        m = (g + d) // 2",
+  "        if t[m] == x:",
+  "            return m",
+  "        elif t[m] < x:",
+  "            g = m + 1",
+  "        else:",
+  "            d = m - 1",
+  "    return None"
+];
+let X = 40;
+
+// Construit la liste de tous les états de la recherche de X dans t (trié).
+function etats(t, x) {
+  const n = t.length;
+  const liste = [];
+  let tours = 0, g = null, d = null, m = null, trouve = -1;
+  function ajoute(o) {
+    liste.push(Object.assign({ t, g, d, m, tours, trouve, x }, o));
+  }
+  ajoute({ ligne: -1, msg: `On cherche ${x} dans un tableau trié de ${n} éléments.` });
+  g = 0;
+  ajoute({ ligne: 1, msg: "Au départ, la zone de recherche commence à la première case : <code>g = 0</code>." });
+  d = n - 1;
+  ajoute({ ligne: 2, msg: `… et finit à la dernière : <code>d = ${d}</code>. La zone contient <code>d - g + 1 = ${d - g + 1}</code> cases.` });
+  while (true) {
+    if (g <= d) {
+      ajoute({ ligne: 3, m: null, msg: `<code>g = ${g}</code> et <code>d = ${d}</code> : <code>g &lt;= d</code>, la zone n'est pas vide (${d - g + 1} case${d - g + 1 > 1 ? "s" : ""}). On fait un tour de plus.` });
+      tours++;
+      m = Math.floor((g + d) / 2);
+      ajoute({ ligne: 4, msg: `Tour ${tours} : case du milieu <code>m = (${g} + ${d}) // 2 = ${m}</code>. <code>t[${m}]</code> vaut ${t[m]}.` });
+      if (t[m] === x) {
+        trouve = m;
+        ajoute({ ligne: 5, msg: `<code>t[${m}]</code> vaut ${t[m]}, égal à ${x} : trouvé !` });
+        ajoute({ ligne: 6, msg: `On renvoie l'indice ${m}, après ${tours} tour${tours > 1 ? "s" : ""}.`, fin: true });
+        return liste;
+      }
+      ajoute({ ligne: 5, msg: `<code>t[${m}]</code> vaut ${t[m]}, différent de ${x}.` });
+      if (t[m] < x) {
+        ajoute({ ligne: 7, msg: `${t[m]} &lt; ${x} : comme le tableau est trié, toutes les cases jusqu'à <code>m</code> sont trop petites. On garde la partie droite.` });
+        g = m + 1;
+        ajoute({ ligne: 8, m: null, msg: `<code>g = m + 1 = ${g}</code> : la zone va de ${g} à ${d}, soit <code>d - g + 1 = ${Math.max(d - g + 1, 0)}</code> case${d - g + 1 > 1 ? "s" : ""}.` });
+      } else {
+        ajoute({ ligne: 7, msg: `${t[m]} &gt; ${x} : toutes les cases à partir de <code>m</code> sont trop grandes. On garde la partie gauche.` });
+        d = m - 1;
+        ajoute({ ligne: 10, m: null, msg: `<code>d = m - 1 = ${d}</code> : la zone va de ${g} à ${d}, soit <code>d - g + 1 = ${Math.max(d - g + 1, 0)}</code> case${d - g + 1 > 1 ? "s" : ""}.` });
+      }
+      m = null;
+    } else {
+      ajoute({ ligne: 3, msg: `<code>g = ${g}</code> et <code>d = ${d}</code> : <code>g &gt; d</code>, la zone est vide (<code>d - g + 1 = 0</code>). La boucle s'arrête.` });
+      ajoute({ ligne: 11, msg: `${x} n'est pas dans le tableau : on renvoie <code>None</code>, après ${tours} tour${tours > 1 ? "s" : ""}.`, fin: true });
+      return liste;
+    }
+  }
+}
+
+const el = id => document.getElementById(id);
+let liste = [], pos = 0, minuteur = null;
+
+function afficher() {
+  const e = liste[pos];
+  const zone = el("tableau");
+  zone.innerHTML = "";
+  e.t.forEach((v, k) => {
+    const c = document.createElement("div");
+    c.className = "case";
+    const val = document.createElement("div");
+    let cls = "valeur";
+    const dedans = e.g !== null && e.d !== null && k >= e.g && k <= e.d;
+    if (e.g !== null && e.d !== null && !dedans) cls += " ancien";
+    if (k === e.trouve) cls += " trie";
+    if (k === e.m) cls += " actif";
+    val.className = cls;
+    val.textContent = v;
+    c.appendChild(val);
+    const ind = document.createElement("div");
+    ind.className = "indice"; ind.textContent = k;
+    c.appendChild(ind);
+    const p = [];
+    if (e.g === k) p.push('<span class="pointeur i" style="position:static">g</span>');
+    if (e.m === k) p.push('<span class="pointeur j" style="position:static">m</span>');
+    if (e.d === k) p.push('<span class="pointeur i" style="position:static">d</span>');
+    if (p.length) {
+      const d = document.createElement("div");
+      d.className = "pointeur"; d.innerHTML = p.join(" ");
+      c.appendChild(d);
+    }
+    zone.appendChild(c);
+  });
+  // bornes hors du tableau (g = n ou d = -1)
+  if (e.d === -1) {
+    const c = document.createElement("div"); c.className = "case"; c.style.width = "0";
+    c.innerHTML = '<div class="pointeur i" style="left:-30px; right:auto">d=-1</div>';
+    zone.insertBefore(c, zone.firstChild);
+  }
+  if (e.g !== null && e.g === e.t.length) {
+    const c = document.createElement("div"); c.className = "case"; c.style.width = "0";
+    c.innerHTML = `<div class="pointeur i" style="left:4px; right:auto">g=${e.g}</div>`;
+    zone.appendChild(c);
+  }
+  const taille = (e.g !== null && e.d !== null) ? Math.max(e.d - e.g + 1, 0) : "–";
+  el("cle").textContent = `x = ${e.x}`;
+  el("compteurs").textContent = `tours : ${e.tours}   taille de la zone d - g + 1 : ${taille}`;
+  el("message").innerHTML = e.msg;
+  el("code").innerHTML = CODE.map((l, k) =>
+    `<span class="${k === e.ligne ? "courante" : ""}"><span class="num">${String(k + 1).padStart(2, " ")}</span>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") || " "}</span>`).join("");
+  el("progression").textContent = `étape ${pos + 1} / ${liste.length}`;
+  el("prec").disabled = el("debut").disabled = pos === 0;
+  el("suiv").disabled = pos === liste.length - 1;
+  if (pos === liste.length - 1) arreter();
+}
+
+function charger(t, x) { arreter(); X = x; liste = etats(t, x); pos = 0;
+  el("saisie").value = t.join(", "); el("cherche").value = x; afficher(); }
+function lire(texte) {
+  const morceaux = texte.split(/[,; ]+/).filter(s => s !== "");
+  const t = morceaux.map(Number);
+  if (t.length === 0 || t.some(v => !Number.isFinite(v))) return "Écrivez des nombres séparés par des virgules.";
+  if (t.length > 16) return "Seize éléments au plus.";
+  for (let k = 0; k + 1 < t.length; k++)
+    if (t[k] > t[k + 1]) return "Le tableau doit être trié dans l'ordre croissant : c'est la précondition de la recherche dichotomique.";
+  return t;
+}
+function arreter() { clearInterval(minuteur); minuteur = null; el("auto").textContent = "▶ Lecture"; }
+
+el("charger").onclick = () => {
+  const r = lire(el("saisie").value);
+  const x = Number(el("cherche").value);
+  let err = typeof r === "string" ? r : "";
+  if (!err && (el("cherche").value.trim() === "" || !Number.isFinite(x))) err = "La valeur cherchée doit être un nombre.";
+  el("aide-saisie").textContent = err;
+  if (!err) charger(r, x);
+};
+for (const id of ["saisie", "cherche"])
+  el(id).addEventListener("keydown", ev => { if (ev.key === "Enter") el("charger").click(); });
+el("hasard").onclick = () => {
+  const n = 8 + Math.floor(Math.random() * 6);
+  const t = []; let v = Math.floor(Math.random() * 5);
+  for (let k = 0; k < n; k++) { t.push(v); v += 1 + Math.floor(Math.random() * 9); }
+  const x = Math.random() < 0.5 ? t[Math.floor(Math.random() * n)] : t[0] + Math.floor(Math.random() * (t[n - 1] - t[0] + 3)) - 1;
+  charger(t, x);
+};
+el("suiv").onclick = () => { if (pos < liste.length - 1) { pos++; afficher(); } };
+el("prec").onclick = () => { arreter(); if (pos > 0) { pos--; afficher(); } };
+el("debut").onclick = () => { arreter(); pos = 0; afficher(); };
+el("auto").onclick = () => {
+  if (minuteur) { arreter(); return; }
+  if (pos === liste.length - 1) pos = 0;
+  el("auto").textContent = "⏸ Pause";
+  minuteur = setInterval(() => { if (pos < liste.length - 1) { pos++; afficher(); } else arreter(); }, +el("vitesse").value);
+};
+el("vitesse").oninput = () => { if (minuteur) { arreter(); el("auto").click(); } };
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  if (ev.key === "ArrowRight") el("suiv").click();
+  if (ev.key === "ArrowLeft") el("prec").click();
+});
+
+charger([2, 5, 8, 12, 16, 23, 38, 56, 72, 91], 40);
+</script>
+</body>
+</html>

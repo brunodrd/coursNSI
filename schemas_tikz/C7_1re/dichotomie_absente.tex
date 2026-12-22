@@ -1,0 +1,65 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[case, minimum width=10mm] (r0c0) at (0.00,0.00) {2};
+\node[case, minimum width=10mm] (r0c1) at (1.00,0.00) {5};
+\node[case, minimum width=10mm] (r0c2) at (2.00,0.00) {8};
+\node[case, minimum width=10mm] (r0c3) at (3.00,0.00) {12};
+\node[cle, minimum width=10mm] (r0c4) at (4.00,0.00) {16};
+\node[case, minimum width=10mm] (r0c5) at (5.00,0.00) {23};
+\node[case, minimum width=10mm] (r0c6) at (6.00,0.00) {38};
+\node[case, minimum width=10mm] (r0c7) at (7.00,0.00) {56};
+\node[case, minimum width=10mm] (r0c8) at (8.00,0.00) {72};
+\node[case, minimum width=10mm] (r0c9) at (9.00,0.00) {91};
+\node[etiq, anchor=east] at (-0.70,0.00) {tour 1};
+\node[ind] at (0,0.62) {0};
+\node[ind] at (1,0.62) {1};
+\node[ind] at (2,0.62) {2};
+\node[ind] at (3,0.62) {3};
+\node[ind] at (4,0.62) {4};
+\node[ind] at (5,0.62) {5};
+\node[ind] at (6,0.62) {6};
+\node[ind] at (7,0.62) {7};
+\node[ind] at (8,0.62) {8};
+\node[ind] at (9,0.62) {9};
+\node[note, anchor=north] at (4.50,-0.50) {\texttt{g = 0}, \texttt{d = 9}, \texttt{m = 4}\quad 16 < 40 : on garde la droite, \texttt{g = 5}};
+\node[hors, minimum width=10mm] (r1c0) at (0.00,-1.70) {2};
+\node[hors, minimum width=10mm] (r1c1) at (1.00,-1.70) {5};
+\node[hors, minimum width=10mm] (r1c2) at (2.00,-1.70) {8};
+\node[hors, minimum width=10mm] (r1c3) at (3.00,-1.70) {12};
+\node[hors, minimum width=10mm] (r1c4) at (4.00,-1.70) {16};
+\node[case, minimum width=10mm] (r1c5) at (5.00,-1.70) {23};
+\node[case, minimum width=10mm] (r1c6) at (6.00,-1.70) {38};
+\node[cle, minimum width=10mm] (r1c7) at (7.00,-1.70) {56};
+\node[case, minimum width=10mm] (r1c8) at (8.00,-1.70) {72};
+\node[case, minimum width=10mm] (r1c9) at (9.00,-1.70) {91};
+\node[etiq, anchor=east] at (-0.70,-1.70) {tour 2};
+\node[note, anchor=north] at (4.50,-2.20) {\texttt{g = 5}, \texttt{d = 9}, \texttt{m = 7}\quad 56 > 40 : on garde la gauche, \texttt{d = 6}};
+\node[hors, minimum width=10mm] (r2c0) at (0.00,-3.40) {2};
+\node[hors, minimum width=10mm] (r2c1) at (1.00,-3.40) {5};
+\node[hors, minimum width=10mm] (r2c2) at (2.00,-3.40) {8};
+\node[hors, minimum width=10mm] (r2c3) at (3.00,-3.40) {12};
+\node[hors, minimum width=10mm] (r2c4) at (4.00,-3.40) {16};
+\node[cle, minimum width=10mm] (r2c5) at (5.00,-3.40) {23};
+\node[case, minimum width=10mm] (r2c6) at (6.00,-3.40) {38};
+\node[hors, minimum width=10mm] (r2c7) at (7.00,-3.40) {56};
+\node[hors, minimum width=10mm] (r2c8) at (8.00,-3.40) {72};
+\node[hors, minimum width=10mm] (r2c9) at (9.00,-3.40) {91};
+\node[etiq, anchor=east] at (-0.70,-3.40) {tour 3};
+\node[note, anchor=north] at (4.50,-3.90) {\texttt{g = 5}, \texttt{d = 6}, \texttt{m = 5}\quad 23 < 40 : on garde la droite, \texttt{g = 6}};
+\node[hors, minimum width=10mm] (r3c0) at (0.00,-5.10) {2};
+\node[hors, minimum width=10mm] (r3c1) at (1.00,-5.10) {5};
+\node[hors, minimum width=10mm] (r3c2) at (2.00,-5.10) {8};
+\node[hors, minimum width=10mm] (r3c3) at (3.00,-5.10) {12};
+\node[hors, minimum width=10mm] (r3c4) at (4.00,-5.10) {16};
+\node[hors, minimum width=10mm] (r3c5) at (5.00,-5.10) {23};
+\node[cle, minimum width=10mm] (r3c6) at (6.00,-5.10) {38};
+\node[hors, minimum width=10mm] (r3c7) at (7.00,-5.10) {56};
+\node[hors, minimum width=10mm] (r3c8) at (8.00,-5.10) {72};
+\node[hors, minimum width=10mm] (r3c9) at (9.00,-5.10) {91};
+\node[etiq, anchor=east] at (-0.70,-5.10) {tour 4};
+\node[note, anchor=north] at (4.50,-5.60) {\texttt{g = 6}, \texttt{d = 6}, \texttt{m = 6}\quad 38 < 40 : on garde la droite, \texttt{g = 7}};
+\node[etiq, anchor=north] at (4.50,-6.20) {\texttt{g = 7} > \texttt{d = 6} : zone vide, on renvoie \texttt{None}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tri par insertion, pas à pas</title>
+<style>
+  :root {
+    --valcol: #DCEBFA; --vertclair: #DFF2E3; --refcol: #FDEBD3;
+    --trait: #2B3A55; --accent: #C0392B; --vert: #1E8449; --gris: #EEEEEE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--trait); background: #fff; max-width: 980px; margin-inline: auto;
+  }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .sous-titre { margin: 0 0 14px; color: #555; font-size: .95rem; }
+  .barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .barre label { font-size: .9rem; }
+  input[type=text] { font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; padding: 5px 8px;
+    border: 1px solid #aab; border-radius: 4px; width: 15em; }
+  button {
+    font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--trait); background: #fff; color: var(--trait);
+  }
+  button.principal { background: var(--trait); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0b400; outline-offset: 1px; }
+  .grille { display: grid; grid-template-columns: minmax(0, 1fr) 345px; gap: 18px; }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } }
+  .scene { border: 1px solid #dde; border-radius: 8px; padding: 18px 14px 12px; min-height: 250px; }
+  .zone-tableau { position: relative; display: flex; gap: 0; justify-content: center; margin-top: 34px; }
+  .case { width: 54px; position: relative; text-align: center; }
+  .valeur {
+    height: 50px; line-height: 48px; font-size: 1.35rem; border: 2px solid var(--trait); margin-left: -2px;
+    background: var(--valcol); transition: background .25s, color .25s;
+  }
+  .case:first-child .valeur { margin-left: 0; }
+  .valeur.trie { background: var(--vertclair); }
+  .valeur.ancien { background: var(--gris); color: #999; }
+  .valeur.actif { background: var(--refcol); outline: 3px solid var(--accent); outline-offset: -3px; position: relative; z-index: 1; }
+  .indice { font-size: .78rem; color: #888; margin-top: 3px; }
+  .pointeur { position: absolute; top: -30px; left: 0; right: 0; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .85rem; font-weight: bold; }
+  .pointeur.i { color: var(--vert); }
+  .pointeur.j { color: var(--accent); }
+  .sous { display: flex; justify-content: center; gap: 22px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .cle { border: 2px solid var(--accent); background: var(--refcol); border-radius: 4px; padding: 6px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; min-width: 8.5em; text-align: center; }
+  .compteurs { font-size: .9rem; color: #555; }
+  .message { margin-top: 16px; padding: 10px 12px; background: #f6f8fb; border-left: 4px solid var(--trait);
+    border-radius: 3px; font-size: 1rem; line-height: 1.45; min-height: 3.2em; }
+  .message code, .legende code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #e9edf3; padding: 0 3px; border-radius: 3px; }
+  pre.code { margin: 0; padding: 10px 0; background: #fafafa; border: 1px solid #dde; border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.55; overflow-x: auto; }
+  pre.code span { display: block; padding: 0 10px; white-space: pre; }
+  pre.code span.courante { background: var(--refcol); box-shadow: inset 4px 0 0 var(--accent); }
+  pre.code .num { color: #999; display: inline; padding: 0; margin-right: 8px; }
+  .legende { font-size: .82rem; color: #555; margin-top: 10px; line-height: 1.6; }
+  .pastille { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--trait); vertical-align: -2px; margin-right: 4px; }
+  .controle { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .progression { font-size: .85rem; color: #666; margin-left: auto; }
+  .erreur { color: var(--accent); font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Tri par insertion, pas à pas</h1>
+<p class="sous-titre">Cours C7C4 – Avancez étape par étape et suivez la ligne du programme exécutée.</p>
+
+<div class="barre">
+  <label for="saisie">Tableau à trier :</label>
+  <input id="saisie" type="text" value="3, 4, 1, 7, 2" aria-describedby="aide-saisie">
+  <button id="charger">Charger</button>
+  <button id="hasard">Au hasard</button>
+  <button id="pire">Pire cas</button>
+  <span id="aide-saisie" class="erreur" role="status"></span>
+</div>
+
+<div class="grille">
+  <div>
+    <div class="scene">
+      <div class="zone-tableau" id="tableau" aria-label="État du tableau"></div>
+      <div class="sous">
+        <div class="cle" id="cle">cle = –</div>
+        <div class="compteurs" id="compteurs"></div>
+      </div>
+      <div class="message" id="message" aria-live="polite"></div>
+    </div>
+    <div class="controle">
+      <button id="debut" title="Revenir au début">⏮ Début</button>
+      <button id="prec" title="Étape précédente (flèche gauche)">◀ Précédent</button>
+      <button id="suiv" class="principal" title="Étape suivante (flèche droite)">Suivant ▶</button>
+      <button id="auto">▶ Lecture</button>
+      <label for="vitesse" style="font-size:.85rem">vitesse</label>
+      <input id="vitesse" type="range" min="300" max="2000" step="100" value="1100" style="direction: rtl; width: 90px">
+      <span class="progression" id="progression"></span>
+    </div>
+  </div>
+  <div>
+    <pre class="code" id="code" aria-label="Programme Python"></pre>
+    <div class="legende">
+      <span class="pastille" style="background:var(--vertclair)"></span>partie déjà triée<br>
+      <span class="pastille" style="background:var(--valcol)"></span>pas encore examinée<br>
+      <span class="pastille" style="background:var(--refcol); border-color:var(--accent)"></span>case concernée par l'étape<br>
+      <span class="pastille" style="background:var(--gris)"></span>ancienne valeur, qui sera écrasée<br>
+      <b style="color:var(--vert)">i</b> : élément à insérer ; <b style="color:var(--accent)">j</b> : case comparée à <code>cle</code>.
+    </div>
+  </div>
+</div>
+
+<script>
+const CODE = [
+  "def inserer(t, i):",
+  "    cle = t[i]",
+  "    j = i - 1",
+  "    while j >= 0 and t[j] > cle:",
+  "        t[j + 1] = t[j]",
+  "        j = j - 1",
+  "    t[j + 1] = cle",
+  "",
+  "def tri_insertion(t):",
+  "    for i in range(1, len(t)):",
+  "        inserer(t, i)"
+];
+
+// Construit la liste de tous les états du tri.
+function etats(depart) {
+  const t = depart.slice();
+  const n = t.length;
+  const liste = [];
+  let comp = 0, dec = 0;
+  const trie = k => k;          // nombre de cases vertes
+  function ajoute(o) {
+    liste.push(Object.assign({ t: t.slice(), comp, dec, ancien: -1, actif: -1, i: null, j: null, cle: null }, o));
+  }
+  ajoute({ ligne: -1, vert: Math.min(1, n),
+    msg: n < 2 ? "Le tableau a moins de deux éléments : il est déjà trié."
+               : "Au départ, la partie <code>t[0..0]</code>, réduite à une case, est déjà triée. On va insérer les éléments suivants un par un." });
+  for (let i = 1; i < n; i++) {
+    ajoute({ ligne: 9, vert: i, i, actif: i,
+      msg: `Tour <code>i = ${i}</code> : on va insérer <code>t[${i}]</code>, qui vaut ${t[i]}, dans la partie triée <code>t[0..${i - 1}]</code>.` });
+    const cle = t[i];
+    ajoute({ ligne: 1, vert: i, i, cle, actif: i,
+      msg: `On met <code>t[${i}]</code> de côté : <code>cle = ${cle}</code>. Sa case pourra être écrasée.` });
+    let j = i - 1;
+    ajoute({ ligne: 2, vert: i, i, j, cle, actif: -1,
+      msg: `On commence la comparaison juste à gauche : <code>j = ${j}</code>.` });
+    while (true) {
+      if (j >= 0) comp++;
+      if (j >= 0 && t[j] > cle) {
+        ajoute({ ligne: 3, vert: i, i, j, cle, actif: j,
+          msg: `<code>t[${j}]</code> vaut ${t[j]}, et ${t[j]} &gt; ${cle} : la condition du <code>while</code> est vraie, on entre dans la boucle.` });
+        t[j + 1] = t[j]; dec++;
+        ajoute({ ligne: 4, vert: i + 1, i, j, cle, actif: j + 1, ancien: j,
+          msg: `On copie ${t[j]} dans la case ${j + 1}. La case ${j} garde son ancienne valeur, qui sera écrasée plus tard.` });
+        j = j - 1;
+        ajoute({ ligne: 5, vert: i + 1, i, j, cle, ancien: j + 1,
+          msg: j >= 0 ? `On passe à la case de gauche : <code>j = ${j}</code>.`
+                      : `<code>j = -1</code> : on est sorti du tableau par la gauche.` });
+      } else {
+        const raison = j < 0
+          ? `<code>j = -1</code> : la condition <code>j &gt;= 0</code> est fausse, la boucle s'arrête (et <code>t[j]</code> n'est pas lu).`
+          : `<code>t[${j}]</code> vaut ${t[j]}, et ${t[j]} n'est pas plus grand que ${cle} : la boucle s'arrête.`;
+        ajoute({ ligne: 3, vert: i + 1, i, j, cle, actif: j >= 0 ? j : -1, ancien: (j + 1 < i + 1 && j + 1 !== i) ? j + 1 : -1, msg: raison });
+        break;
+      }
+    }
+    t[j + 1] = cle;
+    ajoute({ ligne: 6, vert: i + 1, i, j, cle, actif: j + 1,
+      msg: `On dépose <code>cle</code> dans la case <code>j + 1 = ${j + 1}</code>. La partie <code>t[0..${i}]</code> est triée.` });
+  }
+  if (n >= 2) ajoute({ ligne: -1, vert: n, msg: "Tous les éléments ont été insérés : le tableau est trié." });
+  return liste;
+}
+
+const el = id => document.getElementById(id);
+let liste = [], pos = 0, minuteur = null;
+
+function afficher() {
+  const e = liste[pos];
+  const zone = el("tableau");
+  zone.innerHTML = "";
+  e.t.forEach((v, k) => {
+    const c = document.createElement("div");
+    c.className = "case";
+    const val = document.createElement("div");
+    let cls = "valeur";
+    if (k < e.vert) cls += " trie";
+    if (k === e.ancien) cls += " ancien";
+    if (k === e.actif) cls += " actif";
+    val.className = cls;
+    val.textContent = v;
+    c.appendChild(val);
+    const ind = document.createElement("div");
+    ind.className = "indice"; ind.textContent = k;
+    c.appendChild(ind);
+    const p = [];
+    if (e.i === k) p.push('<span class="pointeur i" style="position:static">i</span>');
+    if (e.j === k) p.push('<span class="pointeur j" style="position:static">j</span>');
+    if (p.length) {
+      const d = document.createElement("div");
+      d.className = "pointeur"; d.innerHTML = p.join(" ");
+      c.appendChild(d);
+    }
+    zone.appendChild(c);
+  });
+  if (e.j === -1) {
+    const c = document.createElement("div");
+    c.className = "case"; c.style.width = "0";
+    c.innerHTML = '<div class="pointeur j" style="left:-26px; right:auto">j=-1</div>';
+    zone.insertBefore(c, zone.firstChild);
+  }
+  el("cle").textContent = e.cle === null ? "cle = –" : `cle = ${e.cle}`;
+  el("compteurs").textContent = `comparaisons : ${e.comp}   décalages : ${e.dec}`;
+  el("message").innerHTML = e.msg;
+  el("code").innerHTML = CODE.map((l, k) =>
+    `<span class="${k === e.ligne ? "courante" : ""}"><span class="num">${String(k + 1).padStart(2, " ")}</span>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") || " "}</span>`).join("");
+  el("progression").textContent = `étape ${pos + 1} / ${liste.length}`;
+  el("prec").disabled = el("debut").disabled = pos === 0;
+  el("suiv").disabled = pos === liste.length - 1;
+  if (pos === liste.length - 1) arreter();
+}
+
+function charger(t) { arreter(); liste = etats(t); pos = 0; el("saisie").value = t.join(", "); afficher(); }
+function lire(texte) {
+  const morceaux = texte.split(/[,; ]+/).filter(s => s !== "");
+  const t = morceaux.map(Number);
+  if (t.length === 0 || t.some(x => !Number.isFinite(x))) return "Écrivez des nombres séparés par des virgules.";
+  if (t.length > 10) return "Dix éléments au plus.";
+  return t;
+}
+function arreter() { clearInterval(minuteur); minuteur = null; el("auto").textContent = "▶ Lecture"; }
+
+el("charger").onclick = () => {
+  const r = lire(el("saisie").value);
+  el("aide-saisie").textContent = typeof r === "string" ? r : "";
+  if (typeof r !== "string") charger(r);
+};
+el("saisie").addEventListener("keydown", ev => { if (ev.key === "Enter") el("charger").click(); });
+el("hasard").onclick = () => charger(Array.from({ length: 6 }, () => Math.floor(Math.random() * 20)));
+el("pire").onclick = () => charger([6, 5, 4, 3, 2, 1]);
+el("suiv").onclick = () => { if (pos < liste.length - 1) { pos++; afficher(); } };
+el("prec").onclick = () => { arreter(); if (pos > 0) { pos--; afficher(); } };
+el("debut").onclick = () => { arreter(); pos = 0; afficher(); };
+el("auto").onclick = () => {
+  if (minuteur) { arreter(); return; }
+  if (pos === liste.length - 1) pos = 0;
+  el("auto").textContent = "⏸ Pause";
+  minuteur = setInterval(() => { if (pos < liste.length - 1) { pos++; afficher(); } else arreter(); }, +el("vitesse").value);
+};
+el("vitesse").oninput = () => { if (minuteur) { arreter(); el("auto").click(); } };
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  if (ev.key === "ArrowRight") el("suiv").click();
+  if (ev.key === "ArrowLeft") el("prec").click();
+});
+
+charger([3, 4, 1, 7, 2]);
+</script>
+</body>
+</html>

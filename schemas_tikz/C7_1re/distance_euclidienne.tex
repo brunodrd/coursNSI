@@ -1,0 +1,15 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\draw[gray!40] (0,0) grid (6,4);
+\coordinate (A) at (1,1); \coordinate (B) at (5,3.5); \coordinate (H) at (5,1);
+\draw[trait, very thick] (A) -- (B) node[midway, above left, etiq] {$d(A, B)$};
+\draw[accent, thick, dashed] (A) -- (H) node[midway, below, etiq, text=accent] {$x_B - x_A$};
+\draw[accent, thick, dashed] (H) -- (B) node[midway, right, etiq, text=accent] {$y_B - y_A$};
+\fill[trait] (A) circle (2.5pt) node[below left, etiq] {$A(x_A, y_A)$};
+\fill[trait] (B) circle (2.5pt) node[above right, etiq] {$B(x_B, y_B)$};
+\draw (H) ++(-0.25,0) -- ++(0,0.25) -- ++(0.25,0);
+\node[note, anchor=west, text width=5.6cm] at (6.6,2) {Théorème de Pythagore :\\$d(A,B) = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$};
+\end{tikzpicture}
+\end{document}

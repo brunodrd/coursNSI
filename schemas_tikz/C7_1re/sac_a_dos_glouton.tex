@@ -1,0 +1,26 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\draw[trait, very thick] (0,0.3) -- (0,-3.2); \draw[trait, very thick] (12.0,0.3) -- (12.0,-3.2);
+\node[note] at (6.0,0.55) {capacité du sac : 40 kg};
+\node[etiq, anchor=east, text=accent, align=right] at (-0.2,-0.45) {\textbf{Glouton}};
+\draw[trait, thick, fill=valcol] (0.00,0.00) rectangle (3.90,-0.90);
+\node[font=\sffamily\small, align=center] at (1.95,-0.45) {A : 13 kg\\700 €};
+\draw[trait, thick, fill=valcol] (3.90,0.00) rectangle (9.30,-0.90);
+\node[font=\sffamily\small, align=center] at (6.60,-0.45) {F : 18 kg\\800 €};
+\draw[trait, thick, fill=valcol] (9.30,0.00) rectangle (11.70,-0.90);
+\node[font=\sffamily\small, align=center] at (10.50,-0.45) {C : 8 kg\\200 €};
+\draw[gray, dashed] (11.70,0.00) rectangle (12.00,-0.90);
+\node[note, anchor=west] at (12.20,-0.45) {39 kg\\1700 €};
+\node[etiq, anchor=east, text=vert, align=right] at (-0.2,-2.05) {\textbf{Optimal}};
+\draw[trait, thick, fill=valcol] (0.00,-1.60) rectangle (3.90,-2.50);
+\node[font=\sffamily\small, align=center] at (1.95,-2.05) {A : 13 kg\\700 €};
+\draw[trait, thick, fill=valcol] (3.90,-1.60) rectangle (8.10,-2.50);
+\node[font=\sffamily\small, align=center] at (6.00,-2.05) {E : 14 kg\\600 €};
+\draw[trait, thick, fill=valcol] (8.10,-1.60) rectangle (11.70,-2.50);
+\node[font=\sffamily\small, align=center] at (9.90,-2.05) {B : 12 kg\\500 €};
+\draw[gray, dashed] (11.70,-1.60) rectangle (12.00,-2.50);
+\node[note, anchor=west] at (12.20,-2.05) {39 kg\\1800 €};
+\end{tikzpicture}
+\end{document}

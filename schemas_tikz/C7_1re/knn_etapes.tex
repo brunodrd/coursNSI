@@ -1,0 +1,13 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[boite, minimum width=30mm, minimum height=17mm] (e0) at (0.00,0) {1. Calculer la\\distance de $x$ à\\chaque donnée};
+\node[boite, minimum width=30mm, minimum height=17mm] (e1) at (3.75,0) {2. Trier les données\\par distance\\croissante};
+\draw[fleche] (e0) -- (e1);
+\node[boite, minimum width=30mm, minimum height=17mm] (e2) at (7.50,0) {3. Garder les\\$k$ premières};
+\draw[fleche] (e1) -- (e2);
+\node[boite, minimum width=30mm, minimum height=17mm] (e3) at (11.25,0) {4. Compter les classes\\et renvoyer la\\classe majoritaire};
+\draw[fleche] (e2) -- (e3);
+\end{tikzpicture}
+\end{document}

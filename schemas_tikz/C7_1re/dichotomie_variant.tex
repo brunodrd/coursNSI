@@ -1,0 +1,35 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[etiq, anchor=east] at (-0.2,-0.00) {tour 1};
+\draw[trait, thick, fill=valcol] (0.00,-0.25) rectangle (0.60,0.25);
+\draw[trait, thick, fill=valcol] (0.60,-0.25) rectangle (1.20,0.25);
+\draw[trait, thick, fill=valcol] (1.20,-0.25) rectangle (1.80,0.25);
+\draw[trait, thick, fill=valcol] (1.80,-0.25) rectangle (2.40,0.25);
+\draw[trait, thick, fill=valcol] (2.40,-0.25) rectangle (3.00,0.25);
+\draw[trait, thick, fill=valcol] (3.00,-0.25) rectangle (3.60,0.25);
+\draw[trait, thick, fill=valcol] (3.60,-0.25) rectangle (4.20,0.25);
+\draw[trait, thick, fill=valcol] (4.20,-0.25) rectangle (4.80,0.25);
+\draw[trait, thick, fill=valcol] (4.80,-0.25) rectangle (5.40,0.25);
+\draw[trait, thick, fill=valcol] (5.40,-0.25) rectangle (6.00,0.25);
+\node[note, anchor=west] at (6.20,-0.00) {\texttt{g = 0}, \texttt{d = 9} : $d - g + 1 = 10$};
+\node[etiq, anchor=east] at (-0.2,-0.70) {tour 2};
+\draw[trait, thick, fill=valcol] (0.00,-0.95) rectangle (0.60,-0.45);
+\draw[trait, thick, fill=valcol] (0.60,-0.95) rectangle (1.20,-0.45);
+\draw[trait, thick, fill=valcol] (1.20,-0.95) rectangle (1.80,-0.45);
+\draw[trait, thick, fill=valcol] (1.80,-0.95) rectangle (2.40,-0.45);
+\draw[trait, thick, fill=valcol] (2.40,-0.95) rectangle (3.00,-0.45);
+\node[note, anchor=west] at (3.20,-0.70) {\texttt{g = 5}, \texttt{d = 9} : $d - g + 1 = 5$};
+\node[etiq, anchor=east] at (-0.2,-1.40) {tour 3};
+\draw[trait, thick, fill=valcol] (0.00,-1.65) rectangle (0.60,-1.15);
+\draw[trait, thick, fill=valcol] (0.60,-1.65) rectangle (1.20,-1.15);
+\node[note, anchor=west] at (1.40,-1.40) {\texttt{g = 5}, \texttt{d = 6} : $d - g + 1 = 2$};
+\node[etiq, anchor=east] at (-0.2,-2.10) {tour 4};
+\draw[trait, thick, fill=valcol] (0.00,-2.35) rectangle (0.60,-1.85);
+\node[note, anchor=west] at (0.80,-2.10) {\texttt{g = 6}, \texttt{d = 6} : $d - g + 1 = 1$};
+\node[etiq, anchor=east] at (-0.2,-2.80) {fin};
+\node[note, anchor=west] at (0.20,-2.80) {\texttt{g = 7}, \texttt{d = 6} : $d - g + 1 = 0$};
+\node[note, anchor=west, text width=4.2cm] at (8.6,-1.2) {À chaque tour, la zone de recherche perd au moins la moitié de ses cases (la case du milieu est éliminée elle aussi).};
+\end{tikzpicture}
+\end{document}

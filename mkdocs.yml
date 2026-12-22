@@ -103,13 +103,18 @@ nav:
             - "COURS 2": NSI1/C6/C6C2.md
             - "COURS 3": NSI1/C6/C6C3.md
         - "Chap. VII: Algorithmique":
-            - "COURS 1": NSI1/C7/C7C1.md
-            - "COURS 2": NSI1/C7/C7C2.md
-            - "COURS 3": NSI1/C7/C7C3.md
-            - "COURS 4": NSI1/C7/C7C4.md
-            - "COURS 5: Algorithme glouton": NSI1/C7/C7C5.md
-            - "COURS 6: knn": NSI1/C7/C7C6.md
-            - "Mini projet 1": NSI1/C7/C7P1.md
+            - "📖 Cours 1 : parcourir un tableau": NSI1/C7/C7C1.md
+            - "✏️ Exercices 1 : parcours séquentiel": NSI1/C7/C7E1.md
+            - "📖 Cours 2 : algorithmes gloutons": NSI1/C7/C7C2.md
+            - "✏️ Exercices 2 : algorithmes gloutons": NSI1/C7/C7E2.md
+            - "📖 Cours 3 : tri par sélection": NSI1/C7/C7C3.md
+            - "📖 Cours 4 : tri par insertion": NSI1/C7/C7C4.md
+            - "✏️ Exercices 3 : les tris": NSI1/C7/C7E3.md
+            - "📖 Cours 5 : recherche dichotomique": NSI1/C7/C7C5.md
+            - "✏️ Exercices 4 : recherche dichotomique": NSI1/C7/C7E4.md
+            - "📖 Cours 6 : k plus proches voisins": NSI1/C7/C7C6.md
+            - "✏️ Exercices 5 : k plus proches voisins": NSI1/C7/C7E5.md
+            - "🧪 Mini-projet : le jeu du pendu": NSI1/C7/C7P1.md
         - "Chap. VIII: Réseaux":
             - "📖 Cours 1 : architecture d'un réseau et adresses IP": NSI1/C8/C8C1.md
             - "✏️ Exercices 1 : adresses IP": NSI1/C8/C8E1.md
@@ -361,11 +366,11 @@ plugins:
         'NSI1/S7/S7C1.md': 'NSI1/C5/C5C2.md'
         'NSI1/S7/S7C2.md': 'NSI1/C5/C5C4.md'
         'NSI1/S7/S7E1.md': 'NSI1/C5/C5E3.md'
-        'NSI1/S8/S8C1.md': 'NSI1/C7/C7C1.md'
-        'NSI1/S8/S8C2.md': 'NSI1/C7/C7C2.md'
-        'NSI1/S8/S8C3.md': 'NSI1/C7/C7C3.md'
-        'NSI1/S8/S8C4.md': 'NSI1/C7/C7C4.md'
-        'NSI1/S8/S8C5.md': 'NSI1/C7/C7C5.md'
+        'NSI1/S8/S8C1.md': 'NSI1/C7/C7C3.md'
+        'NSI1/S8/S8C2.md': 'NSI1/C7/C7C4.md'
+        'NSI1/S8/S8C3.md': 'NSI1/C7/C7C1.md'
+        'NSI1/S8/S8C4.md': 'NSI1/C7/C7C5.md'
+        'NSI1/S8/S8C5.md': 'NSI1/C7/C7C2.md'
         'NSI1/S8/S8C6.md': 'NSI1/C7/C7C6.md'
         'NSI1/S8/correction_tp.md': 'NSI1/C7/C7C6.md'
         'NSI1/S8/pr3.md': 'NSI1/C7/C7P1.md'

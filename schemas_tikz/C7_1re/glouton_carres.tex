@@ -1,0 +1,59 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\begin{scope}[xshift=0cm]
+\fill[valcol] (0.00,0.00) rectangle (4.62,-4.62);
+\fill[valcol] (4.62,0.00) rectangle (5.46,-0.84);
+\fill[valcol] (4.62,-0.84) rectangle (5.46,-1.68);
+\fill[valcol] (4.62,-1.68) rectangle (5.46,-2.52);
+\fill[valcol] (4.62,-2.52) rectangle (5.46,-3.36);
+\fill[valcol] (4.62,-3.36) rectangle (5.46,-4.20);
+\fill[valcol] (4.62,-4.20) rectangle (5.04,-4.62);
+\fill[valcol] (5.04,-4.20) rectangle (5.46,-4.62);
+\draw[gray!55, very thin] (0,0) grid[step=0.42] (5.46,-4.62);
+\draw[trait, thick] (0.00,0.00) rectangle (4.62,-4.62);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (2.31,-2.31) {11};
+\draw[trait, thick] (4.62,0.00) rectangle (5.46,-0.84);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (5.04,-0.42) {2};
+\draw[trait, thick] (4.62,-0.84) rectangle (5.46,-1.68);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (5.04,-1.26) {2};
+\draw[trait, thick] (4.62,-1.68) rectangle (5.46,-2.52);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (5.04,-2.10) {2};
+\draw[trait, thick] (4.62,-2.52) rectangle (5.46,-3.36);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (5.04,-2.94) {2};
+\draw[trait, thick] (4.62,-3.36) rectangle (5.46,-4.20);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (5.04,-3.78) {2};
+\draw[trait, thick] (4.62,-4.20) rectangle (5.04,-4.62);
+
+\draw[trait, thick] (5.04,-4.20) rectangle (5.46,-4.62);
+
+\draw[trait, very thick] (0,0) rectangle (5.46,-4.62);
+\node[etiq, text=accent] at (2.73,0.45) {\textbf{Glouton : 8 carrés}};
+\end{scope}
+\begin{scope}[xshift=6.9cm]
+\fill[valcol] (0.00,0.00) rectangle (2.94,-2.94);
+\fill[valcol] (2.94,0.00) rectangle (5.46,-2.52);
+\fill[valcol] (2.94,-2.52) rectangle (3.36,-2.94);
+\fill[valcol] (3.36,-2.52) rectangle (5.46,-4.62);
+\fill[valcol] (0.00,-2.94) rectangle (1.68,-4.62);
+\fill[valcol] (1.68,-2.94) rectangle (3.36,-4.62);
+\draw[gray!55, very thin] (0,0) grid[step=0.42] (5.46,-4.62);
+\draw[trait, thick] (0.00,0.00) rectangle (2.94,-2.94);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (1.47,-1.47) {7};
+\draw[trait, thick] (2.94,0.00) rectangle (5.46,-2.52);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (4.20,-1.26) {6};
+\draw[trait, thick] (2.94,-2.52) rectangle (3.36,-2.94);
+
+\draw[trait, thick] (3.36,-2.52) rectangle (5.46,-4.62);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (4.41,-3.57) {5};
+\draw[trait, thick] (0.00,-2.94) rectangle (1.68,-4.62);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (0.84,-3.78) {4};
+\draw[trait, thick] (1.68,-2.94) rectangle (3.36,-4.62);
+\node[font=\sffamily\small, fill=valcol, inner sep=1.5pt] at (2.52,-3.78) {4};
+\draw[trait, very thick] (0,0) rectangle (5.46,-4.62);
+\node[etiq, text=vert] at (2.73,0.45) {\textbf{Optimal : 6 carrés}};
+\end{scope}
+\node[note] at (2.73,-5.05) {rectangle 13 $\times$ 11};
+\end{tikzpicture}
+\end{document}

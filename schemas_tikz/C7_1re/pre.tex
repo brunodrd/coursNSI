@@ -1,0 +1,23 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning, arrows.meta, decorations.pathreplacing, calc, shapes.geometric, fit}
+\definecolor{valcol}{HTML}{DCEBFA}
+\definecolor{refcol}{HTML}{FDEBD3}
+\definecolor{trait}{HTML}{2B3A55}
+\definecolor{accent}{HTML}{C0392B}
+\definecolor{vert}{HTML}{1E8449}
+\definecolor{vertclair}{HTML}{DFF2E3}
+\definecolor{grisclair}{HTML}{EEEEEE}
+\tikzset{
+  case/.style={draw=trait, thick, fill=valcol, minimum width=10mm, minimum height=8mm, inner sep=0pt, font=\sffamily},
+  trie/.style={case, fill=vertclair},
+  hors/.style={case, fill=grisclair, text=gray},
+  cle/.style={case, fill=refcol, draw=accent, very thick},
+  ind/.style={font=\sffamily\scriptsize, text=gray},
+  fleche/.style={draw=trait, thick, -{Stealth[length=3mm]}},
+  flecheR/.style={draw=accent, thick, -{Stealth[length=3mm]}},
+  note/.style={font=\sffamily\small, text=gray, align=left},
+  etiq/.style={font=\sffamily\small, text=trait, align=center},
+  boite/.style={draw=trait, thick, fill=valcol, rounded corners=2pt, minimum height=9mm, font=\sffamily\small, align=center, inner sep=4pt},
+}

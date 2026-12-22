@@ -1,0 +1,49 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[case, minimum width=10mm] (r0c0) at (0.00,0.00) {3};
+\node[ind] at (0.00,-0.62) {0};
+\node[case, minimum width=10mm] (r0c1) at (1.00,0.00) {4};
+\node[ind] at (1.00,-0.62) {1};
+\node[cle, minimum width=10mm] (r0c2) at (2.00,0.00) {1};
+\node[ind] at (2.00,-0.62) {2};
+\node[case, minimum width=10mm] (r0c3) at (3.00,0.00) {7};
+\node[ind] at (3.00,-0.62) {3};
+\node[case, minimum width=10mm] (r0c4) at (4.00,0.00) {2};
+\node[ind] at (4.00,-0.62) {4};
+\node[etiq, anchor=east] at (-0.70,0.00) {\texttt{i = 0}};
+\draw[flecheR, <->, >={Stealth[length=2.5mm]}] ($(r0c0.north)+(0.1,0)$) to[bend left=60, looseness=1] ($(r0c2.north)-(0.1,0)$);
+\node[note, anchor=west] at (5.0,0.00) {minimum 1 (indice \texttt{k = 2}) : on échange 3 et 1};
+\node[trie, minimum width=10mm] (r1c0) at (0.00,-2.15) {1};
+\node[case, minimum width=10mm] (r1c1) at (1.00,-2.15) {4};
+\node[case, minimum width=10mm] (r1c2) at (2.00,-2.15) {3};
+\node[case, minimum width=10mm] (r1c3) at (3.00,-2.15) {7};
+\node[cle, minimum width=10mm] (r1c4) at (4.00,-2.15) {2};
+\node[etiq, anchor=east] at (-0.70,-2.15) {\texttt{i = 1}};
+\draw[flecheR, <->, >={Stealth[length=2.5mm]}] ($(r1c1.north)+(0.1,0)$) to[bend left=60, looseness=1] ($(r1c4.north)-(0.1,0)$);
+\node[note, anchor=west] at (5.0,-2.15) {minimum 2 (indice \texttt{k = 4}) : on échange 4 et 2};
+\node[trie, minimum width=10mm] (r2c0) at (0.00,-3.50) {1};
+\node[trie, minimum width=10mm] (r2c1) at (1.00,-3.50) {2};
+\node[cle, minimum width=10mm] (r2c2) at (2.00,-3.50) {3};
+\node[case, minimum width=10mm] (r2c3) at (3.00,-3.50) {7};
+\node[case, minimum width=10mm] (r2c4) at (4.00,-3.50) {4};
+\node[etiq, anchor=east] at (-0.70,-3.50) {\texttt{i = 2}};
+\node[note, anchor=west] at (5.0,-3.50) {minimum 3 (indice \texttt{k = 2}) : déjà en place};
+\node[trie, minimum width=10mm] (r3c0) at (0.00,-4.85) {1};
+\node[trie, minimum width=10mm] (r3c1) at (1.00,-4.85) {2};
+\node[trie, minimum width=10mm] (r3c2) at (2.00,-4.85) {3};
+\node[case, minimum width=10mm] (r3c3) at (3.00,-4.85) {7};
+\node[cle, minimum width=10mm] (r3c4) at (4.00,-4.85) {4};
+\node[etiq, anchor=east] at (-0.70,-4.85) {\texttt{i = 3}};
+\draw[flecheR, <->, >={Stealth[length=2.5mm]}] ($(r3c3.north)+(0.1,0)$) to[bend left=60, looseness=1.6] ($(r3c4.north)-(0.1,0)$);
+\node[note, anchor=west] at (5.0,-4.85) {minimum 4 (indice \texttt{k = 4}) : on échange 7 et 4};
+\node[trie, minimum width=10mm] (r4c0) at (0.00,-6.20) {1};
+\node[trie, minimum width=10mm] (r4c1) at (1.00,-6.20) {2};
+\node[trie, minimum width=10mm] (r4c2) at (2.00,-6.20) {3};
+\node[trie, minimum width=10mm] (r4c3) at (3.00,-6.20) {4};
+\node[trie, minimum width=10mm] (r4c4) at (4.00,-6.20) {7};
+\node[etiq, anchor=east] at (-0.70,-6.20) {fin};
+\node[note, anchor=west] at (5.0,-6.20) {tableau trié};
+\end{tikzpicture}
+\end{document}

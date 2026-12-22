@@ -1,0 +1,29 @@
+# livre.yaml — profil « livre » : assemble des feuilles d'exercices en un seul PDF
+#
+# Ne se lance pas à la main : chaine/livre_exercices.sh prépare chaque feuille
+# (lecteur mkdocs.lua, version élève) puis appelle
+#     pandoc -d livre plan.md -o livre.pdf
+# où plan.md ne contient que la liste des feuilles (en-tête YAML).
+#
+# La lecture du Markdown reste confiée à mkdocs.lua (inchangé).
+# livre.lua assemble les feuilles ; livre.tex fait l'habillage (page de titre,
+# en-têtes, chapitres en chiffres romains).
+
+from: markdown
+pdf-engine: lualatex
+
+filters:
+  - ${.}/../custom/livre.lua
+
+highlight-style: tango
+
+variables:
+  documentclass: book
+  classoption:
+    - oneside
+    - openany
+
+top-level-division: chapter
+number-sections: true      # chapitres I…VIII et feuilles III.1, III.2 ; le reste sans numéro
+table-of-contents: false   # la table est placée par livre.lua, après la page de titre
+toc-depth: 1

@@ -1,0 +1,68 @@
+% livre.tex — habillage du profil « livre » (livre d'exercices)
+% Chargé par livre.lua, après le préambule commun de mkdocs.lua.
+% Classe book (oneside, openany) : chapitres = chapitres du site,
+% sections = feuilles d'exercices (III.1, III.2…).
+
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+
+% Numéros : chapitres en chiffres romains, comme la navigation du site
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+
+% Titres de chapitre compacts (une page de garde par chapitre serait du papier perdu)
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{admBleu!70!black}}
+  {\large\MakeUppercase{\chaptertitlename}~\thechapter}
+  {4pt}{\Huge}[{\color{admBleu}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}
+  {\normalfont\sffamily\Large\bfseries}
+  {Feuille~\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\normalsize\bfseries}{}{0pt}{}
+
+% Table des matières : place pour les numéros romains longs (VIII, VIII.3)
+\titlecontents{chapter}[3em]{\addvspace{0.9em}\sffamily\bfseries}
+  {\contentslabel{3em}}{}{\hfill\contentspage}
+\titlecontents{section}[6.5em]{}
+  {\contentslabel{3.5em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+
+% En-têtes : chapitre à gauche, feuille à droite ; version en pied de page
+\newcommand{\livrepied}{}
+\newcommand{\livreversion}{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{Chap.~\thechapter\ -- #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{Feuille~\thesection}}
+\fancyhead[L]{\small\sffamily\leftmark}
+\fancyhead[R]{\small\sffamily\rightmark}
+\fancyfoot[L]{\footnotesize\sffamily\livrepied}
+\fancyfoot[C]{\footnotesize\sffamily\color{black!55}\livreversion}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyfoot[L]{\footnotesize\sffamily\livrepied}%
+  \fancyfoot[C]{\footnotesize\sffamily\color{black!55}\livreversion}%
+  \fancyfoot[R]{\small\sffamily\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\setlength{\headheight}{14pt}
+
+% Page de titre : \livrepagetitre{titre}{niveau}{année}{auteur}{ligne du bas}
+\newcommand{\livrepagetitre}[5]{%
+  \begin{titlepage}
+    \sffamily\centering
+    \vspace*{0.22\textheight}
+    {\color{admBleu}\rule{\linewidth}{1.5pt}}\par\vspace{1.2em}
+    {\Huge\bfseries #1\par}\vspace{0.8em}
+    {\LARGE #2\par}\vspace{1.2em}
+    {\color{admBleu}\rule{\linewidth}{1.5pt}}\par
+    \vspace{2.5em}
+    {\Large #3\par}\vspace{0.6em}
+    {\large #4\par}
+    \vfill
+    {\small\color{black!60} #5\par}
+  \end{titlepage}}

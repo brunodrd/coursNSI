@@ -107,13 +107,13 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| Parcours séquentiel d'un tableau | Écrire un algorithme de recherche d'une occurrence sur des valeurs de type quelconque. | [VII, cours 3](NSI1/C7/C7C3.md) |
-|  | Écrire un algorithme de recherche d'un extremum, de calcul d'une moyenne. | [VII, cours 3](NSI1/C7/C7C3.md) |
-| Tris par insertion, par sélection | Écrire un algorithme de tri. | [VII, cours 1](NSI1/C7/C7C1.md), [VII, cours 2](NSI1/C7/C7C2.md) |
-|  | Décrire un invariant de boucle qui prouve la correction des tris par insertion, par sélection. | [VII, cours 1](NSI1/C7/C7C1.md), [VII, cours 2](NSI1/C7/C7C2.md) |
+| Parcours séquentiel d'un tableau | Écrire un algorithme de recherche d'une occurrence sur des valeurs de type quelconque. | [VII, cours 1](NSI1/C7/C7C1.md) |
+|  | Écrire un algorithme de recherche d'un extremum, de calcul d'une moyenne. | [VII, cours 1](NSI1/C7/C7C1.md) |
+| Tris par insertion, par sélection | Écrire un algorithme de tri. | [VII, cours 3](NSI1/C7/C7C3.md), [VII, cours 4](NSI1/C7/C7C4.md) |
+|  | Décrire un invariant de boucle qui prouve la correction des tris par insertion, par sélection. | [VII, cours 3](NSI1/C7/C7C3.md), [VII, cours 4](NSI1/C7/C7C4.md) |
 | Algorithme des k plus proches voisins | Écrire un algorithme qui prédit la classe d'un élément en fonction de la classe majoritaire de ses k plus proches voisins. | [VII, cours 6](NSI1/C7/C7C6.md) |
-| Recherche dichotomique dans un tableau trié | Montrer la terminaison de la recherche dichotomique à l'aide d'un variant de boucle. | [VII, cours 4](NSI1/C7/C7C4.md) |
-| Algorithmes gloutons | Résoudre un problème grâce à un algorithme glouton. | [VII, cours 5](NSI1/C7/C7C5.md) |
+| Recherche dichotomique dans un tableau trié | Montrer la terminaison de la recherche dichotomique à l'aide d'un variant de boucle. | [VII, cours 5](NSI1/C7/C7C5.md) |
+| Algorithmes gloutons | Résoudre un problème grâce à un algorithme glouton. | [VII, cours 2](NSI1/C7/C7C2.md) |
 
 ## 3. 📗 Le programme de Terminale
 

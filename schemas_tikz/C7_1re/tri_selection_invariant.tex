@@ -1,0 +1,20 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[trie, minimum width=10mm] (z0) at (0,0) {};
+\node[trie, minimum width=10mm] (z1) at (1,0) {};
+\node[trie, minimum width=10mm] (z2) at (2,0) {};
+\node[trie, minimum width=10mm] (z3) at (3,0) {};
+\node[case, minimum width=10mm] (z4) at (4,0) {};
+\node[case, minimum width=10mm] (z5) at (5,0) {};
+\node[case, minimum width=10mm] (z6) at (6,0) {};
+\node[case, minimum width=10mm] (z7) at (7,0) {};
+\node[case, minimum width=10mm] (z8) at (8,0) {};
+\node[ind] at (0,-0.62) {0}; \node[ind] at (4,-0.62) {i}; \node[ind] at (3,-0.62) {i-1}; \node[ind] at (8,-0.62) {n-1};
+\draw[vert, decorate, decoration={brace, amplitude=5pt}, very thick] (-0.5,0.6) -- (3.5,0.6) node[midway, above=4pt, font=\sffamily\small, text=vert, align=center] {zone triée et définitive};
+\draw[trait, decorate, decoration={brace, amplitude=5pt}, very thick] (3.5,0.6) -- (8.5,0.6) node[midway, above=4pt, font=\sffamily\small, align=center] {zone non triée};
+\node[note, anchor=north west, text width=3.6cm] at (-0.5,-1.0) {Ces éléments sont rangés et ne bougeront plus.};
+\node[note, anchor=north west, text width=4.6cm] at (3.7,-1.0) {Chacun de ces éléments est supérieur ou égal à tous ceux de la zone verte.};
+\end{tikzpicture}
+\end{document}
