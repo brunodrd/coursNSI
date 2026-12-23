@@ -1,0 +1,23 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\node[font=\sffamily\bfseries\small, align=center] at (3.6,0.6) {Client\\(navigateur)};
+\node[font=\sffamily\bfseries\small, align=center] at (9.2,0.6) {Serveur\\(médiathèque)};
+\draw[trait, thick, -{Stealth[length=3mm]}] (3.6,0.15) -- (3.6,-7.0);
+\draw[trait, thick, -{Stealth[length=3mm]}] (9.2,0.15) -- (9.2,-7.0);
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (3.45,-0.4) {\textbf{1.} clic sur le lien};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (3.6,-0.7) -- (9.2,-0.82);
+\node[font=\sffamily\small, text=trait, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-0.72) {\textbf{2.} requête : GET /heure};
+\node[font=\sffamily\small, text=accent, anchor=west, align=left] at (9.35,-1.6) {\textbf{3.} exécute\\\ttfamily page\_heure()};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (9.2,-2.2) -- (3.6,-2.3200000000000003);
+\node[font=\sffamily\small, text=vert, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-2.22) {\textbf{4.} réponse : 200 OK + HTML};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (3.45,-3.1) {\textbf{5.} lit le HTML\\et affiche la page};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (3.6,-3.7) -- (9.2,-3.8200000000000003);
+\node[font=\sffamily\small, text=trait, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-3.72) {\textbf{6.} requête : GET /style.css};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (9.2,-4.6) -- (3.6,-4.72);
+\node[font=\sffamily\small, text=vert, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-4.619999999999999) {\textbf{7.} réponse : 200 OK + CSS};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (3.45,-5.5) {\textbf{8.} met la page en forme};
+
+\end{tikzpicture}
+\end{document}

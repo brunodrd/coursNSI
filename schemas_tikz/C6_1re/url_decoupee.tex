@@ -1,0 +1,31 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\draw[trait, thick, fill=valcol] (0,0) rectangle (1.20,0.8);
+\node[font=\ttfamily\small] at (0.60,0.4) {http};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (0.05,-0.1) -- (1.15,-0.1);
+\node[note, anchor=north, align=center] at (0.60,-0.28) {protocole};
+\draw[trait, thick, fill=white] (1.2,0) rectangle (2.00,0.8);
+\node[font=\ttfamily\small] at (1.60,0.4) {://};
+\draw[trait, thick, fill=refcol] (2.0,0) rectangle (4.20,0.8);
+\node[font=\ttfamily\small] at (3.10,0.4) {localhost};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (2.05,-0.1) -- (4.15,-0.1);
+\node[note, anchor=north, align=center] at (3.10,-0.28) {machine\\(le serveur)};
+\draw[trait, thick, fill=white] (4.2,0) rectangle (5.70,0.8);
+\node[font=\ttfamily\small] at (4.95,0.4) {:8000};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (4.25,-0.1) -- (5.65,-0.1);
+\node[note, anchor=north, align=center] at (4.95,-0.28) {port};
+\draw[trait, thick, fill=valcol] (5.7,0) rectangle (8.20,0.8);
+\node[font=\ttfamily\small] at (6.95,0.4) {/recherche};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (5.75,-0.1) -- (8.15,-0.1);
+\node[note, anchor=north, align=center] at (6.95,-0.28) {chemin de\\la ressource};
+\draw[trait, thick, fill=white] (8.2,0) rectangle (8.70,0.8);
+\node[font=\ttfamily\small] at (8.45,0.4) {?};
+\draw[trait, thick, fill=refcol] (8.7,0) rectangle (14.70,0.8);
+\node[font=\ttfamily\small] at (11.70,0.4) {auteur=Verne\&genre=roman};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (8.75,-0.1) -- (14.65,-0.1);
+\node[note, anchor=north, align=center] at (11.70,-0.28) {paramètres};
+
+\end{tikzpicture}
+\end{document}

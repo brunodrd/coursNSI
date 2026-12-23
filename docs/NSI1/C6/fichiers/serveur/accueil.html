@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Médiathèque</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <img src="/logo.svg" alt="Trois livres rangés debout">
+    <h1>Médiathèque</h1>
+
+    <p>
+        <button id="bouton">Quelle heure est-il ?</button>
+        <span id="heure"></span>
+    </p>
+    <p><a href="/heure">L'heure du serveur</a></p>
+    <p><a href="/visites">Mes visites</a></p>
+
+    <h2>Rechercher un livre</h2>
+    <form action="/recherche" method="get">
+        <label for="auteur">Auteur</label>
+        <input type="text" id="auteur" name="auteur">
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre">
+            <option value="roman">Roman</option>
+            <option value="poesie">Poésie</option>
+            <option value="theatre">Théâtre</option>
+        </select>
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <h2>Se connecter</h2>
+    <form action="/connexion" method="post">
+        <label for="identifiant">Identifiant</label>
+        <input type="text" id="identifiant" name="identifiant">
+        <label for="mdp">Mot de passe</label>
+        <input type="password" id="mdp" name="mdp">
+        <button type="submit">Se connecter</button>
+    </form>
+
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\node[poste, minimum width=20mm] (a) at (1,1.5) {client}; \node[poste, minimum width=20mm] (b) at (7.2,1.5) {serveur};
+\draw[trait, very thick, -{Stealth[length=3mm]}] (a) -- node[above, font=\sffamily\small] {requête} (b);
+\node[font=\sffamily\bfseries\small, anchor=west] at (0,0.35) {};
+\draw[trait, thick, fill=refcol] (0,0) rectangle (8.2,-0.6);
+\node[anchor=west, font=\ttfamily\small, align=left] at (0.1,-0.3) {GET /heure HTTP/1.1};
+\node[note, anchor=west] at (8.399999999999999,-0.3) {première ligne :\\ce que l'on demande};
+\draw[trait, thick, fill=valcol] (0,-0.6) rectangle (8.2,-2.2);
+\node[anchor=west, font=\ttfamily\small, align=left] at (0.1,-1.4) {Host: localhost:8000\\User-Agent: Mozilla/5.0 ...\\Accept: text/html};
+\node[note, anchor=west] at (8.399999999999999,-1.4) {en-têtes :\\des précisions};
+
+\end{tikzpicture}
+\end{document}

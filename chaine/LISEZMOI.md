@@ -40,6 +40,11 @@ chapitre = un chapitre du livre, au numéro du site ; une feuille = une section
 (III.2) ; les exercices gardent leur numéro. Version élève imposée : le livre
 n'est pas écrit si une correction subsiste. Les feuilles « provisoires »
 (chapitre en réécriture) se règlent en tête du script (`PROVISOIRES`).
+Couverture : `chaine/livre/couverture_NSI1.pdf`, produite par `couverture_NSI1.tex`
+(lualatex, deux passes) : l'illustration `couverture_NSI1_fond.jpg` et, par-dessus,
+trois fenêtres en texte vectoriel tirées de captures (Network, `cp2`, `ls -l /usr`).
+`--couverture chaine/livre/couverture_NSI1.jpg` reprend l'ancienne image,
+`--sans-couverture` la page de titre composée.
 Profil pandoc : `defaults/livre.yaml`, `custom/livre.lua`, `custom/livre.tex`.
 
 ## Réinstaller sur un poste neuf

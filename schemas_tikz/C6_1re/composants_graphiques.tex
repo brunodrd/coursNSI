@@ -1,0 +1,32 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\draw[trait, thick, rounded corners=3pt] (0,0.2) rectangle (7.4,-6.0);
+\fill[refcol] (0.03,0.17) rectangle (7.37,-0.35); \node[font=\sffamily\scriptsize] at (3.7,-0.09) {suggestion.html};
+\node[anchor=west, font=\sffamily\small] at (0.3,-1) {Titre du livre};
+\draw[trait, fill=white] (3,-0.75) rectangle (5.8,-1.25);
+\node[anchor=west, font=\sffamily\small] at (0.3,-1.9) {Genre};
+\draw[trait, fill=white] (3,-1.65) rectangle (5.8,-2.15); \node[anchor=west, font=\sffamily\small] at (3.05,-1.9) {Roman};
+\fill[trait] (5.35,-1.82) -- (5.65,-1.82) -- (5.5,-2.0) -- cycle;
+\node[anchor=west, font=\sffamily\small] at (0.3,-2.8) {Format :};
+\draw[trait] (3.1,-2.8) circle (0.12); \fill[trait] (3.1,-2.8) circle (0.06); \node[anchor=west, font=\sffamily\small] at (3.2,-2.8) {papier};
+\draw[trait] (4.6,-2.8) circle (0.12); \node[anchor=west, font=\sffamily\small] at (4.7,-2.8) {numérique};
+\draw[trait] (0.4,-3.58) rectangle (0.64,-3.82); \node[anchor=west, font=\sffamily\small] at (0.7,-3.7) {Me prévenir quand le livre arrive};
+\draw[trait, fill=refcol, rounded corners=1pt] (0.4,-4.35) rectangle (1.9,-4.85); \node[font=\sffamily\small] at (1.15,-4.6) {Valider};
+\node[anchor=west, font=\sffamily\small] at (0.3,-5.5) {Voir aussi \textcolor{blue!70!black}{\underline{la bibliothèque numérique Gallica}}};
+\draw[accent, thick, {Stealth[length=2.5mm]}-] (5.9,-1) -- (7.9,-1);
+\node[anchor=west, font=\ttfamily\small] at (7.95,-1) {<input type="text">};
+\draw[accent, thick, {Stealth[length=2.5mm]}-] (5.9,-1.9) -- (7.9,-1.9);
+\node[anchor=west, font=\ttfamily\small] at (7.95,-1.9) {<select>};
+\draw[accent, thick, {Stealth[length=2.5mm]}-] (6.6,-2.8) -- (7.9,-2.8);
+\node[anchor=west, font=\ttfamily\small] at (7.95,-2.8) {<input type="radio">};
+\draw[accent, thick, {Stealth[length=2.5mm]}-] (6.0,-3.7) -- (7.9,-3.7);
+\node[anchor=west, font=\ttfamily\small] at (7.95,-3.7) {<input type="checkbox">};
+\draw[accent, thick, {Stealth[length=2.5mm]}-] (2.0,-4.6) -- (7.9,-4.6);
+\node[anchor=west, font=\ttfamily\small] at (7.95,-4.6) {<button>};
+\draw[accent, thick, {Stealth[length=2.5mm]}-] (6.5,-5.5) -- (7.9,-5.5);
+\node[anchor=west, font=\ttfamily\small] at (7.95,-5.5) {<a>};
+
+\end{tikzpicture}
+\end{document}

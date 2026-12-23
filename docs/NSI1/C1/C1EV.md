@@ -13,7 +13,7 @@ Terminus est un jeu d'aventure en ligne de commande : les lieux sont des répert
 | **Durée** | 2 h, en classe |
 | **Travail** | individuel |
 | **Barème** | 20 points, dont 2 pour la maîtrise de la langue |
-| **Prérequis et document autorisé** | le cours C1C2 |
+| **Prérequis et document autorisé** | le cours [C1C2](C1C2.md) |
 
 !!! warning "Attention : jouer à l'adresse donnée ci-dessus"
     Cette adresse est celle de l'ordinateur du professeur : elle ne fonctionne qu'**en classe**. Si elle change, la nouvelle est écrite au tableau.
@@ -48,7 +48,7 @@ Le barème est le suivant :
 
 ## 2. 🎤 Exposé : les logiciels libres, réussite ou échec ?
 
-**Durée** : 5 à 8 minutes, puis quelques questions. **Travail** : individuel. **Prérequis** : cours C1C1, section 3.
+**Durée** : 5 à 8 minutes, puis quelques questions. **Travail** : individuel. **Prérequis** : cours [C1C1](C1C1.md), section 3.
 
 Cet exposé est présenté par les élèves désignés par le professeur. Les autres passeront à l'oral sur d'autres questions au cours de l'année.
 

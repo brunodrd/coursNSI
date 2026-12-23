@@ -66,3 +66,20 @@
     \vfill
     {\small\color{black!60} #5\par}
   \end{titlepage}}
+
+% Couverture illustrée (option du script) : l'image occupe toute la largeur
+% de la page, calée en haut, sans déformation ni rognage ; le reste de la hauteur
+% (bande du bas) prend la couleur de fond de l'image et porte la ligne de version.
+% \livrecouverture{fichier image}{couleur de fond, HTML}{ligne du bas}
+\usepackage{tikz}
+\newcommand{\livrecouverture}[3]{%
+  \begin{titlepage}
+    \definecolor{livrefond}{HTML}{#2}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[livrefond] (current page.south west) rectangle (current page.north east);
+      \node[inner sep=0pt, anchor=north] at (current page.north)
+        {\includegraphics[width=\paperwidth, height=\paperheight, keepaspectratio]{#1}};
+      \node[anchor=south, inner sep=0pt, yshift=2.5mm] at (current page.south)
+        {\sffamily\scriptsize\color{white!65!livrefond} #3};
+    \end{tikzpicture}
+  \end{titlepage}}

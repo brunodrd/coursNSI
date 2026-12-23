@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envoyer un formulaire, pas à pas</title>
+<style>
+  :root { --valcol: #DCEBFA; --refcol: #FDEBD3; --trait: #2B3A55; --accent: #C0392B; --vert: #1E8449; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding: 18px; max-width: 980px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--trait); background: #fff; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  h2 { font-size: 1rem; margin: 0 0 8px; }
+  .sous-titre { margin: 0 0 14px; color: #555; font-size: .95rem; }
+  .reglages { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 14px; align-items: end; }
+  .reglages > div { font-size: .92rem; }
+  input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8891a5; border-radius: 4px; width: 11em; }
+  button { font: inherit; font-size: .95rem; padding: 7px 14px; border-radius: 4px; cursor: pointer; border: 1px solid var(--trait); background: #fff; color: var(--trait); }
+  button.principal { background: var(--trait); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0b400; outline-offset: 1px; }
+  .scene { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .scene { grid-template-columns: 1fr; } }
+  .zone { border: 2px solid #d5dae3; border-radius: 8px; padding: 12px; min-height: 190px; min-width: 0; }
+  .zone.active { border-color: var(--accent); }
+  .barre-url { border: 1px solid #8891a5; border-radius: 12px; padding: 4px 10px; font-size: .82rem; }
+  .barre-url, pre { font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+  pre { margin: 8px 0 0; padding: 8px; font-size: .82rem; line-height: 1.5; background: #f6f8fb; border-radius: 4px; }
+  mark { background: var(--refcol); color: var(--accent); }
+  .message { margin: 14px 0; padding: 10px 12px; background: #f6f8fb; border-left: 4px solid var(--trait); line-height: 1.45; min-height: 4.4em; }
+  .controle { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .progression { font-size: .88rem; color: #555; margin-left: auto; }
+</style>
+</head>
+<body>
+<h1>Envoyer un formulaire, pas à pas</h1>
+<p class="sous-titre">Cours C6C4 – Simulation : rien n'est envoyé sur le réseau. Utiliser des valeurs inventées.</p>
+
+<div class="reglages">
+  <div><label for="ident">identifiant</label><br><input type="text" id="ident" value="camille" maxlength="30"></div>
+  <div><label for="mdp">mdp</label><br><input type="text" id="mdp" value="essai 974" maxlength="30"></div>
+  <div role="group" aria-label="Méthode">Méthode<br>
+    <label><input type="radio" name="methode" value="GET" checked> GET</label>
+    <label><input type="radio" name="methode" value="POST"> POST</label></div>
+  <div role="group" aria-label="Protocole">Protocole<br>
+    <label><input type="radio" name="proto" value="http" checked> HTTP</label>
+    <label><input type="radio" name="proto" value="https"> HTTPS</label></div>
+</div>
+
+<div class="scene">
+  <section class="zone" id="z-client"><h2>Client (navigateur)</h2><div class="barre-url" id="url"></div><pre id="client"></pre></section>
+  <section class="zone" id="z-reseau"><h2>Ce qu'un observateur lit sur le réseau</h2><pre id="reseau"></pre></section>
+  <section class="zone" id="z-serveur"><h2>Serveur</h2><pre id="serveur"></pre></section>
+</div>
+<div class="message" id="message" aria-live="polite"></div>
+<div class="controle">
+  <button id="prec">Précédent</button>
+  <button id="suiv" class="principal">Suivant</button>
+  <button id="debut">Recommencer</button>
+  <span class="progression" id="progression"></span>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const choix = (nom) => document.querySelector(`input[name=${nom}]:checked`).value;
+const ech = (t) => t.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+let etape = 0;
+
+// Suite d'octets sans signification, de la longueur demandée : elle représente un message chiffré.
+function brouiller(n) {
+  let s = "", x = 7;
+  for (let i = 0; i < n; i++) { x = (x * 73 + 41) % 251; s += x.toString(16).padStart(2, "0") + " "; }
+  return s + "…";
+}
+
+function etapes() {
+  const get = choix("methode") === "GET", https = choix("proto") === "https";
+  const donnees = new URLSearchParams({ identifiant: $("ident").value, mdp: $("mdp").value }).toString();
+  const taille = new TextEncoder().encode(donnees).length;
+  const d = `<mark>${ech(donnees)}</mark>`;
+  const base = `${https ? "https" : "http"}://mediatheque.example`;
+  const requete = get ? `GET /connexion?${d} HTTP/1.1\nHost: mediatheque.example`
+                      : `POST /connexion HTTP/1.1\nHost: mediatheque.example\nContent-Length: ${taille}\n\n${d}`;
+  const vu = https ? `Serveur contacté : mediatheque.example\n\n${brouiller(32)}` : requete;
+  const reponse = "HTTP/1.1 200 OK\nContent-Type: text/html\n\n<h1>Bonjour !</h1>";
+  const avant = base + "/", apres = base + "/connexion" + (get ? "?" + d : "");
+  const dico = `{"identifiant": "${ech($("ident").value)}",\n "mdp": "${ech($("mdp").value)}"}`;
+  return [
+    { z: "client", url: avant, c: "Formulaire rempli", r: "", s: "",
+      m: "L'utilisateur a rempli le formulaire. Tant qu'il n'a pas validé, rien ne part vers le serveur." },
+    { z: "client", url: avant, c: d, r: "", s: "",
+      m: "Au clic sur le bouton, le <b>navigateur</b> forme la chaîne des paramètres : <code>nom=valeur</code>, séparés par <code>&amp;</code>. L'espace devient <code>+</code>, et les lettres accentuées sont codées." },
+    { z: "client", url: avant, c: requete, r: "", s: "",
+      m: get ? "Avec <b>GET</b>, les paramètres sont placés dans l'URL, après le <code>?</code>." : "Avec <b>POST</b>, les paramètres sont placés dans le corps de la requête, après une ligne vide." },
+    { z: "reseau", url: avant, c: requete, r: vu, s: "",
+      m: https ? "Avec <b>HTTPS</b>, la requête est chiffrée avant de partir : l'observateur ne lit que le nom du serveur, quelle que soit la méthode."
+               : "Avec <b>HTTP</b>, la requête circule en clair : l'observateur lit le mot de passe, " + (get ? "ici dans l'URL." : "ici dans le corps. <b>POST ne protège pas</b> la transmission.") },
+    { z: "serveur", url: avant, c: requete, r: vu, s: (https ? "Requête déchiffrée\n\n" : "") + "Paramètres reçus :\n" + dico,
+      m: "Le <b>serveur</b> retrouve les paramètres, exécute son programme et fabrique la page de réponse." },
+    { z: "client", url: apres, c: ech(reponse), r: https ? `Serveur contacté : mediatheque.example\n\n${brouiller(24)}` : ech(reponse), s: "Réponse envoyée",
+      m: "Le navigateur affiche la réponse. " + (get ? "Le mot de passe est <b>visible dans la barre d'adresse</b>, et il reste dans l'historique" + (https ? ", même avec HTTPS." : ".")
+                                                   : "La barre d'adresse ne contient pas les paramètres : ils n'entrent pas dans l'historique.") },
+  ];
+}
+
+function dessiner() {
+  const liste = etapes(), e = liste[etape];
+  $("url").innerHTML = e.url;
+  $("client").innerHTML = e.c; $("reseau").innerHTML = e.r || "—"; $("serveur").innerHTML = e.s || "—";
+  $("message").innerHTML = e.m;
+  for (const z of ["client", "reseau", "serveur"]) $("z-" + z).classList.toggle("active", z === e.z);
+  $("progression").textContent = `Étape ${etape + 1} sur ${liste.length}`;
+  $("prec").disabled = etape === 0;
+  $("suiv").disabled = etape === liste.length - 1;
+}
+
+$("suiv").addEventListener("click", () => { etape++; dessiner(); });
+$("prec").addEventListener("click", () => { etape--; dessiner(); });
+$("debut").addEventListener("click", () => { etape = 0; dessiner(); });
+document.querySelectorAll(".reglages input").forEach((i) => i.addEventListener("input", dessiner));
+dessiner();
+</script>
+</body>
+</html>

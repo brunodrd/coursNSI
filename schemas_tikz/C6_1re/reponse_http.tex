@@ -1,0 +1,22 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\node[poste, minimum width=20mm] (a) at (1,1.5) {client}; \node[poste, minimum width=20mm] (b) at (7.2,1.5) {serveur};
+\draw[vert, very thick, {Stealth[length=3mm]}-] (a) -- node[above, font=\sffamily\small] {réponse} (b);
+\node[font=\sffamily\bfseries\small, anchor=west] at (0,0.35) {};
+\draw[trait, thick, fill=refcol] (0,0) rectangle (8.2,-0.6);
+\node[anchor=west, font=\ttfamily\small, align=left] at (0.1,-0.3) {HTTP/1.1 200 OK};
+\node[note, anchor=west] at (8.399999999999999,-0.3) {première ligne :\\le résultat};
+\draw[trait, thick, fill=valcol] (0,-0.6) rectangle (8.2,-1.7000000000000002);
+\node[anchor=west, font=\ttfamily\small, align=left] at (0.1,-1.15) {Content-Type: text/html; charset=utf-8\\Content-Length: 355};
+\node[note, anchor=west] at (8.399999999999999,-1.15) {en-têtes :\\des précisions};
+\draw[trait, thick, fill=white] (0,-1.7000000000000002) rectangle (8.2,-2.0500000000000003);
+\node[anchor=west, font=\ttfamily\small, align=left] at (0.1,-1.8750000000000002) {};
+\node[note, anchor=west] at (8.399999999999999,-1.8750000000000002) {ligne vide};
+\draw[trait, thick, fill=white] (0,-2.0500000000000003) rectangle (8.2,-3.1500000000000004);
+\node[anchor=west, font=\ttfamily\small, align=left] at (0.1,-2.6000000000000005) {<!DOCTYPE html>\\<html lang="fr"> ...};
+\node[note, anchor=west] at (8.399999999999999,-2.6000000000000005) {corps :\\la page demandée};
+
+\end{tikzpicture}
+\end{document}

@@ -17,7 +17,8 @@
 --     sait pas imprimer, est remplacée par son texte alternatif ;
 --   - remplace un lien vers un fichier du site (.md, .py, .csv…) par son texte :
 --     imprimé, il ne mènerait nulle part ;
---   - place la page de titre et la table des matières.
+--   - place la page de titre et la table des matières ; avec -M livre-couverture=image,
+--     la page de titre est cette image, en pleine page (voir livre.tex).
 -- Il ne décide rien des corrections : c'est mkdocs.lua, en amont, qui les retire.
 
 local function lire(chemin)
@@ -176,14 +177,23 @@ function Pandoc(doc)
   m.title = nil
 
   local version = meta_texte(m, "livre-version", "")
+  local bas = tex("Version élève, sans corrections · " .. version)
+  local couverture = meta_texte(m, "livre-couverture")
+  local page_titre
+  if couverture then
+    -- image fournie (titre, niveau, année, auteur déjà dessinés dessus)
+    page_titre = "\\livrecouverture{" .. couverture .. "}{"
+      .. meta_texte(m, "livre-couverture-fond", "1C2939") .. "}{" .. bas .. "}"
+  else
+    page_titre = "\\livrepagetitre{" .. tex(titre) .. "}{" .. tex(niveau) .. "}{"
+      .. tex(meta_texte(m, "livre-annee", "")) .. "}{"
+      .. tex(meta_texte(m, "livre-auteur", meta_texte(m, "author-meta", ""))) .. "}{" .. bas .. "}"
+  end
   local debut = pandoc.Blocks({
     pandoc.RawBlock("latex",
       "\\renewcommand{\\livrepied}{" .. tex(niveau .. " – " .. titre) .. "}\n"
       .. "\\renewcommand{\\livreversion}{" .. tex(version) .. "}\n"
-      .. "\\livrepagetitre{" .. tex(titre) .. "}{" .. tex(niveau) .. "}{"
-      .. tex(meta_texte(m, "livre-annee", "")) .. "}{"
-      .. tex(meta_texte(m, "livre-auteur", meta_texte(m, "author-meta", ""))) .. "}{"
-      .. tex("Version élève, sans corrections · " .. version) .. "}\n"
+      .. page_titre .. "\n"
       .. "\\tableofcontents"),
   })
   debut:extend(corps)

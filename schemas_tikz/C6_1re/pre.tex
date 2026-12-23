@@ -1,0 +1,21 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning, arrows.meta, decorations.pathreplacing, calc, shapes.geometric, fit}
+\definecolor{valcol}{HTML}{DCEBFA}
+\definecolor{refcol}{HTML}{FDEBD3}
+\definecolor{trait}{HTML}{2B3A55}
+\definecolor{accent}{HTML}{C0392B}
+\definecolor{vert}{HTML}{1E8449}
+\tikzset{
+  poste/.style={draw=trait, thick, fill=valcol, rounded corners=2pt, minimum width=14mm, minimum height=9mm, font=\sffamily\small, align=center},
+  switch/.style={draw=trait, very thick, fill=refcol, rounded corners=2pt, minimum width=26mm, minimum height=7mm, font=\sffamily\small\bfseries},
+  routeur/.style={draw=trait, very thick, fill=refcol, circle, minimum size=12mm, font=\sffamily\small\bfseries, align=center},
+  serveur/.style={draw=trait, thick, fill=valcol, minimum width=16mm, minimum height=9mm, font=\sffamily\small, align=center},
+  lien/.style={draw=trait, thick},
+  fleche/.style={draw=trait, thick, -{Stealth[length=3mm]}},
+  note/.style={font=\sffamily\small, text=gray, align=left},
+  etiq/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.5pt, text=trait},
+  zone/.style={draw=gray, dashed, rounded corners=6pt, inner sep=8pt},
+  bit/.style={draw=trait, minimum width=3.4mm, minimum height=5mm, inner sep=0pt, font=\ttfamily\small},
+}

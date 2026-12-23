@@ -13,7 +13,7 @@ Ce TP est **noté**. Il se fait en classe, en binôme, dans un notebook Capytale
 | **Code Capytale** | `d338-13766397` |
 | **Durée** | 2h |
 | **Barème** | 20 points, dont 2 pour la maîtrise de la langue |
-| **Documents autorisés** | les cours C2C1 et C2C2, la séance 1 de ce TP |
+| **Documents autorisés** | les cours [C2C1](C2C1.md) et [C2C2](C2C2.md), la séance 1 de ce TP |
 
 ## 1. 👥 Travailler en binôme
 

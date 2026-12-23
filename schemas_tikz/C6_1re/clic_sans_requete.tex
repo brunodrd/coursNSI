@@ -1,0 +1,20 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\node[font=\sffamily\bfseries\small, align=center] at (3.6,0.6) {Client\\(navigateur)};
+\node[font=\sffamily\bfseries\small, align=center] at (9.2,0.6) {Serveur\\(médiathèque)};
+\draw[trait, thick, -{Stealth[length=3mm]}] (3.6,0.15) -- (3.6,-5.4);
+\draw[trait, thick, -{Stealth[length=3mm]}] (9.2,0.15) -- (9.2,-5.4);
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (3.6,-0.5) -- (9.2,-0.62);
+\node[font=\sffamily\small, text=trait, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-0.52) {requête : GET /script.js};
+\node[font=\sffamily\small, text=trait, anchor=west, align=left] at (9.35,-1.0) {envoie le fichier,\\\textbf{sans l'exécuter}};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (9.2,-1.5) -- (3.6,-1.62);
+\node[font=\sffamily\small, text=vert, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-1.52) {réponse : le texte du script};
+\node[font=\sffamily\small, text=accent, anchor=east, align=right] at (3.45,-2.3) {exécute le script};
+\node[font=\sffamily\small, text=trait, anchor=east, align=right] at (3.45,-3.4) {clic sur le bouton};
+\node[font=\sffamily\small, text=accent, anchor=east, align=right] at (3.45,-4.3) {exécute\\\ttfamily afficherHeure()};
+\node[font=\sffamily\small, text=gray, anchor=west, align=left] at (9.35,-3.85) {ne reçoit rien};
+
+\end{tikzpicture}
+\end{document}

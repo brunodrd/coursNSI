@@ -97,11 +97,17 @@ nav:
             - "✏️ EXERCICES E6": NSI1/C5/C5E6.md
             
         - "Chap. VI: IHM sur le web":
-            - "COURS 1": NSI1/C6/C6C1.md
-            - "ACTIVITÉ 1": NSI1/C6/C6A1.md
-            - "EXERCICES E2": NSI1/C6/C6E2.md
-            - "COURS 2": NSI1/C6/C6C2.md
-            - "COURS 3": NSI1/C6/C6C3.md
+            - "📖 Cours 1 : la page web et ses composants graphiques": NSI1/C6/C6C1.md
+            - "✏️ Exercices 1 : HTML, CSS et composants": NSI1/C6/C6E1.md
+            - "📖 Cours 2 : événements et JavaScript": NSI1/C6/C6C2.md
+            - "✏️ Exercices 2 : événements": NSI1/C6/C6E2.md
+            - "🧪 TP 1 : réaliser une interface": NSI1/C6/C6TP1.md
+            - "📖 Cours 3 : le dialogue client-serveur": NSI1/C6/C6C3.md
+            - "🧪 TP 2 : observer les échanges": NSI1/C6/C6TP2.md
+            - "✏️ Exercices 3 : requêtes, réponses et cookies": NSI1/C6/C6E3.md
+            - "📖 Cours 4 : formulaires, GET, POST et HTTPS": NSI1/C6/C6C4.md
+            - "✏️ Exercices 4 : formulaires": NSI1/C6/C6E4.md
+            - "🧪 TP 3 : comparer GET et POST": NSI1/C6/C6TP3.md
         - "Chap. VII: Algorithmique":
             - "📖 Cours 1 : parcourir un tableau": NSI1/C7/C7C1.md
             - "✏️ Exercices 1 : parcours séquentiel": NSI1/C7/C7E1.md
@@ -358,10 +364,11 @@ plugins:
         'NSI1/S5/S5E2.md': 'NSI1/C5/C5E2.md'
         'NSI1/S5/S5E3.md': 'NSI1/C5/C5E3.md'
         'NSI1/S5/S5E4.md': 'NSI1/C5/C5E4.md'
-        'NSI1/S6/S6A1.md': 'NSI1/C6/C6A1.md'
+        'NSI1/C6/C6A1.md': 'NSI1/C6/C6C2.md'
+        'NSI1/S6/S6A1.md': 'NSI1/C6/C6C2.md'
         'NSI1/S6/S6C1.md': 'NSI1/C6/C6C1.md'
-        'NSI1/S6/S6C2.md': 'NSI1/C6/C6C2.md'
-        'NSI1/S6/S6C3.md': 'NSI1/C6/C6C3.md'
+        'NSI1/S6/S6C2.md': 'NSI1/C6/C6C3.md'
+        'NSI1/S6/S6C3.md': 'NSI1/C6/C6C4.md'
         'NSI1/S6/S6E2.md': 'NSI1/C6/C6E2.md'
         'NSI1/S7/S7C1.md': 'NSI1/C5/C5C2.md'
         'NSI1/S7/S7C2.md': 'NSI1/C5/C5C4.md'

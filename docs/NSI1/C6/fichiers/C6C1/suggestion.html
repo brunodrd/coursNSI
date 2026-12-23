@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Suggérer un livre</title>
+    <link rel="stylesheet" href="suggestion.css">
+</head>
+<body>
+    <h1>Suggérer un livre à la médiathèque</h1>
+    <p class="consigne">Remplir les champs, puis valider.</p>
+
+    <p>
+        <label for="titre">Titre du livre</label>
+        <input type="text" id="titre" name="titre">
+    </p>
+    <p>
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre">
+            <option value="roman">Roman</option>
+            <option value="poesie">Poésie</option>
+            <option value="theatre">Théâtre</option>
+        </select>
+    </p>
+    <p>
+        Format :
+        <input type="radio" id="papier" name="format" value="papier">
+        <label for="papier">papier</label>
+        <input type="radio" id="numerique" name="format" value="numerique">
+        <label for="numerique">numérique</label>
+    </p>
+    <p>
+        <input type="checkbox" id="prevenir" name="prevenir">
+        <label for="prevenir">Me prévenir quand le livre arrive</label>
+    </p>
+    <button id="valider">Valider</button>
+
+    <p>Voir aussi <a href="https://gallica.bnf.fr">la bibliothèque numérique Gallica</a>.</p>
+</body>
+</html>

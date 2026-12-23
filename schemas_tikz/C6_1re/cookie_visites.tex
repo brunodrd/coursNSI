@@ -1,0 +1,25 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\node[font=\sffamily\bfseries\small, align=center] at (3.6,0.6) {Client\\(navigateur)};
+\node[font=\sffamily\bfseries\small, align=center] at (9.2,0.6) {Serveur\\(médiathèque)};
+\draw[trait, thick, -{Stealth[length=3mm]}] (3.6,0.15) -- (3.6,-6.6);
+\draw[trait, thick, -{Stealth[length=3mm]}] (9.2,0.15) -- (9.2,-6.6);
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (3.6,-0.5) -- (9.2,-0.62);
+\node[font=\sffamily\small, text=trait, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-0.52) {GET /visites};
+\node[font=\sffamily\small, text=trait, anchor=west, align=left] at (9.35,-0.9) {aucun cookie :\\1\textsuperscript{re} visite};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (9.2,-1.4) -- (3.6,-1.52);
+\node[font=\sffamily\small, text=vert, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-1.42) {Set-Cookie: visites=1};
+\node[font=\sffamily\small, text=accent, anchor=east, align=right] at (3.45,-1.9) {enregistre\\\ttfamily visites=1};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (3.6,-3.0) -- (9.2,-3.12);
+\node[font=\sffamily\small, text=trait, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-3.02) {GET /visites\\Cookie: visites=1};
+\node[font=\sffamily\small, text=trait, anchor=west, align=left] at (9.35,-3.5) {calcule 1 + 1};
+\draw[vert, thick, -{Stealth[length=2.5mm]}] (9.2,-4.0) -- (3.6,-4.12);
+\node[font=\sffamily\small, text=vert, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-4.02) {Set-Cookie: visites=2};
+\node[font=\sffamily\small, text=accent, anchor=east, align=right] at (3.45,-4.5) {remplace par\\\ttfamily visites=2};
+\draw[trait, thick, -{Stealth[length=2.5mm]}] (3.6,-5.7) -- (9.2,-5.82);
+\node[font=\sffamily\small, text=trait, anchor=south, align=center, inner sep=2pt] at (6.3999999999999995,-5.72) {GET /visites\\Cookie: visites=2};
+
+\end{tikzpicture}
+\end{document}

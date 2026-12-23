@@ -1,0 +1,17 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\tikzset{b/.style={draw=trait, thick, fill=valcol, rounded corners=2pt, minimum width=27mm, minimum height=13mm, align=center, font=\sffamily\small}}
+\node[b, fill=white] (u) at (0,0) {utilisateur};
+\node[b] (c) at (4.6,0) {composant\\\ttfamily <button>};
+\node[b, fill=refcol] (f) at (9.6,0) {fonction\\\ttfamily ajouter()};
+\node[b] (p) at (9.6,-2.6) {élément\\\ttfamily <span>};
+\draw[fleche] (u) -- node[above, font=\sffamily\small]{action} (c);
+\draw[fleche, accent] (c) -- node[above, font=\sffamily\small, align=center]{événement\\\ttfamily click} (f);
+\draw[fleche] (f) -- node[right, font=\sffamily\small]{modifie} (p);
+\draw[fleche] (p) -| node[pos=0.25, below, font=\sffamily\small]{la page affichée change} (u);
+\node[note, anchor=south] at (4.6,0.85) {décrit en HTML};
+\node[note, anchor=south] at (9.6,0.85) {écrite en JavaScript};
+\end{tikzpicture}
+\end{document}

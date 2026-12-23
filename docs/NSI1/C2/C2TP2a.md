@@ -11,7 +11,7 @@
     2. **Utiliser** une fonction dont je lis seulement la spécification.
     3. **Décomposer** un dessin en lignes produites par des fonctions plus simples.
 
-**Durée** : 1 h 30. **Prérequis** : cours C2C1 et cours C2C2, sections 1 à 4.
+**Durée** : 1 h 30. **Prérequis** : cours [C2C1](C2C1.md) et cours [C2C2](C2C2.md), sections 1 à 4.
 
 L'*ASCII Art* consiste à dessiner avec les caractères du clavier. On commence par des carrés. Ce TP est un **entraînement** : la méthode de la partie 4 servira pour le TP noté de la séance 2, où l'on dessine un sapin. Dans tout le TP, les fonctions **renvoient** une chaîne de caractères ; c'est `print` qui l'affiche ensuite.
 

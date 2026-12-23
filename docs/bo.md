@@ -67,14 +67,14 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| Modalités de l'interaction entre l'homme et la machine. Événements | Identifier les différents composants graphiques permettant d'interagir avec une application Web. | [VI, activité 1](NSI1/C6/C6A1.md) |
-|  | Identifier les événements que les fonctions associées aux différents composants graphiques sont capables de traiter. | [VI, activité 1](NSI1/C6/C6A1.md) |
-| Interaction avec l'utilisateur dans une page Web | Analyser et modifier les méthodes exécutées lors d'un clic sur un bouton d'une page Web. | [VI, activité 1](NSI1/C6/C6A1.md) |
-| Interaction client-serveur. Requêtes HTTP, réponses du serveur | Distinguer ce qui est exécuté sur le client ou sur le serveur et dans quel ordre. | [VI, cours 2](NSI1/C6/C6C2.md) |
-|  | Distinguer ce qui est mémorisé dans le client et retransmis au serveur. | page à venir |
-|  | Reconnaître quand et pourquoi la transmission est chiffrée. | [VI, cours 3](NSI1/C6/C6C3.md) |
-| Formulaire d'une page Web | Analyser le fonctionnement d'un formulaire simple. | [VI, cours 3](NSI1/C6/C6C3.md) |
-|  | Distinguer les transmissions de paramètres par les requêtes POST ou GET. | [VI, cours 3](NSI1/C6/C6C3.md) |
+| Modalités de l'interaction entre l'homme et la machine. Événements | Identifier les différents composants graphiques permettant d'interagir avec une application Web. | [VI, cours 1](NSI1/C6/C6C1.md) |
+|  | Identifier les événements que les fonctions associées aux différents composants graphiques sont capables de traiter. | [VI, cours 2](NSI1/C6/C6C2.md) |
+| Interaction avec l'utilisateur dans une page Web | Analyser et modifier les méthodes exécutées lors d'un clic sur un bouton d'une page Web. | [VI, cours 2](NSI1/C6/C6C2.md) |
+| Interaction client-serveur. Requêtes HTTP, réponses du serveur | Distinguer ce qui est exécuté sur le client ou sur le serveur et dans quel ordre. | [VI, cours 3](NSI1/C6/C6C3.md) |
+|  | Distinguer ce qui est mémorisé dans le client et retransmis au serveur. | [VI, cours 3](NSI1/C6/C6C3.md) |
+|  | Reconnaître quand et pourquoi la transmission est chiffrée. | [VI, cours 4](NSI1/C6/C6C4.md) |
+| Formulaire d'une page Web | Analyser le fonctionnement d'un formulaire simple. | [VI, cours 4](NSI1/C6/C6C4.md) |
+|  | Distinguer les transmissions de paramètres par les requêtes POST ou GET. | [VI, cours 4](NSI1/C6/C6C4.md) |
 
 ### Architectures matérielles et systèmes d'exploitation
 
@@ -89,7 +89,7 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 |  | Utiliser les commandes de base en ligne de commande. | [I, cours 2](NSI1/C1/C1C2.md) |
 |  | Gérer les droits et permissions d'accès aux fichiers. | [I, cours 3](NSI1/C1/C1C3.md) |
 | Périphériques d'entrée et de sortie. Interface Homme-Machine (IHM) | Identifier le rôle des capteurs et actionneurs. | [IV, cours 2](NSI1/C4/C4C2.md) |
-|  | Réaliser par programmation une IHM répondant à un cahier des charges donné. | page à venir |
+|  | Réaliser par programmation une IHM répondant à un cahier des charges donné. | [VI, TP 1](NSI1/C6/C6TP1.md) |
 
 ### Langages et programmation
 

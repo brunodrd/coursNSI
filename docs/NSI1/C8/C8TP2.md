@@ -7,7 +7,7 @@
 
     **Q3.** **Observer** l'encapsulation lors de la consultation d'une page web.
 
-**Durée** : 2 h. **Prérequis** : TP C8TP1 ; cours C8C1, section 5 ; cours C8C2, sections 3 et 4. **Travail rendu** : le projet Filius `C8TP2_nom1_nom2.fls`, et les réponses aux questions sur papier.
+**Durée** : 2 h. **Prérequis** : TP [C8TP1](C8TP1.md) ; cours [C8C1](C8C1.md), section 5 ; cours [C8C2](C8C2.md), sections 3 et 4. **Travail rendu** : le projet Filius `C8TP2_nom1_nom2.fls`, et les réponses aux questions sur papier.
 
 On va construire dans Filius le réseau étudié dans le cours C8C1 :
 

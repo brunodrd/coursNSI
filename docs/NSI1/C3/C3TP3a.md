@@ -14,7 +14,7 @@
     2. **convertir** un octet de l'hexadécimal vers le décimal ;
     3. **calculer** le nombre de bits nécessaires pour coder un nombre donné de valeurs.
 
-**Durée** : 1 h 30. **Prérequis** : cours C3C1, sections 4 (convertir vers la base 10) et 7 (combien de bits faut-il ?).
+**Durée** : 1 h 30. **Prérequis** : cours [C3C1](C3C1.md), sections 4 (convertir vers la base 10) et 7 (combien de bits faut-il ?).
 
 **Fichiers** : l'image [`logo.bmp`](logo.bmp) et le programme [`bmp_tp1.py`](code/bmp_tp1.py), à enregistrer dans un même dossier.
 

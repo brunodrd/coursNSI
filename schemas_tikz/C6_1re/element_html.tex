@@ -1,0 +1,22 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\draw[trait, thick, fill=valcol] (0,0) rectangle (4.60,0.8);
+\node[font=\ttfamily\small] at (2.30,0.4) {<p class="consigne">};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (0.05,-0.1) -- (4.55,-0.1);
+\node[note, anchor=north, align=center] at (2.30,-0.28) {balise ouvrante};
+\draw[trait, thick, fill=white] (4.6,0) rectangle (8.80,0.8);
+\node[font=\ttfamily\small] at (6.70,0.4) {Remplir les champs};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (4.65,-0.1) -- (8.75,-0.1);
+\node[note, anchor=north, align=center] at (6.70,-0.28) {contenu};
+\draw[trait, thick, fill=valcol] (8.8,0) rectangle (10.30,0.8);
+\node[font=\ttfamily\small] at (9.55,0.4) {</p>};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (8.85,-0.1) -- (10.25,-0.1);
+\node[note, anchor=north, align=center] at (9.55,-0.28) {balise fermante};
+\draw[decorate, decoration={brace, amplitude=4pt}, gray] (1.0,.9) -- (4.25,.9);
+\node[font=\sffamily\small, text=accent, anchor=south] at (2.6,1.08) {attribut \texttt{class}, de valeur \texttt{consigne}};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gray] (0,-1.0) -- (10.3,-1.0);
+\node[font=\sffamily\small\bfseries, anchor=north] at (5.15,-1.18) {élément \texttt{p} (un paragraphe)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[tikz, border=6pt]{standalone}
+\input{pre.tex}
+\begin{document}\frenchspacing
+\begin{tikzpicture}[font=\sffamily]
+\node[font=\sffamily\bfseries, anchor=west] at (0,1.25) {Avec HTTP};
+\node[poste] (a) at (.8,0) {client}; \node[serveur] (b) at (12.6,0) {serveur};
+\draw[lien, very thick] (a) -- (b);
+\node[draw=accent, thick, fill=refcol, font=\ttfamily\small, align=left] (m) at (6.7,0) {POST /connexion HTTP/1.1\\identifiant=camille\&mdp=essai+974};
+\node[font=\sffamily\small, text=accent] at (6.7,-0.95) {un observateur du réseau lit tout, mot de passe compris};
+\node[font=\sffamily\bfseries, anchor=west] at (0,-1.75) {Avec HTTPS};
+\node[poste] (a) at (.8,-3) {client}; \node[serveur] (b) at (12.6,-3) {serveur};
+\draw[lien, very thick] (a) -- (b);
+\node[draw=trait, thick, fill=valcol, font=\ttfamily\small, align=left] (m) at (6.7,-3) {8f 1c e4 07 b9 52 6d a0 3e 91 c7 ...};
+\node[font=\sffamily\small, text=vert] at (6.7,-3.75) {il lit le nom du serveur, mais pas le contenu des échanges};
+\end{tikzpicture}
+\end{document}

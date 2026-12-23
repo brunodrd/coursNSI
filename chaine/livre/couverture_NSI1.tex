@@ -1,0 +1,106 @@
+% couverture_NSI1.tex — couverture du livre d'exercices de Première
+% Fond : l'illustration d'origine (couverture_NSI1_fond.jpg, 864 × 1152 px).
+% Par-dessus, trois fenêtres en texte vectoriel, reprises des captures de l'auteur :
+%   - Network (outils de développement) : requête de C8E1.html sur le site ;
+%   - relatifs_tp.py : la fonction cp2, identique à docs/NSI1/C3/code/relatifs_tp.py ;
+%   - ls -l /usr : sortie réelle (sans la ligne d'invite).
+% Page aux proportions de l'A4 (864 × 1222) : sous l'image, une bande de la couleur
+% du bas de l'image, si bien que le livre n'ajoute aucune bande.
+% Compiler (depuis chaine/livre/), DEUX fois :  lualatex couverture_NSI1.tex
+% Unité : le pixel de l'image, origine en haut à gauche. Fenêtres à 20 px au moins
+% des bords (marge d'impression).
+\documentclass{article}
+\usepackage[paperwidth=864bp, paperheight=1221.9bp, margin=0pt]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{tikz}
+\pagestyle{empty}
+\definecolor{fondbas}{RGB}{29,42,58}
+\definecolor{carte}{HTML}{0D1520}
+\definecolor{barre}{HTML}{1B2636}
+\definecolor{bord}{HTML}{3E5068}
+\definecolor{texte}{HTML}{C9D4E1}
+\definecolor{pale}{HTML}{8496AB}
+\definecolor{motcle}{HTML}{C59BD3}
+\definecolor{defn}{HTML}{6FA6B4}
+\definecolor{litt}{HTML}{E2BC72}
+\definecolor{vert}{HTML}{2FBF8C}
+\definecolor{dossier}{HTML}{6AA5E0}
+\newcommand{\K}[1]{\textcolor{motcle}{#1}}
+\newcommand{\Li}[1]{\textcolor{litt}{#1}}
+\newcommand{\D}[1]{\textcolor{dossier}{\bfseries #1}}
+% \champ{x}{y}{intitulé}{valeur} : ligne de l'onglet Network, valeurs alignées
+\newcommand{\champ}[4]{%
+  \node[anchor=west, inner sep=0pt, text=pale, font=\fontsize{\taille bp}{\taille bp}\ttfamily]
+    at (#1bp, -#2bp) {\strut #3};
+  \node[anchor=west, inner sep=0pt, text=texte, font=\fontsize{\taille bp}{\taille bp}\ttfamily]
+    at (#1bp+75bp, -#2bp) {\strut #4};}
+\newcommand{\taille}{8}          % corps du texte des fenêtres (bp)
+\newcommand{\inter}{10}           % interligne (bp)
+% \fenetre{x}{y}{largeur}{hauteur}{titre} : fenêtre de terminal, coin haut gauche en (x, y)
+\newcommand{\fenetre}[5]{%
+  \fill[carte, opacity=0.97, rounded corners=4bp] (#1bp,-#2bp) rectangle ++(#3bp,-#4bp);
+  \fill[barre, rounded corners=4bp] (#1bp,-#2bp) rectangle ++(#3bp,-13bp);
+  \fill[barre] (#1bp,-#2bp-8bp) rectangle ++(#3bp,-5bp);
+  \draw[bord, line width=0.6bp, rounded corners=4bp] (#1bp,-#2bp) rectangle ++(#3bp,-#4bp);
+  \foreach \c/\k in {E06C75/0, E5C07B/1, 98C379/2} {
+    \definecolor{pt}{HTML}{\c}\fill[pt, opacity=0.85] (#1bp+8bp+\k*8bp, -#2bp-6.5bp) circle (2.2bp); }
+  \node[anchor=center, inner sep=0pt, text=pale, font=\fontsize{6.4bp}{7bp}\sffamily]
+    at (#1bp+#3bp/2, -#2bp-6.5bp) {#5};}
+% \lignes{x}{y premiere ligne}{liste} : texte à chasse fixe, une ligne par élément
+\newcommand{\lignes}[3]{%
+  \foreach \t [count=\n from 0] in {#3} {
+    \node[anchor=west, inner sep=0pt, text=texte, font=\fontsize{\taille bp}{\taille bp}\ttfamily]
+      at (#1bp, -#2bp-\n*\inter bp) {\strut\t}; }}
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, x=1bp, y=1bp,
+  shift={(current page.north west)}]
+  \fill[fondbas] (0,0) rectangle (864bp,-1221.9bp);
+  \node[anchor=north west, inner sep=0pt] at (0,0)   % 2 lignes du bas retirées (liseré clair)
+    {\includegraphics[width=864bp, trim=0 2bp 0 0, clip]{couverture_NSI1_fond.jpg}};
+
+  % --- Network : requête de C8E1.html (outils de développement) ---
+  \fenetre{20}{482}{214}{46}{Network — GET C8E1.html}
+  \champ{27}{501}{Status Code}{\textcolor{vert}{●} 200 OK}
+  \champ{27}{510.5}{Remote Address}{[2606:50c0:8001::153]:443}
+  \champ{27}{520}{Content-Type}{text/html; charset=utf-8}
+
+  % --- relatifs_tp.py : cp2 ---
+  \renewcommand{\taille}{7}\renewcommand{\inter}{9}
+  \fenetre{20}{840}{208}{175}{relatifs\_tp.py}
+  \lignes{26}{860}{%
+    {\textcolor{defn}{def} cp2(code):},
+    {\ \ \ \ taille = len(code)},
+    {\ \ \ \ code\_cp1 = cp1(code)},
+    {\ \ \ \ retenue = \Li{1}},
+    {\ \ \ \ code\_cp2 = \Li{""}},
+    {\ \ \ \ j = taille},
+    {\ \ \ \ \K{while} j > \Li{0}:},
+    {\ \ \ \ \ \ \ \ j -= \Li{1}},
+    {\ \ \ \ \ \ \ \ \K{if} retenue == \Li{1}:},
+    {\ \ \ \ \ \ \ \ \ \ \ \ \K{if} code\_cp1[j] == \Li{'0'}:},
+    {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ code\_cp2 = \Li{'1'} + code\_cp2},
+    {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ retenue = \Li{0}},
+    {\ \ \ \ \ \ \ \ \ \ \ \ \K{else}:},
+    {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ code\_cp2 = \Li{'0'} + code\_cp2},
+    {\ \ \ \ \ \ \ \ \K{else}:},
+    {\ \ \ \ \ \ \ \ \ \ \ \ code\_cp2 = code\_cp1[j] + code\_cp2},
+    {\ \ \ \ \K{return} code\_cp2}}
+
+  \renewcommand{\taille}{8}\renewcommand{\inter}{10}
+  % --- ls -l /usr : sous le dessin, à droite du nom ---
+  \fenetre{577}{1020}{267}{128}{bash — ls -l /usr}
+  \lignes{585}{1040}{%
+    {total 160},
+    {drwxr-xr-x\ \ \ 2 root root 69632 déc.\ \ 22 10:20 \D{bin}},
+    {drwxr-xr-x\ \ \ 2 root root\ \ 4096 août\ \ \ 5\ \ 2025 \D{games}},
+    {drwxr-xr-x\ \ 70 root root 20480 déc.\ \ 20 09:46 \D{include}},
+    {drwxr-xr-x 117 root root\ \ 4096 déc.\ \ 10 13:06 \D{lib}},
+    {drwxr-xr-x\ \ \ 2 root root\ \ 4096 déc.\ \ 10 13:06 \D{lib64}},
+    {drwxr-xr-x\ \ 25 root root 12288 déc.\ \ \ 5 07:52 \D{libexec}},
+    {drwxr-xr-x\ \ 10 root root\ \ 4096 août\ \ \ 5\ \ 2025 \D{local}},
+    {drwxr-xr-x\ \ \ 2 root root 20480 déc.\ \ 20 09:46 \D{sbin}},
+    {drwxr-xr-x 322 root root 12288 déc.\ \ 20 18:59 \D{share}},
+    {drwxr-xr-x\ \ \ 9 root root\ \ 4096 nov.\ \ 26 06:59 \D{src}}}
+\end{tikzpicture}\null
+\end{document}

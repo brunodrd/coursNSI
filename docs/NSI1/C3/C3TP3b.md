@@ -14,7 +14,7 @@
     2. **programmer** cette lecture dans une fonction qui vérifie sa précondition ;
     3. **tester** cette fonction avec un jeu de tests.
 
-**Durée** : 1 h. **Prérequis** : la séance 1 de ce TP ; cours C3C1, section 4 (convertir vers la base 10).
+**Durée** : 1 h. **Prérequis** : la séance 1 de ce TP ; cours [C3C1](C3C1.md), section 4 (convertir vers la base 10).
 
 **Fichiers** : l'image [`logo.bmp`](logo.bmp) et le programme [`bmp_tp2.py`](code/bmp_tp2.py), à enregistrer dans un même dossier.
 

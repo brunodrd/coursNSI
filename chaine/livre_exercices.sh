@@ -5,6 +5,12 @@
 #     bash chaine/livre_exercices.sh                     livre de Première (NSI1)
 #     bash chaine/livre_exercices.sh --coups-de-pouce    idem, coups de pouce imprimés
 #     bash chaine/livre_exercices.sh -o ~/livre.pdf      autre fichier de sortie
+#     bash chaine/livre_exercices.sh --couverture img.jpg   autre image de couverture
+#
+# Couverture : chaine/livre/couverture_NSI1.pdf (image + textes vectoriels, source .tex),
+# à défaut couverture_NSI1.jpg ou .png, en pleine page sans déformation ; sinon une
+# page de titre composée. --sans-couverture l'ignore ; l'ancienne couverture image :
+#     --couverture chaine/livre/couverture_NSI1.jpg
 #
 # Feuilles retenues : les fichiers CnEk.md (C3E2, C3E3a…) cités dans la section
 # NSI1 de la navigation de mkdocs.yml, dans l'ordre de la navigation. Ni TP, ni
@@ -25,11 +31,14 @@ SECTION="NSI1"
 NIVEAU="NSI – Première"
 CDP=non
 SORTIE=""
+COUVERTURE=""; SANS_COUV=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --coups-de-pouce) CDP=oui ;;
+    --couverture) COUVERTURE="${2:?--couverture demande une image}"; shift ;;
+    --sans-couverture) SANS_COUV=1 ;;
     -o) SORTIE="${2:?-o demande un nom de fichier}"; shift ;;
-    -h|--help) sed -n '4,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '4,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "❌ Option inconnue : $1" >&2; exit 1 ;;
   esac
   shift
@@ -119,12 +128,29 @@ if git rev-parse --git-dir > /dev/null 2>&1; then
   [ -z "$(git status --porcelain -- "docs/$SECTION")" ] || VERSION="$VERSION (modifié)"
 fi
 
+COUV_OPT=()
+if [ "$SANS_COUV" -eq 0 ]; then
+  if [ -z "$COUVERTURE" ]; then
+    for c in chaine/livre/couverture_${SECTION}.{pdf,jpg,png}; do
+      [ -f "$c" ] && { COUVERTURE="$c"; break; }
+    done
+  fi
+  if [ -n "$COUVERTURE" ]; then
+    [ -f "$COUVERTURE" ] || { echo "❌ Couverture introuvable : $COUVERTURE" >&2; exit 1; }
+    ext="${COUVERTURE##*.}"; ext="${ext,,}"
+    case "$ext" in jpg|jpeg|png|pdf) ;; *) echo "❌ Couverture : jpg, png ou pdf" >&2; exit 1 ;; esac
+    cp "$COUVERTURE" "$TRAVAIL/couverture.$ext"      # nom sans espace ni accent pour LaTeX
+    COUV_OPT=(-M livre-couverture="$TRAVAIL/couverture.$ext")
+    echo "Couverture : $COUVERTURE"
+  fi
+fi
+
 : > "$TRAVAIL/vide.md"
 essai="$TRAVAIL/livre.pdf"
 echo "Assemblage de $k feuille(s)…"
 if ! CORRECTIONS=non pandoc -d livre "$TRAVAIL/vide.md" \
       -M livre-plan="$PLAN" -M livre-niveau="$NIVEAU" -M livre-annee="Année $ANNEE" \
-      -M livre-version="$VERSION" -o "$essai" 2> "$TRAVAIL/livre.log"; then
+      -M livre-version="$VERSION" "${COUV_OPT[@]}" -o "$essai" 2> "$TRAVAIL/livre.log"; then
   echo "❌ échec de l'assemblage :"; grep -v '^\[WARNING\] Missing character' "$TRAVAIL/livre.log" | tail -20
   exit 1
 fi

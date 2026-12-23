@@ -1,0 +1,16 @@
+body {
+    font-family: sans-serif;
+    margin: 30px;
+}
+
+h1 {
+    color: navy;
+}
+
+.consigne {
+    color: gray;
+}
+
+#valider {
+    background-color: gold;
+}

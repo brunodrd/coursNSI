@@ -7,7 +7,7 @@
 
     **Q3.** **Observer** les échanges de données entre deux machines.
 
-**Durée** : 2 h. **Prérequis** : cours C8C1 ; cours C8C2, section 5 (adresse MAC). **Travail rendu** : le projet Filius enregistré, et les réponses aux questions sur papier.
+**Durée** : 2 h. **Prérequis** : cours [C8C1](C8C1.md) ; cours [C8C2](C8C2.md), section 5 (adresse MAC). **Travail rendu** : le projet Filius enregistré, et les réponses aux questions sur papier.
 
 Filius est un simulateur de réseau : on y dessine un réseau, on configure ses machines, puis on le fait fonctionner, sans toucher au vrai réseau du lycée. Il a deux modes, que l'on choisit avec les boutons de la barre d'outils :
 
