@@ -9,7 +9,7 @@ Ces fonctions natives servent uniquement à VÉRIFIER vos résultats dans les te
 CHIFFRES = "0123456789ABCDEF"
 
 
-# ======================================================= Partie B (pour tous)
+# ============================================================ Exercice 9
 def binaire_vers_decimal(ecriture: str) -> int:
     """Renvoie l'entier naturel dont `ecriture` est l'écriture binaire.
 
@@ -32,7 +32,7 @@ def decimal_vers_binaire(n: int) -> str:
     ...
 
 
-# ================================================== Partie C (approfondissement)
+# ============================================================ Exercice 10 (prolongement)
 def vers_base(n: int, b: int) -> str:
     """Renvoie l'écriture de l'entier naturel n en base b (2 <= b <= 16).
 
@@ -64,7 +64,7 @@ def nb_bits(n: int) -> int:
     ...
 
 
-# ============================================================== Défi
+# ============================================================ Exercice 11 (prolongement)
 def binaire_vers_hexa(ecriture: str) -> str:
     """Convertit une écriture binaire en écriture hexadécimale par paquets de
     4 bits, SANS convertir le nombre entier en base 10.
