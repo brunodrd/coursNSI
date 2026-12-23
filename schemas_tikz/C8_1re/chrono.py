@@ -106,18 +106,3 @@ chrono("bit_alterne_limite",8.3,[
  ("ack",-6.4,-7.1,"ACK 1","ok",0.3),("A",-7.1,"ACK 1 reçu :\\\\Alice croit M3 arrivé",R),
  ("B",-7.6,"drapeau 1 reçu, mais Bob attend 0 :\\\\le vrai M3 est jeté !",R),
 ])
-# corrigé exercice 3 (NSI)
-chrono("corrige_c8e3_nsi",8.6,[
- ("B",-0.3,"attend le drapeau 0"),
- ("A",-0.4,"M0 = N, drapeau 0"),("msg",-0.4,-1.1,"M0 · 0","ok"),("B",-1.1,"N gardé ;\\\\attend maintenant le drapeau 1",G),
- ("ack",-1.2,-1.9,"ACK 0","ok"),
- ("A",-2.1,"M1 = S, drapeau 1"),("msg",-2.1,-2.8,"M1 · 1","perdu"),
- ("delai",-2.1,-3.7),("A",-2.9,"délai dépassé",R),
- ("A",-3.7,"M1 renvoyé"),("msg",-3.7,-4.4,"M1 · 1","ok"),("B",-4.4,"S gardé ;\\\\attend maintenant le drapeau 0",G),
- ("ack",-4.5,-5.2,"ACK 1","ok"),
- ("A",-5.4,"M2 = I, drapeau 0"),("msg",-5.4,-6.1,"M2 · 0","ok"),("B",-6.1,"I gardé ;\\\\attend maintenant le drapeau 1",G),
- ("ack",-6.2,-6.9,"ACK 0","perdu"),
- ("delai",-5.4,-7.2),("A",-6.5,"délai dépassé",R),
- ("A",-7.2,"M2 renvoyé"),("msg",-7.2,-7.9,"M2 · 0","ok"),("B",-7.9,"drapeau 0 reçu, mais Bob attend 1 :\\\\jeté ; ACK 0",R),
- ("ack",-8.0,-8.5,"ACK 0","ok"),
-])

@@ -94,7 +94,7 @@ while x != 1:
 **N'exécutez pas ce programme tel quel.**
 
 1. Exécutez la fonction `boucle_protegee` du fichier, qui fait la même chose mais s'arrête après 15 tours. Quelles valeurs prend `x` ? Expliquez pourquoi la boucle de l'élève ne s'arrêterait jamais.
-2. Chaque addition est arrondie, et les erreurs s'accumulent. À partir de quel tour les valeurs affichées s'écartent-elles toutes des valeurs attendues ?
+2. Chaque addition est arrondie, et les erreurs s'accumulent. On s'intéresse aux dix premiers tours. À partir de quel tour les valeurs affichées s'écartent-elles toutes des valeurs attendues ?
 3. Complétez la fonction `boucle_corrigee`, qui affiche les dix valeurs attendues puis s'arrête. Proposez une solution sans test d'égalité entre flottants.
 
 ## Exercice 9 – Comparer avec une tolérance
