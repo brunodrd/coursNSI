@@ -1,0 +1,36 @@
+\documentclass[tikz, border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning, arrows.meta, decorations.pathreplacing, calc}
+\definecolor{valcol}{HTML}{DCEBFA}
+\definecolor{trait}{HTML}{2B3A55}
+\definecolor{accent}{HTML}{C0392B}
+\definecolor{jaune}{HTML}{F4D03F}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[x=11mm, y=-11mm, line width=0.6pt, draw=trait]
+  \fill[valcol] (0,0) rectangle (7,6);
+  \foreach \k in {0,...,7} \draw (\k,0) -- (\k,6);
+  \foreach \k in {0,...,6} \draw (0,\k) -- (7,\k);
+  \foreach \lig/\vals in {0/{0,0,0,0,0,0,0}, 1/{0,0,0,0,0,0,0}, 2/{0,0,2,0,0,0,0},
+                        3/{0,0,1,2,1,0,0}, 4/{0,2,1,1,2,0,0}, 5/{1,2,2,2,1,1,0}} {
+    \foreach \v [count=\k from 0] in \vals {
+      \ifnum\v=0 \draw[fill=white] (\k+0.5,\lig+0.5) circle (4mm) node[gray] {0};\fi
+      \ifnum\v=1 \draw[fill=accent] (\k+0.5,\lig+0.5) circle (4mm) node[white, font=\bfseries] {1};\fi
+      \ifnum\v=2 \draw[fill=jaune] (\k+0.5,\lig+0.5) circle (4mm) node[trait, font=\bfseries] {2};\fi
+    }
+  }
+
+  \foreach \k in {0,...,6} \node[gray, font=\small] at (\k+0.5,-0.3) {\k};
+  \foreach \k in {0,...,5} \node[gray, font=\small] at (-0.3,\k+0.5) {\k};
+  \node[gray, font=\small] at (3.5,-0.8) {indice de colonne $j$};
+  \node[gray, font=\small, rotate=90] at (-0.8,3) {indice de ligne $i$};
+  \draw[fill=white] (0.4,6.7) circle (2.6mm) node[gray, font=\small] {0};
+  \node[right, font=\small] at (0.7,6.7) {case vide};
+  \draw[fill=accent] (2.7,6.7) circle (2.6mm) node[white, font=\small\bfseries] {1};
+  \node[right, font=\small] at (3.0,6.7) {jeton rouge};
+  \draw[fill=jaune] (5.1,6.7) circle (2.6mm) node[trait, font=\small\bfseries] {2};
+  \node[right, font=\small] at (5.4,6.7) {jeton jaune};
+\end{tikzpicture}
+\end{document}
