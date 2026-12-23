@@ -156,11 +156,13 @@ print(10 / x > 1 and x != 0)
 ```
 
 ```python
-t = [3, 8, 5]
+mot = "NSI"
 i = 3
-print(i < len(t) and t[i] == 5)
-print(t[i] == 5 and i < len(t))
+print(i < len(mot) and mot[i] == "I")
+print(mot[i] == "I" and i < len(mot))
 ```
+
+*Aide : `mot[i]` est le caractère d'indice `i` de la chaîne `mot`, en comptant à partir de 0 (cours [C2C1](../C2/C2C1.md), section 2.4).*
 
 1. Dans chaque cas, pourquoi une ligne fonctionne-t-elle et pas l'autre ?
 2. Complétez : « dans `x and y`, Python n'évalue `y` que si … » ; « dans `x or y`, Python n'évalue `y` que si … ».
@@ -171,7 +173,7 @@ print(t[i] == 5 and i < len(t))
     - dans `x and y`, `y` n'est évalué que si `x` est vrai ;
     - dans `x or y`, `y` n'est évalué que si `x` est faux.
 
-    On s'en sert pour **protéger** une opération risquée en plaçant le test en premier : `i < len(t) and t[i] == v`.
+    On s'en sert pour **protéger** une opération risquée en plaçant le test en premier : `i < len(mot) and mot[i] == "I"`.
 
 ## Défi : la porte mystère à 3 entrées
 

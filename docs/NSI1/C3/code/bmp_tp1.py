@@ -14,7 +14,7 @@ def compter_couleurs(nom_fichier: str) -> int:
     for i in range(debut, len(donnees), 3):
         pixel = donnees[i:i + 3]
         if pixel not in couleurs:
-            couleurs.append(pixel)
+            couleurs = couleurs + [pixel]
     return len(couleurs)
 
 

@@ -72,29 +72,29 @@ nav:
             - "📖 Cours 3 : coder un nombre réel": NSI1/C3/C3C3.md
             - "✏️ Exercices 3 : flottants": NSI1/C3/C3E3a.md
             - "✏️ Problème : le missile Patriot (1991)": NSI1/C3/C3E3.md
-            - "🧠 L'essentiel du chapitre": NSI1/C3/C3R1.md
             - "📖 Cours 4 : coder un texte ASCII, ISO-8859-1, Unicode": NSI1/C3/C3C4.md
             - "✏️ Exercices 4 : textes": NSI1/C3/C3E5.md
-        - "Chap. IV: Au coeur de l'ordinateur":
-            - "📖 COURS-ACTIVITÉ 1": NSI1/C4/C4C1.md
-            - "🧪 TP 1": NSI1/C4/C4TP1.md
-            - "✏️ Exercices 1": NSI1/C4/C4E1.md
-            - "📖 COURS 2": NSI1/C4/C4C2.md
-            - "🧪 TP 2": NSI1/C4/C4TP2.md 
-            - "✏️ Exercices 2": NSI1/C4/C4E2.md  
-        - "Chap. V: Types construits":
-            - "📖 COURS 1": NSI1/C5/C5C1.md
-            - "✏️ EXERCICES E1": NSI1/C5/C5E1.md
-            - "📖 COURS 2": NSI1/C5/C5C2.md                        
-            - "✏️ EXERCICES E2": NSI1/C5/C5E2.md
-            - "📖 COURS 3": NSI1/C5/C5C3.md
-            - "✏️ EXERCICES E3": NSI1/C5/C5E3.md
-            - "📖 COURS 4": NSI1/C5/C5C4.md
-            - "✏️ EXERCICES E4": NSI1/C5/C5E4.md
-            - "📖 COURS 5": NSI1/C5/C5C5.md
-            - "✏️ EXERCICES E5": NSI1/C5/C5E5.md
-            - "📖 COURS 6": NSI1/C5/C5C6.md
-            - "✏️ EXERCICES E6": NSI1/C5/C5E6.md
+            - "🧠 L'essentiel du chapitre": NSI1/C3/C3R1.md
+        - "Chap. IV: Au cœur de l'ordinateur":
+            - "📖 Cours 1 : expressions booléennes": NSI1/C4/C4C1.md
+            - "🧪 TP 1 : de la logique au calcul": NSI1/C4/C4TP1.md
+            - "✏️ Exercices 1 : logique booléenne": NSI1/C4/C4E1.md
+            - "📖 Cours 2 : architecture de von Neumann": NSI1/C4/C4C2.md
+            - "🧪 TP 2 : faire tourner un programme pas à pas": NSI1/C4/C4TP2.md 
+            - "✏️ Exercices 2 : architecture de von Neumann": NSI1/C4/C4E2.md  
+        - "Chap. V: Types construits et données en tables":
+            - "📖 Cours 1 : les tableaux": NSI1/C5/C5C1.md
+            - "✏️ Exercices 1 : les tableaux": NSI1/C5/C5E1.md
+            - "📖 Cours 2 : p-uplets et dictionnaires": NSI1/C5/C5C2.md                        
+            - "✏️ Exercices 2 : p-uplets et dictionnaires": NSI1/C5/C5E2.md
+            - "📖 Cours 3 : tableaux de tableaux": NSI1/C5/C5C3.md
+            - "✏️ Exercices 3 : tableaux de tableaux": NSI1/C5/C5E3.md
+            - "📖 Cours 4 : données en table": NSI1/C5/C5C4.md
+            - "✏️ Exercices 4 : données en table": NSI1/C5/C5E4.md
+            - "📖 Cours 5 : rechercher dans une table": NSI1/C5/C5C5.md
+            - "✏️ Exercices 5 : rechercher dans une table": NSI1/C5/C5E5.md
+            - "📖 Cours 6 : trier et fusionner des tables": NSI1/C5/C5C6.md
+            - "✏️ Exercices 6 : trier et fusionner des tables": NSI1/C5/C5E6.md
             
         - "Chap. VI: IHM sur le web":
             - "📖 Cours 1 : la page web et ses composants graphiques": NSI1/C6/C6C1.md

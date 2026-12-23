@@ -1,11 +1,9 @@
 # 🧪 TP 1 – Simuler un réseau local avec Filius
 
 !!! abstract "À la fin de ce TP, je sais…"
-    **Q1.** **Construire** et configurer un réseau local dans le simulateur Filius.
-
-    **Q2.** **Tester** une liaison avec les commandes `ipconfig` et `ping`.
-
-    **Q3.** **Observer** les échanges de données entre deux machines.
+    1. **Construire** et configurer un réseau local dans le simulateur Filius.
+    2. **Tester** une liaison avec les commandes `ipconfig` et `ping`.
+    3. **Observer** les échanges de données entre deux machines.
 
 **Durée** : 2 h. **Prérequis** : cours [C8C1](C8C1.md) ; cours [C8C2](C8C2.md), section 5 (adresse MAC). **Travail rendu** : le projet Filius enregistré, et les réponses aux questions sur papier.
 

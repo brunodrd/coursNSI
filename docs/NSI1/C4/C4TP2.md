@@ -8,7 +8,7 @@
 
 Durée indicative : 1 h 30 (partie A : 15 min ; partie B : 40 min ; partie C : 35 min). Les exercices marqués ⭐ sont des prolongements.
 
-Prérequis : cours S4C2, sections 1 à 5. Les tableaux sont à compléter sur la fiche papier, **avant** de lancer le simulateur.
+Prérequis : cours [C4C2](C4C2.md), sections 1 à 5. Les tableaux sont à compléter sur la fiche papier, **avant** de lancer le simulateur.
 
 !!! tip "Méthode : utiliser le simulateur"
 
@@ -59,7 +59,7 @@ HALT
 
 !!! question "À faire"
 
-    **1.** Des nombres sont apparus dans les cases 000, 001 et 002 de la mémoire. Que représentent-ils ? Quelle phrase du cours S4C2 (section 1.1) cela illustre-t-il ?
+    **1.** Des nombres sont apparus dans les cases 000, 001 et 002 de la mémoire. Que représentent-ils ? Quelle phrase du cours [C4C2](C4C2.md) (section 1.1) cela illustre-t-il ?
 
     **2.** Passez l'affichage en binaire (OPTIONS, puis binary). Retrouvez la valeur 42 dans le mot rangé à l'adresse 000. Revenez ensuite à l'affichage signed.
 

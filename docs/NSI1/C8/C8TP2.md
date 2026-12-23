@@ -1,11 +1,9 @@
 # 🧪 TP 2 – Relier deux réseaux par un routeur avec Filius
 
 !!! abstract "À la fin de ce TP, je sais…"
-    **Q1.** **Relier** deux réseaux par un routeur dans Filius.
-
-    **Q2.** **Expliquer** le rôle de la passerelle.
-
-    **Q3.** **Observer** l'encapsulation lors de la consultation d'une page web.
+    1. **Relier** deux réseaux par un routeur dans Filius.
+    2. **Expliquer** le rôle de la passerelle.
+    3. **Observer** l'encapsulation lors de la consultation d'une page web.
 
 **Durée** : 2 h. **Prérequis** : TP [C8TP1](C8TP1.md) ; cours [C8C1](C8C1.md), section 5 ; cours [C8C2](C8C2.md), sections 3 et 4. **Travail rendu** : le projet Filius `C8TP2_nom1_nom2.fls`, et les réponses aux questions sur papier.
 

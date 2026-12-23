@@ -33,6 +33,8 @@ En séance 1, on a lu les octets du dernier au premier, mais chaque nombre n'ava
 
     Comme vu en séance 1, le format BMP range un nombre écrit sur plusieurs octets en commençant par l'octet de **poids faible** : on lit donc les octets **du dernier au premier**. Ce rangement s'appelle le rangement **petit-boutiste** (*little-endian* en anglais).
 
+    Cette règle est **hors programme** : elle est fournie, elle n'est pas à retenir.
+
 !!! example "Exemple : la taille du fichier"
 
     Les 4 octets de la taille sont `3a 6d 1c 00`.
@@ -65,7 +67,7 @@ Voici les champs de l'en-tête utilisés aujourd'hui.
 
 ## 2. 🐍 Lire l'en-tête en Python
 
-En Python, `open("logo.bmp", "rb").read()` renvoie le contenu du fichier sous la forme d'un objet de type `bytes`. Il se manipule comme un tableau d'entiers compris entre 0 et 255 :
+En Python, `open("logo.bmp", "rb").read()` renvoie le contenu du fichier sous la forme d'un objet de type `bytes`. Chaque octet se lit avec son indice entre crochets, comme un caractère dans une chaîne (cours [C2C1](../C2/C2C1.md), section 2.4). Python l'affiche sous la forme d'un entier compris entre 0 et 255 :
 
 ```pycon
 >>> donnees = open("logo.bmp", "rb").read()
@@ -73,11 +75,11 @@ En Python, `open("logo.bmp", "rb").read()` renvoie le contenu du fichier sous la
 66
 >>> hex(donnees[0])
 '0x42'
->>> donnees[2:6]
-b':m\x1c\x00'
->>> list(donnees[2:6])
-[58, 109, 28, 0]
+>>> donnees[2], donnees[3], donnees[4], donnees[5]
+(58, 109, 28, 0)
 ```
+
+La dernière ligne demande quatre valeurs à la fois : Python les affiche ensemble, entre parenthèses. Ce sont les 4 octets de la taille du fichier, `3a 6d 1c 00`, écrits en décimal.
 
 !!! question "À faire : programmer la lecture"
 
@@ -87,6 +89,12 @@ b':m\x1c\x00'
 ??? tip "Coup de pouce pour `entier_petit_boutiste`"
 
     L'octet situé à la position `debut + i` a pour poids $256^i$. On additionne, pour `i` allant de 0 à `nb_octets - 1`, chaque octet multiplié par son poids.
+
+!!! note "Syntaxe : renvoyer plusieurs valeurs"
+
+    Une fonction s'arrête au premier `return` exécuté. Pour renvoyer trois valeurs, on les écrit donc dans un seul `return`, séparées par des virgules : `return largeur, hauteur, bits`.
+
+    On les récupère dans le même ordre : `largeur, hauteur, bits = informations("logo.bmp")`. Un tel groupe de valeurs s'appelle un **p-uplet** ; il sera étudié au chapitre V.
 
 !!! question "À faire : les informations de l'image"
 
@@ -107,6 +115,6 @@ Cette partie est réservée aux élèves qui ont terminé. Le négatif d'une ima
 
 !!! abstract "À retenir"
 
-    * Un nombre écrit sur plusieurs octets se lit selon le rangement imposé par le format : en BMP, l'octet de poids faible vient en premier.
+    * Un nombre écrit sur plusieurs octets se lit selon le rangement imposé par le format : en BMP, l'octet de poids faible vient en premier. Ce rangement est toujours fourni.
     * L'octet n° $i$ d'un nombre petit-boutiste a pour poids $256^i$.
     * Une assertion vérifie la précondition d'une fonction ; un jeu de tests vérifie son résultat sur des cas choisis, sans garantir qu'elle est correcte dans tous les cas.
