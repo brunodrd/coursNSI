@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP 1 – Simuler un réseau local avec Filius
 
 !!! abstract "À la fin de ce TP, je sais…"

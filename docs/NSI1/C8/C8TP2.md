@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP 2 – Relier deux réseaux par un routeur avec Filius
 
 !!! abstract "À la fin de ce TP, je sais…"

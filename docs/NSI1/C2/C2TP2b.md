@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP ASCII Art (séance 2) – Le sapin
 
 !!! abstract "À la fin de ce TP, je sais…"

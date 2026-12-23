@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # TP : de la logique au calcul
 
 !!! abstract "Objectifs du TP"
@@ -25,7 +29,7 @@ Dans une cage d'escalier, la lampe peut être commandée par deux interrupteurs,
 <iframe style="width: 100%; height: 450px; border: 0" src="https://logic.modulo-info.ch/?showonly=in,out,and,or,not"></iframe>
 
 !!! note "Définition : le ou exclusif"
-    Le **ou exclusif**, noté **xor** (\(\oplus\)), est vrai si **une seule** des deux entrées est vraie, c'est-à-dire si elles sont **différentes**.
+    Le **ou exclusif**, noté **xor** ($\oplus$), est vrai si **une seule** des deux entrées est vraie, c'est-à-dire si elles sont **différentes**.
 
     | a | b | a xor b |
     |:-:|:-:|:-------:|

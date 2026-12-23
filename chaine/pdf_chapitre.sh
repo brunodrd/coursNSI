@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
-# pdf_chapitre.sh — publie sur le site les PDF élève des cours d'un chapitre
+# pdf_chapitre.sh — publie sur le site les PDF élève des cours et TP d'un chapitre
 #
 # Usage, depuis le dossier monsite :
 #     bash chaine/pdf_chapitre.sh NSI1/C5                 tous les cours CxCy.md du dossier
 #     bash chaine/pdf_chapitre.sh NSI1/C5 C5C1 C5C3       seulement ces cours
+#     bash chaine/pdf_chapitre.sh -t NSI1/C8              les cours et les TP (CxTPy.md)
+#     bash chaine/pdf_chapitre.sh NSI1/C8 C8TP1           un seul TP
 #     bash chaine/pdf_chapitre.sh -f NSITerm/SD C6C1      force la régénération
 #
 # Pour chaque cours (fichier docs/<dossier>/CxCy.md) :
 #   1. ajoute « pdf: true » dans l'en-tête YAML (le bouton PDF apparaît sur le site) ;
 #   2. produit CxCy.pdf à côté du .md, en VERSION ÉLÈVE (CORRECTIONS=non, profil fiche),
 #      bandeau « NSI – Première » (docs/NSI1/…) ou « NSI – Terminale » (docs/NSITerm/…) ;
+#      les liens relatifs deviennent des adresses du site, les simulateurs un lien,
+#      les éditeurs {{ IDE(…) }} le code à compléter (chaine/pdf_site.lua) ;
 #   3. contrôle qu'aucune correction ne subsiste ; sinon le PDF n'est pas écrit.
 #
 # Relançable sans risque : un PDF plus récent que son .md est laissé tel quel
@@ -18,10 +22,20 @@
 # Rien n'est publié : vérifier avec « mkdocs serve », puis lancer deploy.sh.
 set -euo pipefail
 
-FORCE=0
-if [ "${1:-}" = "-f" ]; then FORCE=1; shift; fi
+SITE_URL="https://brunodrd.github.io/nsiboisdo/"   # adresse publique, / final compris
+ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+FORCE=0; TP=0
+while :; do
+  case "${1:-}" in
+    -f) FORCE=1; shift ;;
+    -t) TP=1; shift ;;
+    -*) echo "❌ Option inconnue : $1" >&2; exit 1 ;;
+    *)  break ;;
+  esac
+done
 if [ $# -lt 1 ]; then
-  sed -n '4,7p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '4,9p' "$0" | sed 's/^# \{0,1\}//'
   exit 1
 fi
 [ -f mkdocs.yml ] && [ -d docs ] || { echo "❌ Lancer depuis le dossier monsite" >&2; exit 1; }
@@ -45,6 +59,7 @@ else
   for f in "$DOSSIER"/*.md; do
     b="$(basename "$f" .md)"
     [[ "$b" =~ ^C[0-9]+C[0-9]+[a-z]?$ ]] && COURS+=("$b")
+    [ "$TP" -eq 1 ] && [[ "$b" =~ ^C[0-9]+TP[0-9]+[a-z]?$ ]] && COURS+=("$b")
   done
 fi
 [ ${#COURS[@]} -gt 0 ] || { echo "❌ Aucun cours CxCy.md dans $DOSSIER" >&2; exit 1; }
@@ -68,6 +83,7 @@ activer_bouton() {
   return 0
 }
 
+RACINE="$PWD"
 OK=0; ECHECS=0; SAUTES=0
 TRAVAIL="$(mktemp -d)"; trap 'rm -rf "$TRAVAIL"' EXIT
 
@@ -96,10 +112,12 @@ for c in "${COURS[@]}"; do
     echo "   ✅ PDF à jour (-f pour régénérer)"; OK=$((OK+1)); continue
   fi
 
-  grep -qE '\{\{|\{%' "$md" && echo "   ⚠️  macros {{ … }} dans le source : rendu à vérifier dans le PDF"
+  grep -E '\{\{|\{%' "$md" | grep -qvE '^\{\{ *IDE' && echo "   ⚠️  macros {{ … }} dans le source : rendu à vérifier dans le PDF"
 
   essai="$TRAVAIL/$c.pdf"; log="$TRAVAIL/$c.log"
-  if ! (cd "$DOSSIER" && CORRECTIONS=non pandoc -d fiche -M niveau="$NIVEAU" "$c.md" -o "$essai") 2> "$log"; then
+  if ! (cd "$DOSSIER" && CORRECTIONS=non pandoc -d fiche -M niveau="$NIVEAU" \
+        -L "$ICI/pdf_site.lua" -M site-url="$SITE_URL" -M site-dossier="${DOSSIER#docs/}" \
+        -M site-page="$c" -M site-docs="$RACINE/docs" -V graphics=true "$c.md" -o "$essai") 2> "$log"; then
     echo "   ❌ échec de pandoc :"; sed 's/^/      /' "$log" | tail -15; ECHECS=$((ECHECS+1)); continue
   fi
 

@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP 1 – Réaliser une interface : la pénalité de retard
 
 !!! abstract "À la fin de ce TP, je sais…"

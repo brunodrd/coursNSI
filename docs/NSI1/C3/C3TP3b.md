@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP Lire une image octet par octet (séance 2)
 
 !!! abstract "Programme"

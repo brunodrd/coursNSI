@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP 3 – Formulaires : comparer GET et POST
 
 !!! abstract "À la fin de ce TP, je sais…"

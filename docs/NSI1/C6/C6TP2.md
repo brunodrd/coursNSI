@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP 2 – Observer le dialogue entre le client et le serveur
 
 !!! abstract "À la fin de ce TP, je sais…"

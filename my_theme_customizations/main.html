@@ -9,7 +9,7 @@
 {% if page and page.meta and page.meta.pdf %}
   {% set bouton_pdf %}
 <p class="bouton-pdf"><a href="{{ base_url }}/{{ page.file.src_uri[:-3] }}.pdf" class="md-button" download>
-  <span class="twemoji">{% include ".icons/material/file-pdf-box.svg" %}</span> Télécharger le cours en PDF
+  <span class="twemoji">{% include ".icons/material/file-pdf-box.svg" %}</span> Télécharger le {{ 'TP' if 'TP' in page.file.name else 'cours' }} en PDF
 </a></p>
   {% endset %}
   {#- Reprise de partials/content.html de Material, titre suivi du bouton -#}

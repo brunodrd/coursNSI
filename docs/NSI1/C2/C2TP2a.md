@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP ASCII Art (séance 1) – Dessiner des carrés
 
 !!! abstract "Programme"

@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # 🧪 TP Faire tourner un programme pas à pas
 
 !!! abstract "À la fin de ce TP, je sais…"
