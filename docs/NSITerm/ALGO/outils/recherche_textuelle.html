@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche textuelle, pas à pas</title>
+<style>
+  :root {
+    --valcol: #DCEBFA; --vertclair: #DFF2E3; --refcol: #FDEBD3;
+    --trait: #2B3A55; --accent: #C0392B; --vert: #1E8449; --gris: #EEEEEE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--trait); background: #fff; max-width: 980px; margin-inline: auto;
+  }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .sous-titre { margin: 0 0 14px; color: #555; font-size: .95rem; }
+  .barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .barre label { font-size: .9rem; }
+  input[type=text] { font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; padding: 5px 8px;
+    border: 1px solid #aab; border-radius: 4px; width: 15em; }
+  button {
+    font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--trait); background: #fff; color: var(--trait);
+  }
+  button.principal { background: var(--trait); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0b400; outline-offset: 1px; }
+  .grille { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 18px; }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } }
+  .scene { border: 1px solid #dde; border-radius: 8px; padding: 18px 14px 12px; min-height: 250px; }
+  .zone-tableau { position: relative; display: flex; gap: 0; justify-content: center; margin-top: 34px; }
+  .case { width: 54px; position: relative; text-align: center; }
+  .valeur {
+    height: 50px; line-height: 48px; font-size: 1.35rem; border: 2px solid var(--trait); margin-left: -2px;
+    background: var(--valcol); transition: background .25s, color .25s;
+  }
+  .case:first-child .valeur { margin-left: 0; }
+  .valeur.trie { background: var(--vertclair); }
+  .valeur.ancien { background: var(--gris); color: #999; }
+  .valeur.actif { background: var(--refcol); outline: 3px solid var(--accent); outline-offset: -3px; position: relative; z-index: 1; }
+  .indice { font-size: .78rem; color: #888; margin-top: 3px; }
+  .pointeur { position: absolute; top: -30px; left: 0; right: 0; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .85rem; font-weight: bold; }
+  .pointeur.i { color: var(--vert); }
+  .pointeur.j { color: var(--accent); }
+  .sous { display: flex; justify-content: center; gap: 22px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .cle { border: 2px solid var(--accent); background: var(--refcol); border-radius: 4px; padding: 6px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; min-width: 8.5em; text-align: center; }
+  .compteurs { font-size: .9rem; color: #555; }
+  .message { margin-top: 16px; padding: 10px 12px; background: #f6f8fb; border-left: 4px solid var(--trait);
+    border-radius: 3px; font-size: 1rem; line-height: 1.45; min-height: 3.2em; }
+  .message code, .legende code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #e9edf3; padding: 0 3px; border-radius: 3px; }
+  pre.code { margin: 0; padding: 10px 0; background: #fafafa; border: 1px solid #dde; border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.55; overflow-x: auto; }
+  pre.code span { display: block; padding: 0 10px; white-space: pre; }
+  pre.code span.courante { background: var(--refcol); box-shadow: inset 4px 0 0 var(--accent); }
+  pre.code .num { color: #999; display: inline; padding: 0; margin-right: 8px; }
+  .legende { font-size: .82rem; color: #555; margin-top: 10px; line-height: 1.6; }
+  .pastille { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--trait); vertical-align: -2px; margin-right: 4px; }
+  .controle { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .progression { font-size: .85rem; color: #666; margin-left: auto; }
+  .erreur { color: var(--accent); font-size: .9rem; }
+  select { font: inherit; padding: 5px 8px; border: 1px solid #aab; border-radius: 4px; background: #fff; color: var(--trait); }
+  svg { width: 100%; height: auto; max-height: 300px; display: block; }
+  .etat { margin-top: 10px; font-size: .95rem; line-height: 1.7; }
+  .etat .nom { display: inline-block; min-width: 11em; color: #555; }
+  .jeton { display: inline-block; min-width: 1.9em; text-align: center; border: 1.5px solid var(--trait); padding: 0 5px; margin-right: -1.5px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--valcol); }
+  .fusion { margin-top: 12px; min-height: 150px; }
+  .fusion .ligne { display: flex; align-items: flex-start; margin-top: 8px; }
+  .fusion .nom { width: 6em; padding-top: 5px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; }
+  .fusion .cel { min-width: 2.1em; margin-right: -1.5px; text-align: center; }
+  .fusion .cel b { display: block; font-weight: normal; border: 1.5px solid var(--trait); padding: 4px 4px; background: var(--valcol); }
+  .fusion .cel.pris b { background: var(--gris); color: #999; }
+  .fusion .cel.vu b { background: var(--refcol); box-shadow: inset 0 0 0 2px var(--accent); }
+  .fusion .cel.res b { background: var(--vertclair); }
+  .fusion .cel i { display: block; font-style: normal; font-size: .75rem; color: var(--accent); height: 1.2em;
+    font-family: ui-monospace, Menlo, Consolas, monospace; }
+  table.t { border-collapse: collapse; font-size: .92rem; margin-top: 6px; }
+  table.t td, table.t th { border: 1px solid #ccd; padding: 4px 9px; text-align: center; font-weight: normal; }
+  table.t tr.actif { background: var(--refcol); }
+  table.t td.k { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .titre2 { font-size: .95rem; margin: 14px 0 2px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Recherche textuelle, pas à pas</h1>
+<p class="sous-titre">Cours C10C3 – Choisissez un algorithme et regardez le motif avancer sous le texte.</p>
+
+<form class="barre" id="saisie">
+  <label for="texte">Texte :</label>
+  <input type="text" id="texte" value="la cabane aux bananes" maxlength="40" autocomplete="off" style="width: 20em">
+  <label for="motif">Motif :</label>
+  <input type="text" id="motif" value="banane" maxlength="12" autocomplete="off" style="width: 8em">
+  <label for="algo">Algorithme :</label>
+  <select id="algo"><option value="naif">Recherche naïve</option><option value="horspool" selected>Horspool</option><option value="bm">Boyer-Moore</option></select>
+  <button type="submit">Chercher</button>
+  <span class="erreur" id="erreur" role="alert"></span>
+</form>
+
+<div class="scene" style="margin-bottom: 18px; min-height: 0">
+  <svg id="dessin" role="img" aria-label="Le motif sous le texte"></svg>
+  <div class="message" id="message" aria-live="polite"></div>
+</div>
+<div class="grille">
+  <div>
+    <div class="controle" style="margin-top: 0">
+      <button id="debut" title="Revenir au début">⏮ Début</button>
+      <button id="prec" title="Étape précédente (flèche gauche)">◀ Précédent</button>
+      <button id="suiv" class="principal" title="Étape suivante (flèche droite)">Suivant ▶</button>
+      <button id="pos">Position suivante ⏭</button>
+      <button id="auto">▶ Lecture</button>
+      <label for="vitesse" style="font-size:.85rem">vitesse</label>
+      <input id="vitesse" type="range" min="300" max="2000" step="100" value="1100" style="direction: rtl; width: 90px">
+      <span class="progression" id="progression"></span>
+    </div>
+    <div class="etat" id="etat"></div>
+    <p class="titre2">Bilan des trois algorithmes sur cet exemple</p>
+    <div id="bilan"></div>
+  </div>
+  <div>
+    <div id="table"></div>
+    <div class="legende">
+      <span class="pastille" style="background:var(--vertclair)"></span>lettres identiques<br>
+      <span class="pastille" style="background:var(--refcol); border-color:var(--accent)"></span>échec : lettres différentes<br>
+      <span class="pastille" style="background:#fff; border-color:var(--accent); border-width:2px"></span>lettre qui décide du décalage (Horspool)
+    </div>
+  </div>
+</div>
+
+<script>
+const NOMS = { naif: "Recherche naïve", horspool: "Horspool", bm: "Boyer-Moore" };
+const ech = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const c = x => `<code>${ech(x)}</code>`, l = x => x === " " ? "l'espace" : `« ${ech(x)} »`, cases = n => n + " case" + (n > 1 ? "s" : "");
+
+function tableHorspool(motif) {
+  const t = new Map();
+  for (let k = 0; k < motif.length - 1; k++) t.set(motif[k], motif.length - 1 - k);
+  return t;
+}
+// Seconde règle : plus petit décalage compatible avec la fin reconnue motif[j+1..] (j = -1 : motif trouvé).
+function decalageFin(motif, j) {
+  const m = motif.length;
+  if (j === m - 1) return 1;
+  for (let s = 1; ; s++) {
+    let ok = j < 0 || j - s < 0 || motif[j - s] !== motif[j];
+    for (let k = j + 1; ok && k < m; k++) ok = k - s < 0 || motif[k - s] === motif[k];
+    if (ok) return s;
+  }
+}
+function etapes(texte, motif, algo) {
+  const m = motif.length, n = texte.length, table = tableHorspool(motif), liste = [], trouves = [], vues = [];
+  let i = 0, comp = 0, etats = {}, lue = null;
+  const note = (msg, debut = false) => liste.push({ msg, debut, i, comp, etats: { ...etats }, lue, trouves: [...trouves], vues: [...vues] });
+  while (i <= n - m) {
+    vues.push(i); etats = {}; lue = null;
+    note(`Position ${i} : on place le motif sous le texte${algo === "naif" ? "" : ", et on compare en partant de la fin"}.`, true);
+    const ordre = [...Array(m).keys()]; if (algo !== "naif") ordre.reverse();
+    let echec = -1;
+    for (const j of ordre) {
+      comp++;
+      const ok = texte[i + j] === motif[j]; etats[j] = ok;
+      note(ok ? `${l(texte[i + j])} : les deux lettres sont identiques.` : `Échec : le texte contient ${l(texte[i + j])}, le motif contient ${l(motif[j])}.`);
+      if (!ok) { echec = j; break; }
+    }
+    if (echec < 0) { trouves.push(i); note(`Motif trouvé à l'indice ${i}.`); }
+    let d, msg;
+    if (algo === "naif") { d = 1; msg = "La recherche naïve décale toujours de 1 case."; }
+    else if (algo === "horspool") {
+      lue = i + m - 1; const x = texte[lue]; d = table.has(x) ? table.get(x) : m;
+      msg = `En face de la dernière case du motif, on lit ${l(x)}. ` + (table.has(x) ? `La table donne un décalage de ${cases(d)}.` : `Cette lettre n'est pas dans la table : on décale de ${cases(d)}, la longueur du motif.`);
+    } else {
+      const d2 = decalageFin(motif, echec);
+      if (echec < 0) { d = d2; msg = `Le motif est reconnu en entier : la seconde règle donne un décalage de ${cases(d)}.`; }
+      else {
+        const x = texte[i + echec], k = motif.lastIndexOf(x), d1 = echec - k;
+        d = Math.max(1, d1, d2);
+        msg = `Première règle, sur ${l(x)} : ` + (k < 0 ? `lettre absente du motif, décalage de ${cases(d1)}. ` : d1 > 0 ? `décalage de ${cases(d1)}. ` : `cette lettre est plus à droite dans le motif, la règle ne donne rien. `) +
+          (echec === m - 1 ? "Aucune lettre n'est encore reconnue : la seconde règle ne donne que 1 case. " : `Seconde règle, sur la fin reconnue ${l(motif.slice(echec + 1))} : décalage de ${cases(d2)}. `) + `On garde le plus grand : ${cases(d)}.`;
+      }
+    }
+    note(msg);
+    i += d;
+  }
+  etats = {}; lue = null; i = null;
+  note(`Recherche terminée : ${trouves.length ? "motif trouvé " + (trouves.length > 1 ? "aux indices " : "à l'indice ") + trouves.join(", ") : "motif absent"}. ${vues.length} position${vues.length > 1 ? "s" : ""} examinée${vues.length > 1 ? "s" : ""}, ${comp} comparaison${comp > 1 ? "s" : ""}.`, true);
+  return liste;
+}
+
+const el = id => document.getElementById(id);
+let liste = [], pos = 0, minuteur = null, T = "", M = "", A = "horspool";
+
+function dessiner(e) {
+  const L = 30, X = 4, n = T.length, m = M.length;
+  let r = "";
+  const boite = (x, y, t, fond, bord, ep) => `<rect x="${x + 1}" y="${y}" width="${L - 2}" height="30" fill="${fond}" stroke="${bord}" stroke-width="${ep}"/>` +
+    `<text x="${x + L / 2}" y="${y + 21}" text-anchor="middle" font-size="17" fill="#2B3A55" font-family="ui-monospace, Menlo, Consolas, monospace">${t === " " ? '<tspan fill="#99a">␣</tspan>' : ech(t)}</text>`;
+  for (let k = 0; k < n; k++) {
+    const j = e.i === null ? -1 : k - e.i, s = e.etats[j], dedans = e.trouves.some(p => p <= k && k < p + m);
+    r += `<text x="${X + k * L + L / 2}" y="12" text-anchor="middle" font-size="11" fill="#888">${k}</text>`;
+    r += boite(X + k * L, 18, T[k], s === true || (e.i === null && dedans) ? "#DFF2E3" : s === false ? "#FDEBD3" : "#DCEBFA", s === false || k === e.lue ? "#C0392B" : "#2B3A55", s === false || k === e.lue ? 2.5 : 1.3);
+  }
+  if (e.i !== null) for (let j = 0; j < m; j++) { const s = e.etats[j];
+    r += boite(X + (e.i + j) * L, 58, M[j], s === true ? "#DFF2E3" : s === false ? "#FDEBD3" : "#fff", s === false ? "#C0392B" : "#2B3A55", s === false ? 2.5 : 1.3); }
+  for (const p of e.vues) r += `<circle cx="${X + p * L + L / 2}" cy="102" r="5" fill="${e.trouves.includes(p) ? "#1E8449" : p === e.i ? "#C0392B" : "#2B3A55"}"/>`;
+  r += `<text x="${X}" y="124" font-size="12" fill="#888">Un point par position examinée (vert : motif trouvé)</text>`;
+  el("dessin").setAttribute("viewBox", `0 0 ${Math.max(X * 2 + n * L, 660)} 130`);
+  el("dessin").innerHTML = r;
+}
+function afficher() {
+  const e = liste[pos];
+  dessiner(e);
+  el("message").innerHTML = e.msg;
+  el("etat").innerHTML = `<div>Positions examinées : <strong>${e.vues.length}</strong> – comparaisons de lettres : <strong>${e.comp}</strong></div>`;
+  const lue = e.lue === null ? null : T[e.lue];
+  document.querySelectorAll("#table tr[data-l]").forEach(x => x.classList.toggle("actif", lue !== null && (x.dataset.l === lue || (x.dataset.l === "" && !tableHorspool(M).has(lue)))));
+  el("progression").textContent = `étape ${pos + 1} / ${liste.length}`;
+  el("prec").disabled = el("debut").disabled = pos === 0;
+  el("suiv").disabled = el("pos").disabled = pos === liste.length - 1;
+  if (pos === liste.length - 1) arreter();
+}
+function arreter() { clearInterval(minuteur); minuteur = null; el("auto").textContent = "▶ Lecture"; }
+function charger() {
+  T = el("texte").value; M = el("motif").value; A = el("algo").value;
+  const erreur = !M ? "Le motif ne doit pas être vide." : !T ? "Le texte ne doit pas être vide." : M.length > T.length ? "Le motif est plus long que le texte." : "";
+  el("erreur").textContent = erreur;
+  if (erreur) return;
+  arreter();
+  liste = etapes(T, M, A); pos = 0;
+  el("bilan").innerHTML = '<table class="t"><tr><th>Algorithme</th><th>Positions</th><th>Comparaisons</th></tr>' + Object.keys(NOMS).map(a => {
+    const f = etapes(T, M, a).at(-1); return `<tr class="${a === A ? "actif" : ""}"><td>${NOMS[a]}</td><td>${f.vues.length}</td><td>${f.comp}</td></tr>`; }).join("") + "</table>";
+  el("table").innerHTML = A === "naif" ? "<p>Pas de prétraitement : le décalage est toujours de 1 case.</p>"
+    : A === "bm" ? "<p><strong>Prétraitement :</strong> deux tables, une par règle. La première règle est celle du cours, la seconde est étudiée à l'exercice 8 ⭐. À chaque échec, on garde le plus grand des deux décalages.</p>"
+    : '<p style="margin:0"><strong>Prétraitement :</strong> table des décalages</p><table class="t"><tr><th>Lettre</th><th>Décalage</th></tr>' +
+      [...tableHorspool(M)].map(([x, d]) => `<tr data-l="${ech(x).replace(/"/g, "&quot;")}"><td class="k">${x === " " ? "␣" : ech(x)}</td><td>${d}</td></tr>`).join("") + `<tr data-l=""><td>autre lettre</td><td>${M.length}</td></tr></table>`;
+  afficher();
+}
+el("saisie").onsubmit = ev => { ev.preventDefault(); charger(); };
+el("algo").onchange = charger;
+el("pos").onclick = () => { do { pos++; } while (pos < liste.length - 1 && !liste[pos].debut); afficher(); };
+el("suiv").onclick = () => { if (pos < liste.length - 1) { pos++; afficher(); } };
+el("prec").onclick = () => { arreter(); if (pos > 0) { pos--; afficher(); } };
+el("debut").onclick = () => { arreter(); pos = 0; afficher(); };
+el("auto").onclick = () => {
+  if (minuteur) { arreter(); return; }
+  if (pos === liste.length - 1) pos = 0;
+  el("auto").textContent = "⏸ Pause";
+  minuteur = setInterval(() => { if (pos < liste.length - 1) { pos++; afficher(); } else arreter(); }, +el("vitesse").value);
+};
+el("vitesse").oninput = () => { if (minuteur) { arreter(); el("auto").click(); } };
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  if (ev.key === "ArrowRight") el("suiv").click();
+  if (ev.key === "ArrowLeft") el("prec").click();
+});
+charger();
+</script>
+</body>
+</html>

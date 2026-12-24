@@ -7,7 +7,7 @@ for f in "$@"; do
 import re,sys
 p=sys.argv[1]; s=open(p).read()
 def f(m):
-    k,v,u=m.group(1),float(m.group(2)),m.group(3)
+    k,v,u=m.group(1),float(m.group(2)),m.group(3) or ''
     return f'{k}="{v*2.16:.2f}{u}"'
 head=s[:s.index('>',s.index('<svg'))]
 nh=re.sub(r'(width|height)="([\d.]+)(pt)?"',f,head)

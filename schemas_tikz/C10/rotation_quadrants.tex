@@ -1,0 +1,11 @@
+\input{pre.tex}
+\begin{document}\begin{tikzpicture}
+\newcommand{\q}[5]{\node[draw=trait,thick,fill=#4,minimum size=15mm,inner sep=0] at (#1,#2){\rotatebox{#5}{\sffamily\Large\bfseries #3}};}
+\q{0}{1.5}{A}{valcol}{0}\q{1.5}{1.5}{B}{refcol}{0}\q{0}{0}{C}{vertclair}{0}\q{1.5}{0}{D}{white}{0}
+\begin{scope}[xshift=52mm]\q{0}{1.5}{A}{valcol}{-90}\q{1.5}{1.5}{B}{refcol}{-90}\q{0}{0}{C}{vertclair}{-90}\q{1.5}{0}{D}{white}{-90}\end{scope}
+\begin{scope}[xshift=104mm]\q{0}{1.5}{C}{vertclair}{-90}\q{1.5}{1.5}{A}{valcol}{-90}\q{0}{0}{D}{white}{-90}\q{1.5}{0}{B}{refcol}{-90}\end{scope}
+\draw[arc](2.6,.75)--(4.1,.75);\draw[arc](7.8,.75)--(9.3,.75);
+\node[note] at (.75,-1.25){l'image, découpée\\en quatre blocs};
+\node[note] at (5.95,-1.25){chaque bloc a tourné\\sur place};
+\node[note] at (11.15,-1.25){chaque bloc a pris\\la place suivante};
+\end{tikzpicture}\end{document}

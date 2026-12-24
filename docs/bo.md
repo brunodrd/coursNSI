@@ -190,12 +190,12 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 | Algorithmes sur les arbres binaires et sur les arbres binaires de recherche. | Calculer la taille et la hauteur d'un arbre. | [XI, cours 1](NSITerm/SD/C11C1b.md) |
 |  | Parcourir un arbre de différentes façons (ordres infixe, préfixe ou suffixe ; ordre en largeur d'abord). | [XI, cours 1](NSITerm/SD/C11C1b.md) |
 |  | Rechercher une clé dans un arbre de recherche, insérer une clé. | [XI, cours 2](NSITerm/SD/C11C2.md) |
-| Algorithmes sur les graphes. | Parcourir un graphe en profondeur d'abord, en largeur d'abord. | [X, cours 2](NSITerm/ALGO/C10C2.md) |
-|  | Repérer la présence d'un cycle dans un graphe. | [X, cours 2](NSITerm/ALGO/C10C2.md) |
-|  | Chercher un chemin dans un graphe. | [X, cours 2](NSITerm/ALGO/C10C2.md), [X, TP 3](NSITerm/ALGO/C10TP3.md) |
-| Méthode « diviser pour régner ». | Écrire un algorithme utilisant la méthode « diviser pour régner ». | [X, cours 1](NSITerm/ALGO/C10C1.md) |
-| Programmation dynamique. | Utiliser la programmation dynamique pour écrire un algorithme. | [X, cours 4](NSITerm/ALGO/C10C4.md) |
-| Recherche textuelle. | Étudier l'algorithme de Boyer-Moore pour la recherche d'un motif dans un texte. | [X, cours 3](NSITerm/ALGO/C10C3.md) |
+| Algorithmes sur les graphes. | Parcourir un graphe en profondeur d'abord, en largeur d'abord. | [X, Parcours de graphes](NSITerm/ALGO/C10C2.md) |
+|  | Repérer la présence d'un cycle dans un graphe. | [X, Parcours de graphes](NSITerm/ALGO/C10C2.md) |
+|  | Chercher un chemin dans un graphe. | [X, Parcours de graphes](NSITerm/ALGO/C10C2.md), [X, TP Labyrinthe](NSITerm/ALGO/C10TP3.md) |
+| Méthode « diviser pour régner ». | Écrire un algorithme utilisant la méthode « diviser pour régner ». | [X, Diviser pour régner](NSITerm/ALGO/C10C1.md), [X, TP Tourner une image](NSITerm/ALGO/C10TP2.md) |
+| Programmation dynamique. | Utiliser la programmation dynamique pour écrire un algorithme. | [X, Programmation dynamique](NSITerm/ALGO/C10C4.md) |
+| Recherche textuelle. | Étudier l'algorithme de Boyer-Moore pour la recherche d'un motif dans un texte. | [X, Recherche textuelle](NSITerm/ALGO/C10C3.md) |
 
 ## 4. 🎓 L'épreuve du baccalauréat
 

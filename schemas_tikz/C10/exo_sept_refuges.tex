@@ -1,0 +1,7 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\foreach \n/\x/\y in {R1/0/0, R2/2/0, R3/4/1.2, R4/4/-1.2, R5/6/0, R6/8/0, R7/6.4/-2} \node[sommet, inner sep=1pt] (\n) at (\x,\y) {\n};
+\draw[lien] (R1)--(R2) (R2)--(R3) (R2)--(R4) (R3)--(R5) (R4)--(R5) (R5)--(R6) (R4)--(R7);
+\end{tikzpicture}
+\end{document}

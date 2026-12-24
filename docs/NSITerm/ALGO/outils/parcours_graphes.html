@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours de graphes, pas à pas</title>
+<style>
+  :root {
+    --valcol: #DCEBFA; --vertclair: #DFF2E3; --refcol: #FDEBD3;
+    --trait: #2B3A55; --accent: #C0392B; --vert: #1E8449; --gris: #EEEEEE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--trait); background: #fff; max-width: 980px; margin-inline: auto;
+  }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .sous-titre { margin: 0 0 14px; color: #555; font-size: .95rem; }
+  .barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .barre label { font-size: .9rem; }
+  input[type=text] { font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; padding: 5px 8px;
+    border: 1px solid #aab; border-radius: 4px; width: 15em; }
+  button {
+    font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--trait); background: #fff; color: var(--trait);
+  }
+  button.principal { background: var(--trait); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0b400; outline-offset: 1px; }
+  .grille { display: grid; grid-template-columns: minmax(0, 1fr) 345px; gap: 18px; }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } }
+  .scene { border: 1px solid #dde; border-radius: 8px; padding: 18px 14px 12px; min-height: 250px; }
+  .zone-tableau { position: relative; display: flex; gap: 0; justify-content: center; margin-top: 34px; }
+  .case { width: 54px; position: relative; text-align: center; }
+  .valeur {
+    height: 50px; line-height: 48px; font-size: 1.35rem; border: 2px solid var(--trait); margin-left: -2px;
+    background: var(--valcol); transition: background .25s, color .25s;
+  }
+  .case:first-child .valeur { margin-left: 0; }
+  .valeur.trie { background: var(--vertclair); }
+  .valeur.ancien { background: var(--gris); color: #999; }
+  .valeur.actif { background: var(--refcol); outline: 3px solid var(--accent); outline-offset: -3px; position: relative; z-index: 1; }
+  .indice { font-size: .78rem; color: #888; margin-top: 3px; }
+  .pointeur { position: absolute; top: -30px; left: 0; right: 0; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .85rem; font-weight: bold; }
+  .pointeur.i { color: var(--vert); }
+  .pointeur.j { color: var(--accent); }
+  .sous { display: flex; justify-content: center; gap: 22px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .cle { border: 2px solid var(--accent); background: var(--refcol); border-radius: 4px; padding: 6px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; min-width: 8.5em; text-align: center; }
+  .compteurs { font-size: .9rem; color: #555; }
+  .message { margin-top: 16px; padding: 10px 12px; background: #f6f8fb; border-left: 4px solid var(--trait);
+    border-radius: 3px; font-size: 1rem; line-height: 1.45; min-height: 3.2em; }
+  .message code, .legende code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #e9edf3; padding: 0 3px; border-radius: 3px; }
+  pre.code { margin: 0; padding: 10px 0; background: #fafafa; border: 1px solid #dde; border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.55; overflow-x: auto; }
+  pre.code span { display: block; padding: 0 10px; white-space: pre; }
+  pre.code span.courante { background: var(--refcol); box-shadow: inset 4px 0 0 var(--accent); }
+  pre.code .num { color: #999; display: inline; padding: 0; margin-right: 8px; }
+  .legende { font-size: .82rem; color: #555; margin-top: 10px; line-height: 1.6; }
+  .pastille { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--trait); vertical-align: -2px; margin-right: 4px; }
+  .controle { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .progression { font-size: .85rem; color: #666; margin-left: auto; }
+  .erreur { color: var(--accent); font-size: .9rem; }
+  select { font: inherit; padding: 5px 8px; border: 1px solid #aab; border-radius: 4px; background: #fff; color: var(--trait); }
+  svg { width: 100%; height: auto; max-height: 330px; display: block; }
+  .etat { margin-top: 10px; font-size: .95rem; line-height: 1.7; }
+  .etat .nom { display: inline-block; min-width: 11em; color: #555; }
+  .jeton { display: inline-block; min-width: 1.9em; text-align: center; border: 1.5px solid var(--trait); padding: 0 5px; margin-right: -1.5px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--valcol); }
+</style>
+</head>
+<body>
+<h1>Parcours de graphes, pas à pas</h1>
+<p class="sous-titre">Cours C10C2 – Avancez étape par étape et suivez la ligne du programme exécutée.</p>
+
+<div class="barre">
+  <label for="algo">Parcours :</label>
+  <select id="algo"><option value="p">en profondeur</option><option value="l">en largeur</option></select>
+  <label for="graphe">graphe :</label>
+  <select id="graphe"><option value="0">réseau du cours</option><option value="1">feuille d'exercices (9 sommets)</option><option value="2">graphe en deux morceaux</option></select>
+  <label for="depart">départ :</label>
+  <select id="depart"></select>
+</div>
+
+<div class="grille">
+  <div>
+    <div class="scene">
+      <svg id="dessin" role="img" aria-label="Graphe parcouru"></svg>
+      <div class="etat" id="etat"></div>
+      <div class="message" id="message" aria-live="polite"></div>
+    </div>
+    <div class="controle">
+      <button id="debut" title="Revenir au début">⏮ Début</button>
+      <button id="prec" title="Étape précédente (flèche gauche)">◀ Précédent</button>
+      <button id="suiv" class="principal" title="Étape suivante (flèche droite)">Suivant ▶</button>
+      <button id="auto">▶ Lecture</button>
+      <label for="vitesse" style="font-size:.85rem">vitesse</label>
+      <input id="vitesse" type="range" min="300" max="2000" step="100" value="1100" style="direction: rtl; width: 90px">
+      <span class="progression" id="progression"></span>
+    </div>
+  </div>
+  <div>
+    <pre class="code" id="code" aria-label="Programme Python"></pre>
+    <div class="legende" id="legende"></div>
+  </div>
+</div>
+
+<script>
+const GRAPHES = [
+  { pos: { A: [40, 100], B: [150, 40], C: [150, 160], E: [280, 40], D: [280, 160] },
+    adj: { A: "BC", B: "ACE", C: "ABD", D: "CE", E: "BD" } },
+  { pos: { A: [30, 190], F: [30, 110], H: [85, 30], B: [160, 190], G: [135, 110], I: [205, 30], D: [230, 110], C: [300, 190], E: [320, 75] },
+    adj: { A: "BF", B: "ACDG", C: "BE", D: "BI", E: "CI", F: "AGH", G: "BFI", H: "FI", I: "DEGH" } },
+  { pos: { A: [40, 50], B: [140, 50], C: [90, 150], D: [230, 50], E: [310, 150] },
+    adj: { A: "BC", B: "AC", C: "AB", D: "E", E: "D" } }
+];
+const CODE = {
+  p: ["def parcours_profondeur(G, s, visites):", "    visites.append(s)", "    for v in G[s]:", "        if v not in visites:", "            parcours_profondeur(G, v, visites)"],
+  l: ["def distances(G, depart):", "    dist = {depart: 0}", "    a_traiter = File()", "    a_traiter.enfiler(depart)", "    while not a_traiter.est_vide():", "        s = a_traiter.defiler()", "        for v in G[s]:", "            if v not in dist:", "                dist[v] = dist[s] + 1", "                a_traiter.enfiler(v)", "    return dist"]
+};
+const c = x => `<code>${x}</code>`;
+
+// États du parcours en profondeur ; attente = appels en cours, du premier au dernier.
+function profondeur(adj, depart) {
+  const liste = [], visites = [], appels = [], arbre = [];
+  const note = (ligne, msg, v) => liste.push({ ligne, msg, visites: [...visites], attente: [...appels], arbre: [...arbre], s: appels[appels.length - 1] ?? null, v: v ?? null });
+  function visiter(s) {
+    appels.push(s);
+    note(0, `Appel de la fonction avec ${c("s = " + s)}.`);
+    visites.push(s);
+    note(1, `On marque ${s} : il entre dans ${c("visites")}.`);
+    for (const v of adj[s]) {
+      note(2, `Depuis ${s}, on examine le voisin ${v}.`, v);
+      if (visites.includes(v)) note(3, `${v} est déjà visité : on ne fait rien.`, v);
+      else {
+        note(3, `${v} n'est pas visité.`, v);
+        arbre.push(s + v);
+        note(4, `On s'enfonce vers ${v}. La boucle de ${s} est mise en attente.`, v);
+        visiter(v);
+        note(2, `Retour à ${s} : sa boucle reprend.`);
+      }
+    }
+    note(2, `Tous les voisins de ${s} ont été examinés : l'appel sur ${s} se termine.`);
+    appels.pop();
+  }
+  note(-1, `Parcours en profondeur à partir de ${depart}, avec ${c("visites = []")}.`);
+  visiter(depart);
+  const oublies = Object.keys(adj).filter(x => !visites.includes(x));
+  note(-1, `Parcours terminé. Ordre de visite : ${visites.join(", ")}.` + (oublies.length ? ` On ne peut pas atteindre ${oublies.join(", ")} à partir de ${depart}.` : ""));
+  return liste;
+}
+
+// États du parcours en largeur ; attente = contenu de la file, de la tête à la queue.
+function largeur(adj, depart) {
+  const liste = [], dist = {}, file = [], arbre = [];
+  let s = null;
+  const note = (ligne, msg, v) => liste.push({ ligne, msg, visites: Object.keys(dist), dist: { ...dist }, attente: [...file], arbre: [...arbre], s, v: v ?? null });
+  note(-1, `Parcours en largeur à partir de ${depart}.`);
+  dist[depart] = 0;
+  note(1, `Seul le départ est découvert, à la distance 0.`);
+  note(2, `On crée une file vide.`);
+  file.push(depart);
+  note(3, `${depart} entre dans la file.`);
+  while (file.length) {
+    s = null;
+    note(4, `La file n'est pas vide : on fait un tour de plus.`);
+    s = file.shift();
+    note(5, `On défile ${s}, qui attendait depuis le plus longtemps.`);
+    for (const v of adj[s]) {
+      note(6, `Depuis ${s}, on examine le voisin ${v}.`, v);
+      if (v in dist) note(7, `${v} est déjà découvert : on ne fait rien.`, v);
+      else {
+        note(7, `${v} n'est pas encore découvert.`, v);
+        dist[v] = dist[s] + 1;
+        arbre.push(s + v);
+        note(8, `${v} est découvert depuis ${s} : sa distance est ${dist[s]} + 1 = ${dist[v]}.`, v);
+        file.push(v);
+        note(9, `${v} entre dans la file.`, v);
+      }
+    }
+  }
+  s = null;
+  note(4, `La file est vide : la boucle s'arrête.`);
+  const oublies = Object.keys(adj).filter(x => !(x in dist));
+  note(10, `On renvoie les distances. Ordre de découverte : ${Object.keys(dist).join(", ")}.` + (oublies.length ? ` On ne peut pas atteindre ${oublies.join(", ")} à partir de ${depart}.` : ""));
+  return liste;
+}
+
+const el = id => document.getElementById(id);
+let liste = [], pos = 0, minuteur = null;
+
+function dessiner(e) {
+  const g = GRAPHES[+el("graphe").value];
+  let s = "";
+  for (const a in g.adj) for (const b of g.adj[a]) if (a < b) {
+    const suivie = e.arbre.includes(a + b) || e.arbre.includes(b + a);
+    const examinee = e.s && e.v && (e.s + e.v === a + b || e.s + e.v === b + a);
+    const [x1, y1] = g.pos[a], [x2, y2] = g.pos[b];
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${suivie ? "#C0392B" : "#2B3A55"}" stroke-width="${examinee ? 5 : suivie ? 3 : 1.5}" ${examinee && !suivie ? 'stroke-dasharray="6 4"' : ""}/>`;
+  }
+  for (const n in g.pos) {
+    const [x, y] = g.pos[n];
+    const fond = n === e.s ? "#FDEBD3" : e.visites.includes(n) ? "#DFF2E3" : "#fff";
+    s += `<circle cx="${x}" cy="${y}" r="16" fill="${fond}" stroke="${n === e.s ? "#C0392B" : "#2B3A55"}" stroke-width="${n === e.s ? 3.5 : 2}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="bold" fill="#2B3A55">${n}</text>`;
+    if (e.dist && n in e.dist) s += `<text x="${x}" y="${y - 21}" text-anchor="middle" font-size="13" font-weight="bold" fill="#C0392B">${e.dist[n]}</text>`;
+  }
+  el("dessin").setAttribute("viewBox", "0 0 350 220");
+  el("dessin").innerHTML = s;
+}
+
+function afficher() {
+  const e = liste[pos], algo = el("algo").value;
+  dessiner(e);
+  const jetons = t => t.length ? t.map(x => `<span class="jeton">${x}</span>`).join("") : "(vide)";
+  el("etat").innerHTML = algo === "p"
+    ? `<div><span class="nom">visites</span>${jetons(e.visites)}</div><div><span class="nom">appels en cours</span>${jetons(e.attente)}</div>`
+    : `<div><span class="nom">sommets découverts</span>${jetons(e.visites)}</div><div><span class="nom">file (tête à gauche)</span>${jetons(e.attente)}</div>`;
+  el("message").innerHTML = e.msg;
+  el("code").innerHTML = CODE[algo].map((l, k) =>
+    `<span class="${k === e.ligne ? "courante" : ""}"><span class="num">${String(k + 1).padStart(2, " ")}</span>${l}</span>`).join("");
+  el("legende").innerHTML = `<span class="pastille" style="background:#fff"></span>sommet pas encore rencontré<br>
+      <span class="pastille" style="background:var(--refcol); border-color:var(--accent)"></span>sommet ${c("s")}, en cours de traitement<br>
+      <span class="pastille" style="background:var(--vertclair)"></span>${algo === "p" ? "sommet visité" : "sommet découvert, avec sa distance en rouge"}<br>
+      <b style="color:var(--accent)">trait rouge</b> : arête suivie par le parcours.`;
+  el("progression").textContent = `étape ${pos + 1} / ${liste.length}`;
+  el("prec").disabled = el("debut").disabled = pos === 0;
+  el("suiv").disabled = pos === liste.length - 1;
+  if (pos === liste.length - 1) arreter();
+}
+function arreter() { clearInterval(minuteur); minuteur = null; el("auto").textContent = "▶ Lecture"; }
+function charger() {
+  arreter();
+  const adj = GRAPHES[+el("graphe").value].adj;
+  liste = (el("algo").value === "p" ? profondeur : largeur)(adj, el("depart").value);
+  pos = 0; afficher();
+}
+function changerGraphe() {
+  el("depart").innerHTML = Object.keys(GRAPHES[+el("graphe").value].adj).sort().map(s => `<option>${s}</option>`).join("");
+  charger();
+}
+el("graphe").onchange = changerGraphe;
+el("algo").onchange = el("depart").onchange = charger;
+el("suiv").onclick = () => { if (pos < liste.length - 1) { pos++; afficher(); } };
+el("prec").onclick = () => { arreter(); if (pos > 0) { pos--; afficher(); } };
+el("debut").onclick = () => { arreter(); pos = 0; afficher(); };
+el("auto").onclick = () => {
+  if (minuteur) { arreter(); return; }
+  if (pos === liste.length - 1) pos = 0;
+  el("auto").textContent = "⏸ Pause";
+  minuteur = setInterval(() => { if (pos < liste.length - 1) { pos++; afficher(); } else arreter(); }, +el("vitesse").value);
+};
+el("vitesse").oninput = () => { if (minuteur) { arreter(); el("auto").click(); } };
+document.addEventListener("keydown", ev => {
+  if (["INPUT", "SELECT"].includes(ev.target.tagName)) return;
+  if (ev.key === "ArrowRight") el("suiv").click();
+  if (ev.key === "ArrowLeft") el("prec").click();
+});
+changerGraphe();
+</script>
+</body>
+</html>

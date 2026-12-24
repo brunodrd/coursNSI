@@ -1,0 +1,12 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\begin{scope}[scale=0.88]\cinq
+\draw[lien] (A)--(B) (A)--(C) (B)--(E) (C)--(D);
+\node[titre] at (2.4,2.4) {sans cycle};\end{scope}
+\begin{scope}[xshift=7.2cm, scale=0.88]\cinq
+\draw[lien] (B)--(E) (C)--(D);
+\draw[draw=accent, line width=1.6pt] (A)--(B) (B)--(C) (C)--(A);
+\node[titre] at (2.4,2.4) {avec un cycle};\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,13 @@
+\input{pre.tex}
+\begin{document}\begin{tikzpicture}
+\foreach \y/\g/\d/\m/\app/\txt in {0/0/9/4/{chercher(23, t, 0, 9)}/{16 < 23 : à droite},-1.7/5/9/7/{chercher(23, t, 5, 9)}/{56 > 23 : à gauche},-3.4/5/6/5/{chercher(23, t, 5, 6)}/{23 trouvé : renvoie 5}}{
+ \foreach \v [count=\n from 0] in {2,5,8,12,16,23,38,56,72,91}{
+  \pgfmathtruncatemacro\ok{(\n>=\g)&&(\n<=\d)}\pgfmathtruncatemacro\mi{\n==\m}
+  \ifnum\ok=1 \node[draw=trait,thick,fill=valcol,minimum size=7mm,inner sep=0,font=\sffamily] at (0.7*\n,\y){\v};\else
+  \node[draw=gray!50,fill=gray!8,text=gray!60,minimum size=7mm,inner sep=0,font=\sffamily] at (0.7*\n,\y){\v};\fi
+  \ifnum\mi=1 \node[draw=accent,line width=1.6pt,minimum size=7mm] at (0.7*\n,\y){};\fi}
+ \node[anchor=west,font=\ttfamily\small,text=trait] at (7,\y+0.2){\app};
+ \node[anchor=west,note] at (7,\y-0.25){\txt};}
+\foreach \n in {0,...,9}{\node[oct] at (0.7*\n,0.55){\n};}
+\draw[arc](9,-0.55)--(9,-1.2);\draw[arc](9,-2.25)--(9,-2.9);
+\end{tikzpicture}\end{document}

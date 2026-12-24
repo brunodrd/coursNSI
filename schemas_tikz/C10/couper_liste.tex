@@ -1,0 +1,12 @@
+\input{pre.tex}
+\begin{document}\begin{tikzpicture}
+\newcommand{\cel}[5]{% x y valeur nom couleur
+\node[draw=trait,thick,fill=#5,minimum width=9mm,minimum height=8mm,font=\sffamily] at (#1,#2){#3};
+\node[draw=trait,thick,fill=refcol,minimum width=7mm,minimum height=8mm] at (#1+.8,#2){};\fill[trait](#1+.8,#2)circle(1.6pt);}
+\newcommand{\chaine}[4]{% y nom liste couleur
+\node[font=\ttfamily,anchor=east,text=accent] at (-.9,#1){#2};\draw[arc](-.9,#1)--(-.46,#1);
+\foreach \v [count=\n from 0] in {#3}{\cel{2.3*\n}{#1}{\v}{}{#4}\draw[arc](2.3*\n+.8,#1)--(2.3*\n+1.84,#1);}}
+\chaine{0}{c}{10,5,-4,0,1}{valcol}\node[anchor=west,font=\ttfamily] at (11.05,0){None};
+\chaine{-1.6}{c1}{1,-4,10}{vertclair}\node[anchor=west,font=\ttfamily] at (6.45,-1.6){None};
+\chaine{-2.9}{c2}{0,5}{vertclair}\node[anchor=west,font=\ttfamily] at (4.15,-2.9){None};
+\end{tikzpicture}\end{document}

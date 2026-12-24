@@ -1,0 +1,13 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\begin{scope}[scale=0.88]\cinq
+\draw[pale] (A)--(C) (B)--(E);
+\draw[pris] (A)--(B); \draw[pris] (B)--(C); \draw[pris] (C)--(D); \draw[pris] (D)--(E);
+\node[titre] at (2.4,2.4) {en profondeur}; \node[note] at (2.4,-2.5) {A, B, C, D, E : 4 arêtes};\end{scope}
+\begin{scope}[xshift=7.2cm, scale=0.88]\cinq
+\draw[pale] (A)--(C) (B)--(C) (C)--(D) (D)--(E);
+\draw[pris] (A)--(B); \draw[pris] (B)--(E);
+\node[titre] at (2.4,2.4) {en largeur}; \node[note] at (2.4,-2.5) {A, B, E : 2 arêtes};\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\input{pre.tex}
+\begin{document}\begin{tikzpicture}
+
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=refcol] (n0) at (0.00,-5.00){fib(1)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=refcol] (n1) at (1.72,-5.00){fib(0)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=valcol] (n2) at (0.86,-3.75){fib(2)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=refcol] (n3) at (3.44,-3.75){fib(1)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=valcol] (n4) at (2.15,-2.50){fib(3)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=refcol] (n5) at (5.16,-3.75){fib(1)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=refcol] (n6) at (6.88,-3.75){fib(0)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=valcol] (n7) at (6.02,-2.50){fib(2)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=valcol] (n8) at (4.08,-1.25){fib(4)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=refcol] (n9) at (8.60,-3.75){fib(1)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=refcol] (n10) at (10.32,-3.75){fib(0)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=valcol] (n11) at (9.46,-2.50){fib(2)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=refcol] (n12) at (12.04,-2.50){fib(1)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=valcol] (n13) at (10.75,-1.25){fib(3)};
+\node[draw=trait,thick,rounded corners=2pt,minimum width=13mm,minimum height=6.5mm,inner sep=1pt,font=\ttfamily\small,fill=valcol] (n14) at (7.42,-0.00){fib(5)};
+\draw[fl](n2.south)--(n0.north);
+\draw[fl](n2.south)--(n1.north);
+\draw[fl](n4.south)--(n2.north);
+\draw[fl](n4.south)--(n3.north);
+\draw[fl](n7.south)--(n5.north);
+\draw[fl](n7.south)--(n6.north);
+\draw[fl](n8.south)--(n4.north);
+\draw[fl](n8.south)--(n7.north);
+\draw[fl](n11.south)--(n9.north);
+\draw[fl](n11.south)--(n10.north);
+\draw[fl](n13.south)--(n11.north);
+\draw[fl](n13.south)--(n12.north);
+\draw[fl](n14.south)--(n8.north);
+\draw[fl](n14.south)--(n13.north);
+\begin{scope}[on background layer]\node[draw=accent,dashed,thick,rounded corners=4pt,inner sep=5pt,fit=(n4)(n2)(n0)(n1)(n3)]{};\end{scope}
+\begin{scope}[on background layer]\node[draw=accent,dashed,thick,rounded corners=4pt,inner sep=5pt,fit=(n13)(n11)(n9)(n10)(n12)]{};\end{scope}
+\node[note,text=accent,anchor=west] at (9.0,0.0){le même calcul,\\fait deux fois};
+\end{tikzpicture}\end{document}

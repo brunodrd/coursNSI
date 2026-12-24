@@ -184,15 +184,18 @@ nav:
             - "✏️ Exercices": NSITerm/ARSE/C9E1.md
 
         - "Chap. X Algorithmique avancée":
-            - "📖 Cours 1: Diviser pour régner": NSITerm/ALGO/C10C1.md
-            - "📖 Cours 2: Parcours de graphes": NSITerm/ALGO/C10C2.md
-            - "📖 Cours 3: Recherche textuelle (Boyer-Moore)": NSITerm/ALGO/C10C3.md
-            - "📖 Cours 4: Programmation dynamique": NSITerm/ALGO/C10C4.md
-            - "✏️ TD 1: Application complexe": NSITerm/ALGO/C11TD1.md
+            - "🧭 Carte du chapitre": NSITerm/ALGO/C10C0.md
+            - "📖 Cours: Diviser pour régner": NSITerm/ALGO/C10C1.md
+            - "✏️ Exercices: Diviser pour régner": NSITerm/ALGO/C10E1.md
+            - "💻 TP: Trier une liste chaînée": NSITerm/ALGO/C10TP1.md
+            - "💻 TP: Tourner une image": NSITerm/ALGO/C10TP2.md
+            - "📖 Cours: Parcours de graphes": NSITerm/ALGO/C10C2.md
             - "✏️ Exercices: Parcours de graphes": NSITerm/ALGO/C10E2.md
-            - "💻 TP 1: Tri fusion": NSITerm/ALGO/C10TP1.md
-            - "💻 TP 2: Tourner R2D2": NSITerm/ALGO/C10TP2.md
-            - "💻 TP 3: Labyrinthe": NSITerm/ALGO/C10TP3.md
+            - "💻 TP: Labyrinthe": NSITerm/ALGO/C10TP3.md
+            - "📖 Cours: Programmation dynamique": NSITerm/ALGO/C10C4.md
+            - "✏️ Exercices: Programmation dynamique": NSITerm/ALGO/C10E4.md
+            - "📖 Cours: Recherche textuelle": NSITerm/ALGO/C10C3.md
+            - "✏️ Exercices: Recherche textuelle": NSITerm/ALGO/C10E3.md
 
         - "Chap. XI Arbres binaires":
             - "📖 Cours 1: Structures arborescentes": NSITerm/SD/C11C1b.md

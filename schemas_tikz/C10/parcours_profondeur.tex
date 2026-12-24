@@ -1,0 +1,12 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\cinq
+\draw[pale] (A)--(C) (B)--(E);
+\draw[pris] (A) -- node[numero, above left]{1} (B);
+\draw[pris] (B) -- node[numero, left]{2} (C);
+\draw[pris] (C) -- node[numero, below]{3} (D);
+\draw[pris] (D) -- node[numero, right]{4} (E);
+\node[note, anchor=west, align=left] at (6.1,0) {ordre de visite :\\ A, B, C, D, E};
+\end{tikzpicture}
+\end{document}

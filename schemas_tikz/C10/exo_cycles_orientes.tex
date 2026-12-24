@@ -1,0 +1,10 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\foreach \dx in {0,7} {\begin{scope}[xshift=\dx cm]
+\node[sommet] (A\dx) at (0,1.6) {A}; \node[sommet] (B\dx) at (2.4,0.6) {B}; \node[sommet] (C\dx) at (4.8,0.6) {C}; \node[sommet] (D\dx) at (0,-1) {D};\end{scope}}
+\draw[arc] (A0)--(B0); \draw[arc] (A0)--(D0); \draw[arc] (B0)--(C0); \draw[arc] (D0)--(B0);
+\draw[arc] (A7)--(B7); \draw[arc] (B7)--(C7); \draw[arc] (C7) to[bend left=30] (D7); \draw[arc] (D7)--(B7);
+\node[titre] at (2.4,2.5) {graphe G1}; \node[titre] at (9.4,2.5) {graphe G2};
+\end{tikzpicture}
+\end{document}

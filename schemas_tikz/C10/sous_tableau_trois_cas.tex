@@ -1,0 +1,9 @@
+\input{pre.tex}
+\begin{document}\begin{tikzpicture}
+\foreach \y/\a/\b/\t in {0/0/2/{entièrement à gauche},-1.4/5/6/{entièrement à droite},-2.8/2/5/{à cheval sur le milieu}}{
+ \foreach \n in {0,...,7}{\pgfmathtruncatemacro\ok{(\n>=\a)&&(\n<=\b)}
+  \ifnum\ok=1 \node[draw=trait,thick,fill=vertclair,minimum size=8mm] at (.8*\n,\y){};\else\node[draw=trait,thick,fill=white,minimum size=8mm] at (.8*\n,\y){};\fi}
+ \draw[accent,very thick,dashed](2.8,\y+.55)--(2.8,\y-.55);
+ \node[note,anchor=west] at (6.3,\y){\t};}
+\node[oct] at (0,.65){g};\node[oct] at (2.4,.65){m};\node[oct] at (3.2,.65){m+1};\node[oct] at (5.6,.65){d};
+\end{tikzpicture}\end{document}
