@@ -1,0 +1,19 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\begin{scope}[scale=0.85]
+\sixarrets
+\draw[lien] (R)--(L) (P)--(E) (L)--(P) (L)--(E) (E)--(M);
+\draw[pris, -] (B)--(R) (B)--(L) (B)--(P);
+\end{scope}
+\foreach \s [count=\n from 0] in {B,E,L,M,P,R} {
+ \node[font=\sffamily\bfseries, text=trait] at (8.4+0.7*\n,3.9) {\s};
+ \node[font=\sffamily\bfseries, text=trait] at (7.7,3.2-0.7*\n) {\s};}
+\lignemat{8.4}{3.2}{refcol}{0,0,1,0,1,1}
+\lignemat{8.4}{2.5}{white}{0,0,1,1,1,0}
+\lignemat{8.4}{1.8}{white}{1,1,0,0,1,1}
+\lignemat{8.4}{1.1}{white}{0,1,0,0,0,0}
+\lignemat{8.4}{0.4}{white}{1,1,1,0,0,0}
+\lignemat{8.4}{-0.3}{white}{1,0,1,0,0,0}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\input{pre.tex}
+\tikzset{gras/.style={draw=accent, line width=2pt}}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, scale=0.88]
+\begin{scope}
+\sixarrets
+\draw[lien] (R)--(L) (B)--(L) (B)--(P) (L)--(P) (P)--(E) (L)--(E) (R)--(B) (E)--(M);
+\draw[gras] (B)--(L) (L)--(E) (E)--(M);
+\node[titre] at (2.6,-1.2) {un chemin de B à M};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\sixarrets
+\draw[lien] (R)--(L) (B)--(L) (B)--(P) (L)--(P) (P)--(E) (L)--(E) (R)--(B) (E)--(M);
+\draw[gras] (B)--(R) (R)--(L) (L)--(B);
+\node[titre] at (2.6,-1.2) {un cycle};
+\end{scope}
+\end{tikzpicture}
+\end{document}

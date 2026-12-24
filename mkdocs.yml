@@ -207,9 +207,10 @@ nav:
             - "✏️ Exercices - Série 1": NSITerm/LP2/C12E2.md
             - "✏️ Exercices - Série 2": NSITerm/LP2/C12E1.md
 
-        - "Chap. XIII Théorie des Graphes":
-            - "📖 Cours 1: Modélisation": NSITerm/SD/C13C1.md
-            - "✏️ Exercices": NSITerm/SD/C13E1b.md
+        - "Chap. XIII Graphes":
+            - "📖 Cours": NSITerm/SD/C13C1.md
+            - "✏️ Exercices": NSITerm/SD/C13E1.md
+            - "💻 TP: Réseau de bus": NSITerm/SD/C13TP1.md
 
         - "Chap. XIV Sécurisation des données":
             - "📖 Cours: Chiffrement & HTTPS": NSITerm/ARSE/C14C1.md
@@ -331,6 +332,7 @@ plugins:
   # Anciennes URL de NSI1 (dossiers S4–S8 renommés C4–C7, décembre 2026)
   - redirects:
       redirect_maps:
+        'NSITerm/SD/C13E1b.md': 'NSITerm/SD/C13E1.md'
         'NSI1/C3/S3TP1.md': 'NSI1/C3/C3E1.md'
         'NSI1/S1/S1C1.md': 'NSI1/C2/C2C1.md'
         'NSI1/S4/C4C1.md': 'NSI1/C4/C4C1.md'

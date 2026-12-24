@@ -1,0 +1,18 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\foreach \s [count=\n from 0] in {B,C,H,P,R} {
+ \node[font=\sffamily\bfseries, text=trait] at (0.7*\n,0.7) {\s};
+ \node[font=\sffamily\bfseries, text=trait] at (-0.7,-0.7*\n) {\s};}
+\lignemat{0}{0}{refcol}{0,1,0,0,1}
+\lignemat{0}{-0.7}{white}{0,0,0,1,0}
+\lignemat{0}{-1.4}{white}{1,0,0,0,0}
+\lignemat{0}{-2.1}{white}{0,0,1,0,0}
+\lignemat{0}{-2.8}{white}{1,0,0,0,0}
+\foreach \v [count=\n from 1] in {0,1,0,1} \node[draw=trait, thin, fill=valcol, minimum size=7mm, inner sep=0pt, font=\sffamily] at (0,-0.7*\n) {\v};
+\node[note] at (1.4,1.3) {arrivée};
+\node[note, rotate=90] at (-1.3,-1.4) {départ};
+\draw[arc] (4.6,0)--(3.25,0); \node[note, right, align=left] at (4.6,0) {ligne B : les successeurs\\de B sont C et R};
+\draw[arc] (4.6,-3.7) to[bend left=20] (0,-3.25); \node[note, right, align=left] at (4.6,-3.7) {colonne B : les prédécesseurs\\de B sont H et R};
+\end{tikzpicture}
+\end{document}

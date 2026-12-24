@@ -1,0 +1,7 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[sommet] (A) at (0,0) {A}; \node[sommet] (B) at (3,0) {B}; \node[sommet] (C) at (3,2.6) {C}; \node[sommet] (D) at (0,2.6) {D};
+\draw[arc] (A)--(B); \draw[arc] (A)--(C); \draw[arc] (A)--(D); \draw[arc] (B)--(C); \draw[arc] (B)--(D); \draw[arc] (D)--(C);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[sommet] (E) at (0,0) {E};
+\node[sommet] (A) at (2.2,0) {A};
+\node[sommet] (B) at (4.4,1.2) {B};
+\node[sommet] (C) at (4.4,-1.2) {C};
+\node[sommet] (D) at (6.6,0) {D};
+\draw[lien] (E)--(A) (A)--(B) (A)--(C) (B)--(C) (B)--(D) (C)--(D);
+\end{tikzpicture}
+\end{document}

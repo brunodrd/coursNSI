@@ -1,0 +1,8 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[sommet] (a) at (0,0) {1}; \node[sommet] (b) at (2,0) {2}; \draw[lien] (a)--(b);
+\begin{scope}[xshift=4cm]\node[sommet] (a) at (0,0) {1}; \node[sommet] (b) at (2.2,0) {2}; \node[sommet] (c) at (1.1,1.9) {3}; \draw[lien] (a)--(b)--(c)--(a);\end{scope}
+\begin{scope}[xshift=8.2cm]\node[sommet] (a) at (0,0) {1}; \node[sommet] (b) at (2.2,0) {2}; \node[sommet] (c) at (2.2,2.2) {3}; \node[sommet] (d) at (0,2.2) {4}; \draw[lien] (a)--(b)--(c)--(d)--(a)--(c) (b)--(d);\end{scope}
+\end{tikzpicture}
+\end{document}

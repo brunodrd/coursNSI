@@ -1,0 +1,30 @@
+\input{pre.tex}
+\definecolor{ligneR}{HTML}{F0259C}
+\newcommand{\places}{\coordinate (r) at (2.9,5.9); \coordinate (b) at (2.3,4.1); \coordinate (c) at (0.45,2.4); \coordinate (h) at (2.35,1.9); \coordinate (p) at (0,0);}
+\tikzset{sens/.style={draw=trait, line width=1.1pt, -{Stealth[length=3mm]}}}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+% à gauche : la ligne 13
+\places
+\bus{ligneR}{(3.15,6.75)--(b)}
+\bus{ligneR}{(b)--(1.15,3.85)--(c)--(p)}
+\bus{ligneR}{(p)--(1.55,-0.1)--(h)--(b)}
+\draw[pale, ligneR, dashed, line width=3pt] (p)--(-0.75,-0.55);
+\foreach \x/\n in {r/R,b/B,c/C,h/H,p/P} \node[arret] at (\x) {\bfseries\small\n};
+\node[nomarret, right] at (3.3,5.85) {Église Ravine\\des Cabris};
+\node[nomarret, right] at (2.75,4.1) {Ch. B\oe uf};
+\node[nomarret, left] at (0.05,2.45) {Ch.\\Calogine};
+\node[nomarret, right] at (2.75,1.85) {55, ch. Toby\\les Hauts};
+\node[nomarret, below right] at (-0.1,-0.45) {Pharmacie Bois d'Olives};
+\draw[sens] (1.0,4.35) to[bend right=12] (0.2,3.3);
+\draw[sens] (2.35,0.35) to[bend right=8] (2.75,1.25);
+\node[numligne, fill=ligneR, text=white] at (2.05,6.4) {13};
+% à droite : le graphe, arrêts à la même place
+\begin{scope}[shift={(8.3,0)}]
+\places
+\foreach \x/\n in {r/R,b/B,c/C,h/H,p/P} \node[sommet] (\n) at (\x) {\n};
+\draw[arc] (R) to[bend right=22] (B); \draw[arc] (B) to[bend right=22] (R);
+\draw[arc] (B)--(C); \draw[arc] (C)--(P); \draw[arc] (P)--(H); \draw[arc] (H)--(B);
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+% ligne 4 : reste sur la ligne Paradis (voie du bas)
+\bus{ligneIV}{(3.2,7.2)--(2.45,5.1)--(0.9,4.9)--(-0.35,2.6)--(0.3,2.16)--(4.3,1.68)--(8.85,1.13)--(8.65,0.2)--(9.75,-1.6)}
+% ligne 13a : vient de P, monte au lycée par le giratoire
+\bus{ligneXIII}{(3.47,7.2)--(2.75,5.1)--(4.5,4.3)--(4.13,1.98)--(0.3,2.44)--(-0.7,1.1)}
+% ligne 3 : descend du lycée, prend la ligne Paradis vers l'est
+\bus{ligneIII}{(3.75,7.2)--(5.7,6.6)--(5.6,5.2)--(4.8,4.15)--(4.45,1.94)--(8.95,1.4)--(8.95,0.3)--(10.05,-1.5)}
+\draw[gray, thick, densely dashed] (4.3,1.83) circle (0.55);
+\node[note, below] at (4.3,1.25) {giratoire};
+\foreach \x/\y/\n in {3.45/7.2/R, 2.6/5.1/B, 4.65/4.15/L, 0.3/2.3/P, 8.85/1.27/E, 9.9/-1.55/M} \node[arret] at (\x,\y) {\bfseries\small\n};
+\node[nomarret, left] at (2.85,7.25) {Église Ravine\\des Cabris};
+\node[nomarret, left] at (2.1,5.6) {Ch. B\oe uf};
+\node[nomarret, right] at (5.05,4.1) {Lycée Bois d'Olives};
+\node[nomarret, below right] at (0.15,1.62) {Pharmacie\\Bois d'Olives};
+\node[nomarret, right] at (9.3,1.35) {Esther};
+\node[nomarret, right] at (10.3,-1.55) {Marché\\Couvert};
+\node[numligne, fill=ligneIII, text=white] at (5.68,6.0) {3};
+\node[numligne, fill=ligneIV] at (0.35,3.85) {4};
+\node[numligne, fill=ligneXIII, text=white] at (2.2,2.33) {13a};
+\node[numligne, fill=ligneIII, text=white] at (6.35,1.82) {3};
+\node[numligne, fill=ligneIV] at (6.95,1.25) {4};
+\end{tikzpicture}
+\end{document}
