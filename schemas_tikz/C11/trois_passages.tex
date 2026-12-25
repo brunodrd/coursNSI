@@ -1,0 +1,41 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ngg) at (0.00,-3.20) {D};
+\node[noeud] (ng) at (1.35,-1.60) {B};
+\node[noeud] (nr) at (2.70,0.00) {A};
+\node[noeud] (ndg) at (4.05,-3.20) {E};
+\node[noeud] (nd) at (5.40,-1.60) {C};
+\node[noeud] (ndd) at (6.75,-3.20) {F};
+\draw[br] (ng) -- (ngg);
+\draw[br] (nr) -- (ng);
+\draw[br] (nd) -- (ndg);
+\draw[br] (nr) -- (nd);
+\draw[br] (nd) -- (ndd);
+\draw[gray, thick, densely dashed, -{Stealth[length=2.5mm]}] plot[smooth, tension=.55] coordinates {(1.60,0.75) (2.04,0.00) (0.69,-1.60) (-0.66,-3.20) (0.00,-3.86) (0.66,-3.20) (1.35,-2.26) (2.01,-1.60) (2.70,-0.66) (4.74,-1.60) (3.39,-3.20) (4.05,-3.86) (4.71,-3.20) (5.40,-2.26) (6.09,-3.20) (6.75,-3.86) (7.41,-3.20) (7.00,-2.40) (6.06,-1.60) (5.65,-0.80) (3.36,0.00) (3.80,0.75)};
+\fill[trait] (2.04,0.00) circle (2.6pt);
+\fill[trait] (0.69,-1.60) circle (2.6pt);
+\fill[trait] (-0.66,-3.20) circle (2.6pt);
+\fill[vert] (-0.09,-3.95) rectangle ++(.18,.18);
+\fill[accent] (0.54,-3.29) -- ++(.24,0) -- ++(-.12,.22) -- cycle;
+\fill[vert] (1.26,-2.35) rectangle ++(.18,.18);
+\fill[accent] (1.89,-1.69) -- ++(.24,0) -- ++(-.12,.22) -- cycle;
+\fill[vert] (2.61,-0.75) rectangle ++(.18,.18);
+\fill[trait] (4.74,-1.60) circle (2.6pt);
+\fill[trait] (3.39,-3.20) circle (2.6pt);
+\fill[vert] (3.96,-3.95) rectangle ++(.18,.18);
+\fill[accent] (4.59,-3.29) -- ++(.24,0) -- ++(-.12,.22) -- cycle;
+\fill[vert] (5.31,-2.35) rectangle ++(.18,.18);
+\fill[trait] (6.09,-3.20) circle (2.6pt);
+\fill[vert] (6.66,-3.95) rectangle ++(.18,.18);
+\fill[accent] (7.29,-3.29) -- ++(.24,0) -- ++(-.12,.22) -- cycle;
+\fill[accent] (5.94,-1.69) -- ++(.24,0) -- ++(-.12,.22) -- cycle;
+\fill[accent] (3.24,-0.09) -- ++(.24,0) -- ++(-.12,.22) -- cycle;
+\node[note, anchor=east] at (1.55,0.75) {départ};
+\begin{scope}[shift={(-.9,-4.75)}]
+\fill[trait] (0,0) circle (2.6pt); \node[note, anchor=west] at (.15,0) {à gauche du nœud : \textbf{préfixe}};
+\fill[vert] (-.09,-.59) rectangle ++(.18,.18); \node[note, anchor=west] at (.15,-.5) {sous le nœud : \textbf{infixe}};
+\fill[accent] (-.12,-1.09) -- ++(.24,0) -- ++(-.12,.22) -- cycle; \node[note, anchor=west] at (.15,-1) {à droite du nœud : \textbf{suffixe}};
+\end{scope}
+\end{tikzpicture}
+\end{document}

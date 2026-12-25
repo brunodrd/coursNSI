@@ -1,0 +1,24 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[gris] (ngg) at (0.00,-2.70) {5};
+\node[chemin] (ng) at (1.00,-1.35) {10};
+\node[neuf] (ngdg) at (2.00,-4.05) {12};
+\node[chemin] (ngd) at (3.00,-2.70) {15};
+\node[chemin] (nr) at (4.00,0.00) {20};
+\node[gris] (ndg) at (5.00,-2.70) {21};
+\node[gris] (nd) at (6.00,-1.35) {25};
+\node[gris] (ndd) at (7.00,-2.70) {26};
+\draw[brg] (ng) -- (ngg);
+\draw[brc] (nr) -- (ng);
+\draw[brc] (ngd) -- (ngdg);
+\draw[brc] (ng) -- (ngd);
+\draw[brg] (nd) -- (ndg);
+\draw[brg] (nr) -- (nd);
+\draw[brg] (nd) -- (ndd);
+\node[note, text=accent, anchor=west] at (4.6,.25) {$12<20$ : à gauche};
+\node[note, text=accent, anchor=east] at (.35,-1.35) {$12>10$ : à droite};
+\node[note, text=accent, anchor=west] at (3.6,-3.5) {$12<15$ : à gauche};
+\node[note, text=vert, anchor=west] at (2.6,-4.2) {place vide : nouveau nœud};
+\end{tikzpicture}
+\end{document}

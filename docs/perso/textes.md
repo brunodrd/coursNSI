@@ -136,7 +136,7 @@ Pour compléter, la page [Vidéos](videos.md) propose des conférences sur des s
 
 **Ce qu'on y lit.** Un tas binaire est un arbre binaire **complet** où chaque nœud est plus grand que ses enfants. On le range dans un simple tableau, sans aucun pointeur. L'article décrit l'insertion (on ajoute à la fin, puis on fait **remonter** l'élément), le retrait du maximum (on le remplace par le dernier, que l'on fait **descendre**), et une construction en temps linéaire.
 
-**L'intérêt en NSI.** C'est l'implémentation classique de la **file de priorité**, et une belle application des [arbres binaires](../NSITerm/SD/C11C1b.md) : une opération coûte au plus la hauteur de l'arbre, soit environ $\log_2 n$. Il complète la [vidéo sur le tas](videos.md#tas), où l'on vérifie qu'un tableau est un tas.
+**L'intérêt en NSI.** C'est l'implémentation classique de la **file de priorité**, et une belle application des [arbres binaires](../NSITerm/SD/C11C1.md) : une opération coûte au plus la hauteur de l'arbre, soit environ $\log_2 n$. Il complète la [vidéo sur le tas](videos.md#tas), où l'on vérifie qu'un tableau est un tas.
 
 ??? info "Hors programme"
     Le tas, la file de priorité, le tri par tas et la construction en temps linéaire sont hors programme.

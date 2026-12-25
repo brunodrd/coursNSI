@@ -1,0 +1,21 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[gris] (ngg) at (0.00,-2.70) {5};
+\node[chemin] (ng) at (1.00,-1.35) {10};
+\node[chemin] (ngd) at (2.00,-2.70) {15};
+\node[chemin] (nr) at (3.00,0.00) {20};
+\node[gris] (ndg) at (4.00,-2.70) {21};
+\node[gris] (nd) at (5.00,-1.35) {25};
+\node[gris] (ndd) at (6.00,-2.70) {26};
+\draw[brg] (ng) -- (ngg);
+\draw[brc] (nr) -- (ng);
+\draw[brc] (ng) -- (ngd);
+\draw[brg] (nd) -- (ndg);
+\draw[brg] (nr) -- (nd);
+\draw[brg] (nd) -- (ndd);
+\node[note, text=accent, anchor=west] at (3.6,.25) {$15<20$ : à gauche};
+\node[note, text=accent, anchor=east] at (.35,-1.35) {$15>10$ : à droite};
+\node[note, text=accent] at (2,-3.4) {trouvé};
+\end{tikzpicture}
+\end{document}

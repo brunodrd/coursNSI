@@ -198,9 +198,11 @@ nav:
             - "✏️ Exercices: Recherche textuelle": NSITerm/ALGO/C10E3.md
 
         - "Chap. XI Arbres binaires":
-            - "📖 Cours 1: Structures arborescentes": NSITerm/SD/C11C1b.md
-            - "📖 Cours 2: ABR & Parcours": NSITerm/SD/C11C2.md
-            - "✏️ Exercices": NSITerm/SD/C11E1.md
+            - "📖 Cours: Arbres binaires": NSITerm/SD/C11C1.md
+            - "✏️ Exercices: Arbres binaires": NSITerm/SD/C11E1.md
+            - "📖 Cours: Arbres binaires de recherche": NSITerm/SD/C11C2.md
+            - "✏️ Exercices: Arbres binaires de recherche": NSITerm/SD/C11E2.md
+            - "💻 TP: Une hauteur raisonnable": NSITerm/SD/C11TP1.md
 
         - "Chap. XII Paradigmes de programmation":
             - "📖 Cours: Impératif, Fonctionnel & Objet": NSITerm/LP2/C12C1.md
@@ -332,6 +334,7 @@ plugins:
   # Anciennes URL de NSI1 (dossiers S4–S8 renommés C4–C7, décembre 2026)
   - redirects:
       redirect_maps:
+        'NSITerm/SD/C11C1b.md': 'NSITerm/SD/C11C1.md'
         'NSITerm/SD/C13E1b.md': 'NSITerm/SD/C13E1.md'
         'NSI1/C3/S3TP1.md': 'NSI1/C3/C3E1.md'
         'NSI1/S1/S1C1.md': 'NSI1/C2/C2C1.md'

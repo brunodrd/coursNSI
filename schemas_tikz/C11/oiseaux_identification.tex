@@ -1,0 +1,14 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+
+\node[quest] (r) at (0,0) {Est-ce un\\rapace ?};
+\node[rep] (a) at (-2.3,-1.9) {Papangue};
+\node[quest] (b) at (2.3,-1.9) {A-t-il deux longues\\plumes à la queue ?};
+\node[rep] (c) at (0,-3.9) {Paille-en-queue};
+\node[quest] (d) at (4.6,-3.9) {Vit-il seulement à\\la Roche Écrite ?};
+\node[rep] (e) at (2.6,-5.8) {Tuit-tuit};
+\node[rep] (f) at (6.6,-5.8) {Tec-tec};
+\foreach \x/\y/\t in {r/a/oui,r/b/non,b/c/oui,b/d/non,d/e/oui,d/f/non} \draw[br] (\x) -- node[etiq]{\t} (\y);
+\end{tikzpicture}
+\end{document}

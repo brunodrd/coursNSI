@@ -1,0 +1,11 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+
+\tikzset{dos/.style={quest, font=\sffamily\small\bfseries, minimum width=13mm, minimum height=7mm}}
+\node[dos] (r) at (2.6,0) {/};
+\node[dos] (e) at (.6,-1.5) {etc}; \node[dos] (h) at (4.6,-1.5) {home};
+\node[dos] (a) at (2.6,-3) {alice}; \node[dos] (b) at (4.6,-3) {bob}; \node[dos] (c) at (6.6,-3) {chloe};
+\foreach \x/\y in {r/e,r/h,h/a,h/b,h/c} \draw[br] (\x) -- (\y);
+\end{tikzpicture}
+\end{document}

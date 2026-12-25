@@ -1,0 +1,15 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ngg) at (0.00,-2.70) {5};
+\node[noeud] (ng) at (1.10,-1.35) {10};
+\node[chemin] (ngd) at (2.20,-2.70) {22};
+\node[noeud] (nr) at (3.30,0.00) {20};
+\node[noeud] (nd) at (4.40,-1.35) {25};
+\draw[br] (ng) -- (ngg);
+\draw[br] (nr) -- (ng);
+\draw[br] (ng) -- (ngd);
+\draw[br] (nr) -- (nd);
+\node[note, text=accent, anchor=west] at (3.0,-2.7) {22 est plus grand que 20,\\mais il est à gauche de 20};
+\end{tikzpicture}
+\end{document}

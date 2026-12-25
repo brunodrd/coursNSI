@@ -1,0 +1,33 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ugg) at (0.00,-2.70) {3};
+\node[noeud] (ug) at (0.80,-1.35) {7};
+\node[noeud] (ugd) at (1.60,-2.70) {9};
+\node[noeud] (ur) at (2.40,0.00) {12};
+\node[noeud] (ud) at (3.20,-1.35) {18};
+\node[noeud] (udd) at (4.00,-2.70) {21};
+\draw[br] (ug) -- (ugg);
+\draw[br] (ur) -- (ug);
+\draw[br] (ug) -- (ugd);
+\draw[br] (ur) -- (ud);
+\draw[br] (ud) -- (udd);
+\node[noeud] (vgg) at (5.60,-2.70) {3};
+\node[noeud] (vg) at (6.45,-1.35) {7};
+\node[noeud] (vgd) at (7.30,-2.70) {14};
+\node[noeud] (vr) at (8.15,0.00) {12};
+\node[noeud] (vd) at (9.00,-1.35) {18};
+\draw[br] (vg) -- (vgg);
+\draw[br] (vr) -- (vg);
+\draw[br] (vg) -- (vgd);
+\draw[br] (vr) -- (vd);
+\node[noeud] (wr) at (10.30,0.00) {12};
+\node[noeud] (wdg) at (11.15,-2.70) {15};
+\node[noeud] (wdgd) at (12.00,-4.05) {16};
+\node[noeud] (wd) at (12.85,-1.35) {18};
+\draw[br] (wd) -- (wdg);
+\draw[br] (wdg) -- (wdgd);
+\draw[br] (wr) -- (wd);
+\node[titre] at (2.0,-5.0) {Arbre 1};\node[titre] at (7.2,-5.0) {Arbre 2};\node[titre] at (11.5,-5.0) {Arbre 3};
+\end{tikzpicture}
+\end{document}

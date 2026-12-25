@@ -1,0 +1,15 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\tikzset{m/.style={quest, minimum width=37mm, minimum height=10mm}, f/.style={m, fill=refcol, draw=accent}}
+\node[f] (F) at (0,0) {\textbf{Espagne} 1 – 0 Argentine};
+\node[m] (S1) at (5.4,2.1) {France 0 – 2 \textbf{Espagne}};
+\node[m] (S2) at (5.4,-2.1) {Angleterre 1 – 2 \textbf{Argentine}};
+\node[m] (Q1) at (11,3.15) {\textbf{France} 2 – 0 Maroc};
+\node[m] (Q2) at (11,1.05) {\textbf{Espagne} 2 – 1 Belgique};
+\node[m] (Q3) at (11,-1.05) {Norvège 1 – 2 \textbf{Angleterre}};
+\node[m] (Q4) at (11,-3.15) {\textbf{Argentine} 3 – 1 Suisse};
+\foreach \x/\y in {F/S1,F/S2,S1/Q1,S1/Q2,S2/Q3,S2/Q4} \draw[br] (\x.east) -- (\y.west);
+\node[note] at (0,4.3) {finale}; \node[note] at (5.4,4.3) {demi-finales}; \node[note] at (11,4.3) {quarts de finale};
+\end{tikzpicture}
+\end{document}

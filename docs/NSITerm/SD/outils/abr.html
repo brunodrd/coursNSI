@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbre binaire de recherche, pas à pas</title>
+<style>
+  :root {
+    --valcol: #DCEBFA; --vertclair: #DFF2E3; --refcol: #FDEBD3;
+    --trait: #2B3A55; --accent: #C0392B; --vert: #1E8449; --gris: #EEEEEE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--trait); background: #fff; max-width: 980px; margin-inline: auto;
+  }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .sous-titre { margin: 0 0 14px; color: #555; font-size: .95rem; }
+  .barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .barre label { font-size: .9rem; }
+  input[type=text] { font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; padding: 5px 8px;
+    border: 1px solid #aab; border-radius: 4px; width: 15em; }
+  button {
+    font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--trait); background: #fff; color: var(--trait);
+  }
+  button.principal { background: var(--trait); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0b400; outline-offset: 1px; }
+  .grille { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 18px; }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } }
+  .scene { border: 1px solid #dde; border-radius: 8px; padding: 18px 14px 12px; min-height: 250px; }
+  .zone-tableau { position: relative; display: flex; gap: 0; justify-content: center; margin-top: 34px; }
+  .case { width: 54px; position: relative; text-align: center; }
+  .valeur {
+    height: 50px; line-height: 48px; font-size: 1.35rem; border: 2px solid var(--trait); margin-left: -2px;
+    background: var(--valcol); transition: background .25s, color .25s;
+  }
+  .case:first-child .valeur { margin-left: 0; }
+  .valeur.trie { background: var(--vertclair); }
+  .valeur.ancien { background: var(--gris); color: #999; }
+  .valeur.actif { background: var(--refcol); outline: 3px solid var(--accent); outline-offset: -3px; position: relative; z-index: 1; }
+  .indice { font-size: .78rem; color: #888; margin-top: 3px; }
+  .pointeur { position: absolute; top: -30px; left: 0; right: 0; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .85rem; font-weight: bold; }
+  .pointeur.i { color: var(--vert); }
+  .pointeur.j { color: var(--accent); }
+  .sous { display: flex; justify-content: center; gap: 22px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .cle { border: 2px solid var(--accent); background: var(--refcol); border-radius: 4px; padding: 6px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; min-width: 8.5em; text-align: center; }
+  .compteurs { font-size: .9rem; color: #555; }
+  .message { margin-top: 16px; padding: 10px 12px; background: #f6f8fb; border-left: 4px solid var(--trait);
+    border-radius: 3px; font-size: 1rem; line-height: 1.45; min-height: 3.2em; }
+  .message code, .legende code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #e9edf3; padding: 0 3px; border-radius: 3px; }
+  pre.code { margin: 0; padding: 10px 0; background: #fafafa; border: 1px solid #dde; border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.55; overflow-x: auto; }
+  pre.code span { display: block; padding: 0 10px; white-space: pre; }
+  pre.code span.courante { background: var(--refcol); box-shadow: inset 4px 0 0 var(--accent); }
+  pre.code .num { color: #999; display: inline; padding: 0; margin-right: 8px; }
+  .legende { font-size: .82rem; color: #555; margin-top: 10px; line-height: 1.6; }
+  .pastille { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--trait); vertical-align: -2px; margin-right: 4px; }
+  .controle { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .progression { font-size: .85rem; color: #666; margin-left: auto; }
+  .erreur { color: var(--accent); font-size: .9rem; }
+  select { font: inherit; padding: 5px 8px; border: 1px solid #aab; border-radius: 4px; background: #fff; color: var(--trait); }
+  svg { width: 100%; height: auto; max-height: 300px; display: block; }
+  .etat { margin-top: 10px; font-size: .95rem; line-height: 1.7; }
+  .etat .nom { display: inline-block; min-width: 11em; color: #555; }
+  .jeton { display: inline-block; min-width: 1.9em; text-align: center; border: 1.5px solid var(--trait); padding: 0 5px; margin-right: -1.5px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--valcol); }
+  .liste { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 32px; margin-top: 8px; font-size: .95rem; }
+  .liste .nom { min-width: 11.5em; color: #555; }
+  .jeton.vif { background: var(--refcol); border-color: var(--accent); }
+  .jeton.ok { background: var(--vertclair); }
+  .liste .jeton { margin-right: 0; border-radius: 4px; }
+  .resultat { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Arbre binaire de recherche, pas à pas</h1>
+<p class="sous-titre">Cours C11C2 – Construisez un arbre, puis suivez une recherche ou une insertion.</p>
+<form class="barre" id="saisie">
+  <label for="cles">Clés, dans l'ordre d'insertion :</label>
+  <input type="text" id="cles" value="20, 10, 25, 5, 15, 21, 26" autocomplete="off" style="width:19em">
+  <button type="submit">Construire l'arbre</button>
+  <button type="button" id="croissant">Mêmes clés, ordre croissant</button>
+  <button type="button" id="hasard">Au hasard</button>
+</form>
+<div class="barre">
+  <label for="cle">Clé :</label>
+  <input type="text" id="cle" value="12" autocomplete="off" inputmode="numeric" style="width:5em">
+  <button type="button" id="rechercher" class="principal">Rechercher</button>
+  <button type="button" id="inserer" class="principal">Insérer</button>
+  <span class="erreur" id="erreur" role="alert"></span>
+</div>
+<div class="grille">
+  <div>
+    <div class="scene">
+      <svg id="dessin" role="img" aria-label="Arbre binaire"></svg>
+      <div class="compteurs" id="compteurs"></div>
+      <div class="message" id="message" aria-live="polite"></div>
+    </div>
+    <div class="controle">
+      <button id="debut" title="Revenir au début">⏮ Début</button>
+      <button id="prec" title="Étape précédente (flèche gauche)">◀ Précédent</button>
+      <button id="suiv" class="principal" title="Étape suivante (flèche droite)">Suivant ▶</button>
+      <button id="auto">▶ Lecture</button>
+      <label for="vitesse" style="font-size:.85rem">vitesse</label>
+      <input id="vitesse" type="range" min="300" max="2000" step="100" value="1100" style="direction: rtl; width: 90px">
+      <span class="progression" id="progression"></span>
+    </div>
+  </div>
+  <div>
+    <pre class="code" id="code" aria-label="Programme Python"></pre>
+    <div class="legende">
+      <span class="pastille" style="background:#FDEBD3; border-color:#C0392B"></span>nœud examiné en dernier<br><span class="pastille" style="background:#FFF6CC; border-color:#8A6D00"></span>nœud déjà examiné<br><span class="pastille" style="background:#F0F0F0; border-color:#AAAAAA"></span>sous-arbre écarté, jamais examiné<br><span class="pastille" style="background:#DFF2E3; border-color:#1E8449"></span>nouveau nœud<br>
+    </div>
+  </div>
+</div>
+<script>
+const el = id => document.getElementById(id);
+const c = x => `<code>${x}</code>`;
+const N = (v, g = null, d = null) => ({ v, g, d });
+const echap = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let liste = [], pos = 0, minuteur = null, CODE = [];
+
+// Place les noeuds : l'abscisse est le rang infixe, donc la gauche et la droite se voient toujours.
+function placer(a) {
+  const t = []; let k = 0;
+  (function f(n, prof, pere) {
+    if (!n) return;
+    const e = { n, prof, pere };
+    f(n.g, prof + 1, e); e.x = k++; t.push(e); f(n.d, prof + 1, e);
+  })(a, 0, null);
+  return t;
+}
+const COUL = { base: ["#DCEBFA", "#2B3A55"], vif: ["#FDEBD3", "#C0392B"], attente: ["#FFF6CC", "#8A6D00"], ok: ["#DFF2E3", "#1E8449"], gris: ["#F0F0F0", "#AAAAAA"] };
+// etat(n) renvoie la clé de couleur d'un noeud ; note(n) un petit texte sous le noeud.
+function dessiner(a, etat, note) {
+  const t = placer(a), L = 58, H = 66, R = 19;
+  if (!t.length) { el("dessin").setAttribute("viewBox", "0 0 320 90"); el("dessin").innerHTML = '<text x="160" y="50" text-anchor="middle" font-size="16" fill="#666">arbre vide (None)</text>'; return; }
+  const X = e => 34 + e.x * L, Y = e => 26 + e.prof * H;
+  let s = "", b = "";
+  for (const e of t) {
+    const [fond, bord] = COUL[etat(e.n) || "base"];
+    if (e.pere) s += `<line x1="${X(e.pere)}" y1="${Y(e.pere)}" x2="${X(e)}" y2="${Y(e)}" stroke="${etat(e.n) === "gris" ? "#ccc" : "#2B3A55"}" stroke-width="1.6"/>`;
+    b += `<circle cx="${X(e)}" cy="${Y(e)}" r="${R}" fill="${fond}" stroke="${bord}" stroke-width="${etat(e.n) === "vif" ? 3 : 2}"/>`
+       + `<text x="${X(e)}" y="${Y(e) + 5}" text-anchor="middle" font-size="15" font-weight="bold" fill="${etat(e.n) === "gris" ? "#888" : "#2B3A55"}">${echap(e.n.v)}</text>`;
+    const m = note ? note(e.n) : "";
+    if (m) b += `<text x="${X(e)}" y="${Y(e) + R + 14}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449" stroke="#fff" stroke-width="3" paint-order="stroke">${echap(m)}</text>`;
+  }
+  const larg = Math.max(t.length * L + 12, 320), dec = (larg - t.length * L - 12) / 2;
+  el("dessin").setAttribute("viewBox", `${-dec} 0 ${larg} ${Math.max(...t.map(Y)) + 42}`);
+  el("dessin").innerHTML = s + b;
+}
+
+const RECH = ["def rechercher(a, cle):", "    if a is None:", "        return False", "    if cle == a.valeur:", "        return True", "    elif cle < a.valeur:",
+  "        return rechercher(a.gauche, cle)", "    else:", "        return rechercher(a.droit, cle)"];
+const INS = ["def inserer(a, cle):", "    if a is None:", "        return Noeud(cle)", "    if cle < a.valeur:", "        a.gauche = inserer(a.gauche, cle)",
+  "    elif cle > a.valeur:", "        a.droit = inserer(a.droit, cle)", "    return a"];
+let racine = null;
+const taille = a => a ? 1 + taille(a.g) + taille(a.d) : 0;
+const haut = a => a ? 1 + Math.max(haut(a.g), haut(a.d)) : 0;
+const contient = (a, x) => a ? a === x || contient(a.g, x) || contient(a.d, x) : false;
+function poser(a, k) { if (!a) return N(k); if (k < a.v) a.g = poser(a.g, k); else if (k > a.v) a.d = poser(a.d, k); return a; }
+const copie = a => a ? N(a.v, copie(a.g), copie(a.d)) : null;
+
+function etapes(cle, insertion) {
+  const r = [], chemin = [], perdus = [];
+  let a = racine = copie(racine), neuf = null;
+  const note = (lignes, msg, h) => r.push({ lignes, msg, arbre: h || racine, chemin: [...chemin], perdus: [...perdus], neuf });
+  note([1], `${insertion ? "Insertion" : "Recherche"} de ${cle}. On commence à la racine.`);
+  while (a) {
+    chemin.push(a);
+    if (!insertion && cle === a.v) { note([4, 5], `${cle} est égal à la clé du nœud : trouvé, la fonction renvoie ${c("True")}.`); return r; }
+    if (cle < a.v) { if (a.d) perdus.push(a.d); note(insertion ? [4, 5] : [6, 7], `${cle} < ${a.v} : on va à gauche.${a.d ? " Tout le sous-arbre droit est écarté." : ""}`); a = a.g; }
+    else if (cle > a.v) { if (a.g) perdus.push(a.g); note(insertion ? [6, 7] : [8, 9], `${cle} > ${a.v} : on va à droite.${a.g ? " Tout le sous-arbre gauche est écarté." : ""}`); a = a.d; }
+    else { note([8], `${cle} est déjà dans l'arbre : aucun des deux tests n'est vrai, on renvoie l'arbre sans le modifier.`); return r; }
+  }
+  if (!insertion) { note([2, 3], `La place est vide : ${cle} n'est pas dans l'arbre, la fonction renvoie ${c("False")}.`); return r; }
+  note([2], "La place est vide : c'est ici que la clé doit aller.");
+  const avant = racine; racine = poser(copie(avant), cle);
+  // on repère les noeuds du nouvel arbre par leur clé
+  const val = chemin.map(n => n.v); let n = racine; const ch = [];
+  while (n.v !== cle) { ch.push(n); n = cle < n.v ? n.g : n.d; }
+  neuf = n;
+  r.push({ lignes: [3], msg: `On crée un nouveau nœud ${cle}. C'est une feuille.`, arbre: racine, chemin: ch, perdus: [], neuf });
+  if (ch.length) r.push({ lignes: [ cle < val[val.length - 1] ? 5 : 7, 8 ], msg: `L'appel sur ${val[val.length - 1]} rattache ce nœud, puis chaque appel en attente renvoie son arbre. L'insertion est terminée.`, arbre: racine, chemin: ch, perdus: [], neuf });
+  return r;
+}
+function montrer(e) {
+  const fin = e.chemin[e.chemin.length - 1];
+  dessiner(e.arbre, n => n === e.neuf ? "ok" : n === fin ? "vif" : e.chemin.includes(n) ? "attente" : e.perdus.some(p => contient(p, n)) ? "gris" : "base", null);
+  const t = taille(e.arbre);
+  el("compteurs").innerHTML = `Nœuds examinés : <b>${e.chemin.length}</b> – taille : <b>${t}</b> – hauteur : <b>${haut(e.arbre)}</b> (hauteur minimale possible pour cette taille : ${t ? t.toString(2).length : 0})`;
+}
+function repos(msg) { arreter(); liste = [{ lignes: [], msg, arbre: racine, chemin: [], perdus: [], neuf: null }]; pos = 0; afficher(); }
+function construire() {
+  const mots = el("cles").value.split(/[\s,;]+/).filter(x => x);
+  if (mots.length > 15 || !mots.every(x => /^-?\d{1,3}$/.test(x))) { el("erreur").textContent = "Saisir au plus 15 entiers de 3 chiffres au plus, séparés par des virgules."; return; }
+  el("erreur").textContent = "";
+  racine = null; for (const m of mots) racine = poser(racine, Number(m));
+  repos(racine ? "Arbre construit en insérant les clés de gauche à droite. Choisir une clé, puis « Rechercher » ou « Insérer »." : "L'arbre est vide. Choisir une clé et l'insérer.");
+}
+function lancer(insertion) {
+  const x = el("cle").value.trim();
+  if (!/^-?\d{1,3}$/.test(x)) { el("erreur").textContent = "Saisir une clé entière de 3 chiffres au plus."; return; }
+  if (insertion && taille(racine) >= 20) { el("erreur").textContent = "Le dessin est limité à 20 nœuds."; return; }
+  el("erreur").textContent = ""; arreter();
+  CODE = insertion ? INS : RECH; liste = etapes(Number(x), insertion); pos = 0; afficher();
+}
+el("saisie").onsubmit = ev => { ev.preventDefault(); construire(); };
+el("croissant").onclick = () => { el("cles").value = el("cles").value.split(/[\s,;]+/).filter(x => x).map(Number).sort((x, y) => x - y).join(", "); construire(); };
+el("hasard").onclick = () => { const s = new Set(); while (s.size < 10) s.add(1 + Math.floor(Math.random() * 99)); el("cles").value = [...s].join(", "); construire(); };
+el("rechercher").onclick = () => lancer(false);
+el("inserer").onclick = () => lancer(true);
+el("cle").onkeydown = ev => { if (ev.key === "Enter") lancer(false); };
+function demarrer() { CODE = RECH; construire(); }
+
+function afficher() {
+  const e = liste[pos];
+  montrer(e);
+  el("message").innerHTML = e.msg;
+  el("code").innerHTML = CODE.map((l, k) =>
+    `<span class="${e.lignes.includes(k + 1) ? "courante" : ""}"><span class="num">${String(k + 1).padStart(2, " ")}</span>${echap(l) || " "}</span>`).join("");
+  el("progression").textContent = `étape ${pos + 1} / ${liste.length}`;
+  el("prec").disabled = el("debut").disabled = pos === 0;
+  el("suiv").disabled = pos === liste.length - 1;
+  if (pos === liste.length - 1) arreter();
+}
+function arreter() { clearInterval(minuteur); minuteur = null; el("auto").textContent = "▶ Lecture"; }
+el("suiv").onclick = () => { if (pos < liste.length - 1) { pos++; afficher(); } };
+el("prec").onclick = () => { arreter(); if (pos > 0) { pos--; afficher(); } };
+el("debut").onclick = () => { arreter(); pos = 0; afficher(); };
+el("auto").onclick = () => {
+  if (minuteur) { arreter(); return; }
+  if (pos === liste.length - 1) pos = 0;
+  el("auto").textContent = "⏸ Pause";
+  minuteur = setInterval(() => { if (pos < liste.length - 1) { pos++; afficher(); } else arreter(); }, +el("vitesse").value);
+};
+el("vitesse").oninput = () => { if (minuteur) { arreter(); el("auto").click(); } };
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return;
+  if (ev.key === "ArrowRight") el("suiv").click();
+  if (ev.key === "ArrowLeft") el("prec").click();
+});
+demarrer();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ngg) at (0.00,-2.70) {5};
+\node[noeud] (ng) at (1.00,-1.35) {10};
+\node[noeud] (ngd) at (2.00,-2.70) {15};
+\node[noeud] (nr) at (3.00,0.00) {20};
+\node[noeud] (ndg) at (4.00,-2.70) {21};
+\node[noeud] (nd) at (5.00,-1.35) {25};
+\node[noeud] (ndd) at (6.00,-2.70) {26};
+\draw[br] (ng) -- (ngg);
+\draw[br] (nr) -- (ng);
+\draw[br] (ng) -- (ngd);
+\draw[br] (nd) -- (ndg);
+\draw[br] (nr) -- (nd);
+\draw[br] (nd) -- (ndd);
+\begin{scope}[on background layer]
+\node[cadre, fit=(ng)(ngg)(ngd), inner sep=6pt] (G) {}; \node[cadre, fit=(nd)(ndg)(ndd), inner sep=6pt] (D) {};
+\end{scope}
+\node[note, below=1mm of G] {clés plus petites\\que 20}; \node[note, below=1mm of D] {clés plus grandes\\que 20};
+\end{tikzpicture}
+\end{document}

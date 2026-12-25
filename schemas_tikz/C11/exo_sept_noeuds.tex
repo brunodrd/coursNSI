@@ -1,0 +1,18 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ngg) at (0.00,-2.70) {D};
+\node[noeud] (nggd) at (1.05,-4.05) {G};
+\node[noeud] (ng) at (2.10,-1.35) {B};
+\node[noeud] (ngd) at (3.15,-2.70) {E};
+\node[noeud] (nr) at (4.20,0.00) {A};
+\node[noeud] (ndg) at (5.25,-2.70) {F};
+\node[noeud] (nd) at (6.30,-1.35) {C};
+\draw[br] (ng) -- (ngg);
+\draw[br] (ngg) -- (nggd);
+\draw[br] (nr) -- (ng);
+\draw[br] (ng) -- (ngd);
+\draw[br] (nd) -- (ndg);
+\draw[br] (nr) -- (nd);
+\end{tikzpicture}
+\end{document}

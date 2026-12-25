@@ -138,8 +138,8 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 | Listes, piles, files : structures linéaires. Dictionnaires, index et clé. | Distinguer des structures par le jeu des méthodes qui les caractérisent. | [IV, cours](NSITerm/SD/C2C1.md), [VI, listes](NSITerm/SD/C6C1.md) |
 |  | Choisir une structure de données adaptée à la situation à modéliser. | [VI, listes](NSITerm/SD/C6C1.md), [VI, dictionnaires](NSITerm/SD/C6C2b.md) |
 |  | Distinguer la recherche d'une valeur dans une liste et dans un dictionnaire. | [VI, dictionnaires](NSITerm/SD/C6C2b.md) |
-| Arbres : structures hiérarchiques. Arbres binaires : nœuds, racines, feuilles, sous-arbres gauches, sous-arbres droits. | Identifier des situations nécessitant une structure de données arborescente. | [XI, cours 1](NSITerm/SD/C11C1b.md) |
-|  | Évaluer quelques mesures des arbres binaires (taille, encadrement de la hauteur, etc.). | [XI, cours 1](NSITerm/SD/C11C1b.md) |
+| Arbres : structures hiérarchiques. Arbres binaires : nœuds, racines, feuilles, sous-arbres gauches, sous-arbres droits. | Identifier des situations nécessitant une structure de données arborescente. | [XI, cours 1](NSITerm/SD/C11C1.md) |
+|  | Évaluer quelques mesures des arbres binaires (taille, encadrement de la hauteur, etc.). | [XI, cours 1](NSITerm/SD/C11C1.md) |
 | Graphes : structures relationnelles. Sommets, arcs, arêtes, graphes orientés ou non orientés. | Modéliser des situations sous forme de graphes. | [XIII, cours](NSITerm/SD/C13C1.md) |
 |  | Écrire les implémentations correspondantes d'un graphe : matrice d'adjacence, liste de successeurs/de prédécesseurs. | [XIII, cours](NSITerm/SD/C13C1.md) |
 |  | Passer d'une représentation à une autre. | [XIII, cours](NSITerm/SD/C13C1.md) |
@@ -187,8 +187,8 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 
 | Contenus | Capacités attendues | Dans le cours |
 |:--|:--|:--|
-| Algorithmes sur les arbres binaires et sur les arbres binaires de recherche. | Calculer la taille et la hauteur d'un arbre. | [XI, cours 1](NSITerm/SD/C11C1b.md) |
-|  | Parcourir un arbre de différentes façons (ordres infixe, préfixe ou suffixe ; ordre en largeur d'abord). | [XI, cours 1](NSITerm/SD/C11C1b.md) |
+| Algorithmes sur les arbres binaires et sur les arbres binaires de recherche. | Calculer la taille et la hauteur d'un arbre. | [XI, cours 1](NSITerm/SD/C11C1.md) |
+|  | Parcourir un arbre de différentes façons (ordres infixe, préfixe ou suffixe ; ordre en largeur d'abord). | [XI, cours 1](NSITerm/SD/C11C1.md) |
 |  | Rechercher une clé dans un arbre de recherche, insérer une clé. | [XI, cours 2](NSITerm/SD/C11C2.md) |
 | Algorithmes sur les graphes. | Parcourir un graphe en profondeur d'abord, en largeur d'abord. | [X, Parcours de graphes](NSITerm/ALGO/C10C2.md) |
 |  | Repérer la présence d'un cycle dans un graphe. | [X, Parcours de graphes](NSITerm/ALGO/C10C2.md) |

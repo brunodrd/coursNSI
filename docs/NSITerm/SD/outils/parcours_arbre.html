@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours d'un arbre binaire, pas à pas</title>
+<style>
+  :root {
+    --valcol: #DCEBFA; --vertclair: #DFF2E3; --refcol: #FDEBD3;
+    --trait: #2B3A55; --accent: #C0392B; --vert: #1E8449; --gris: #EEEEEE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--trait); background: #fff; max-width: 1080px; margin-inline: auto;
+  }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .sous-titre { margin: 0 0 14px; color: #555; font-size: .95rem; }
+  .barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .barre label { font-size: .9rem; }
+  input[type=text] { font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; padding: 5px 8px;
+    border: 1px solid #aab; border-radius: 4px; width: 15em; }
+  button {
+    font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--trait); background: #fff; color: var(--trait);
+  }
+  button.principal { background: var(--trait); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0b400; outline-offset: 1px; }
+  .grille { display: grid; grid-template-columns: minmax(0, 1fr) 492px; gap: 18px; }
+  @media (max-width: 940px) { .grille { grid-template-columns: 1fr; } }
+  .scene { border: 1px solid #dde; border-radius: 8px; padding: 18px 14px 12px; min-height: 250px; }
+  .zone-tableau { position: relative; display: flex; gap: 0; justify-content: center; margin-top: 34px; }
+  .case { width: 54px; position: relative; text-align: center; }
+  .valeur {
+    height: 50px; line-height: 48px; font-size: 1.35rem; border: 2px solid var(--trait); margin-left: -2px;
+    background: var(--valcol); transition: background .25s, color .25s;
+  }
+  .case:first-child .valeur { margin-left: 0; }
+  .valeur.trie { background: var(--vertclair); }
+  .valeur.ancien { background: var(--gris); color: #999; }
+  .valeur.actif { background: var(--refcol); outline: 3px solid var(--accent); outline-offset: -3px; position: relative; z-index: 1; }
+  .indice { font-size: .78rem; color: #888; margin-top: 3px; }
+  .pointeur { position: absolute; top: -30px; left: 0; right: 0; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .85rem; font-weight: bold; }
+  .pointeur.i { color: var(--vert); }
+  .pointeur.j { color: var(--accent); }
+  .sous { display: flex; justify-content: center; gap: 22px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .cle { border: 2px solid var(--accent); background: var(--refcol); border-radius: 4px; padding: 6px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; min-width: 8.5em; text-align: center; }
+  .compteurs { font-size: .9rem; color: #555; }
+  .message { margin-top: 16px; padding: 10px 12px; background: #f6f8fb; border-left: 4px solid var(--trait);
+    border-radius: 3px; font-size: 1rem; line-height: 1.45; min-height: 3.2em; }
+  .message code, .legende code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #e9edf3; padding: 0 3px; border-radius: 3px; }
+  pre.code { margin: 0; padding: 10px 0; background: #fafafa; border: 1px solid #dde; border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.6; overflow-x: auto; }
+  pre.code span { display: block; padding: 0 10px; white-space: pre; }
+  pre.code span.courante { background: var(--refcol); box-shadow: inset 4px 0 0 var(--accent); }
+  pre.code .num { color: #999; display: inline; padding: 0; margin-right: 8px; }
+  .legende { font-size: .82rem; color: #555; margin-top: 10px; line-height: 1.6; }
+  .pastille { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--trait); vertical-align: -2px; margin-right: 4px; }
+  .controle { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .progression { font-size: .85rem; color: #666; margin-left: auto; }
+  .erreur { color: var(--accent); font-size: .9rem; }
+  select { font: inherit; padding: 5px 8px; border: 1px solid #aab; border-radius: 4px; background: #fff; color: var(--trait); }
+  svg { width: 100%; height: auto; max-height: 300px; display: block; }
+  .etat { margin-top: 10px; font-size: .95rem; line-height: 1.7; }
+  .etat .nom { display: inline-block; min-width: 11em; color: #555; }
+  .jeton { display: inline-block; min-width: 1.9em; text-align: center; border: 1.5px solid var(--trait); padding: 0 5px; margin-right: -1.5px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--valcol); }
+  .liste { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 32px; margin-top: 8px; font-size: .95rem; }
+  .liste .nom { min-width: 11.5em; color: #555; }
+  .jeton.vif { background: var(--refcol); border-color: var(--accent); }
+  .jeton.attend { background: #FFF6CC; border-color: #8A6D00; }
+  .jeton.ok { background: var(--vertclair); }
+  .liste .jeton { margin-right: 0; border-radius: 4px; }
+  .resultat { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Parcours d'un arbre binaire, pas à pas</h1>
+<p class="sous-titre">Cours C11C1 – Choisissez un arbre et un parcours, puis avancez étape par étape.</p>
+<div class="barre">
+  <label for="arbre">Arbre :</label>
+  <select id="arbre"><option value="cours">l'arbre du cours</option><option value="sept">exercice 3 (sept nœuds)</option><option value="calcul">exercice 9 (un calcul)</option><option value="fil">un arbre filiforme</option></select>
+  <label for="parcours">Parcours :</label>
+  <select id="parcours"><option value="prefixe">préfixe</option><option value="infixe">infixe</option><option value="suffixe">suffixe</option><option value="largeur">en largeur</option></select>
+</div>
+<div class="grille">
+  <div>
+    <div class="scene">
+      <svg id="dessin" role="img" aria-label="Arbre binaire"></svg>
+      <div class="liste"><span class="nom" id="nomAttente"></span><span id="attente" class="liste" style="margin:0"></span></div>
+      <div class="liste"><span class="nom">Nœuds traités, dans l'ordre :</span><span id="traites" class="liste" style="margin:0"></span></div>
+      <div class="message" id="message" aria-live="polite"></div>
+    </div>
+    <div class="controle">
+      <button id="debut" title="Revenir au début">⏮ Début</button>
+      <button id="prec" title="Étape précédente (flèche gauche)">◀ Précédent</button>
+      <button id="suiv" class="principal" title="Étape suivante (flèche droite)">Suivant ▶</button>
+      <button id="auto">▶ Lecture</button>
+      <label for="vitesse" style="font-size:.85rem">vitesse</label>
+      <input id="vitesse" type="range" min="300" max="2000" step="100" value="1100" style="direction: rtl; width: 90px">
+      <span class="progression" id="progression"></span>
+    </div>
+  </div>
+  <div>
+    <pre class="code" id="code" aria-label="Programme Python"></pre>
+    <div class="legende">
+      <span class="pastille" style="background:#DCEBFA; border-color:#2B3A55"></span>pas encore rencontré<br><span class="pastille" style="background:#FDEBD3; border-color:#C0392B"></span>en cours<br><span class="pastille" style="background:#FFF6CC; border-color:#8A6D00"></span>en attente (appel commencé, ou nœud dans la file)<br><span class="pastille" style="background:#DFF2E3; border-color:#1E8449"></span>terminé ; en profondeur, la liste renvoyée est écrite sous le nœud<br>
+    </div>
+  </div>
+</div>
+<script>
+const el = id => document.getElementById(id);
+const c = x => `<code>${x}</code>`;
+const N = (v, g = null, d = null) => ({ v, g, d });
+const echap = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let liste = [], pos = 0, minuteur = null, CODE = [];
+
+// Place les noeuds : l'abscisse est le rang infixe, donc la gauche et la droite se voient toujours.
+function placer(a) {
+  const t = []; let k = 0;
+  (function f(n, prof, pere) {
+    if (!n) return;
+    const e = { n, prof, pere };
+    f(n.g, prof + 1, e); e.x = k++; t.push(e); f(n.d, prof + 1, e);
+  })(a, 0, null);
+  return t;
+}
+const COUL = { base: ["#DCEBFA", "#2B3A55"], vif: ["#FDEBD3", "#C0392B"], attente: ["#FFF6CC", "#8A6D00"], ok: ["#DFF2E3", "#1E8449"], gris: ["#F0F0F0", "#AAAAAA"] };
+// etat(n) renvoie la clé de couleur d'un noeud ; note(n) un petit texte sous le noeud.
+function dessiner(a, etat, note) {
+  const t = placer(a), L = 58, H = 66, R = 19;
+  if (!t.length) { el("dessin").setAttribute("viewBox", "0 0 320 90"); el("dessin").innerHTML = '<text x="160" y="50" text-anchor="middle" font-size="16" fill="#666">arbre vide (None)</text>'; return; }
+  const X = e => 34 + e.x * L, Y = e => 26 + e.prof * H;
+  let s = "", b = "";
+  for (const e of t) {
+    const [fond, bord] = COUL[etat(e.n) || "base"];
+    if (e.pere) s += `<line x1="${X(e.pere)}" y1="${Y(e.pere)}" x2="${X(e)}" y2="${Y(e)}" stroke="${etat(e.n) === "gris" ? "#ccc" : "#2B3A55"}" stroke-width="1.6"/>`;
+    b += `<circle cx="${X(e)}" cy="${Y(e)}" r="${R}" fill="${fond}" stroke="${bord}" stroke-width="${etat(e.n) === "vif" ? 3 : 2}"/>`
+       + `<text x="${X(e)}" y="${Y(e) + 5}" text-anchor="middle" font-size="15" font-weight="bold" fill="${etat(e.n) === "gris" ? "#888" : "#2B3A55"}">${echap(e.n.v)}</text>`;
+    const m = note ? note(e.n) : "";
+    if (m) b += `<text x="${X(e)}" y="${Y(e) + R + 14}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449" stroke="#fff" stroke-width="3" paint-order="stroke">${echap(m)}</text>`;
+  }
+  const larg = Math.max(t.length * L + 12, 320), dec = (larg - t.length * L - 12) / 2;
+  el("dessin").setAttribute("viewBox", `${-dec} 0 ${larg} ${Math.max(...t.map(Y)) + 42}`);
+  el("dessin").innerHTML = s + b;
+}
+
+const ARBRES = {
+  cours: N("A", N("B", N("D")), N("C", N("E"), N("F"))),
+  sept: N("A", N("B", N("D", null, N("G")), N("E")), N("C", N("F"))),
+  calcul: N("-", N("*", N("+", N(7), N(3)), N(4)), N("+", N(6), N(5))),
+  fil: N("A", N("B", null, N("C", N("D"))))
+};
+const LIGNE = { prefixe: "    return [a.valeur] + prefixe(a.gauche) + prefixe(a.droit)",
+  infixe: "    return infixe(a.gauche) + [a.valeur] + infixe(a.droit)",
+  suffixe: "    return suffixe(a.gauche) + suffixe(a.droit) + [a.valeur]" };
+const LARGEUR = ["def largeur(a):", "    resultat = []", "    en_attente = File()", "    if a is not None:", "        en_attente.enfiler(a)",
+  "    while not en_attente.est_vide():", "        n = en_attente.defiler()", "        resultat.append(n.valeur)", "        if n.gauche is not None:",
+  "            en_attente.enfiler(n.gauche)", "        if n.droit is not None:", "            en_attente.enfiler(n.droit)", "    return resultat"];
+const L = t => c("[" + t.map(x => echap(x)).join(", ") + "]");
+let arbre = null, mode = "prefixe";
+
+function etapesProfondeur(nom) {
+  const r = [], pile = [], rendu = new Map(), traites = [];
+  const note = (lignes, msg) => r.push({ lignes, msg, pile: [...pile], rendu: new Map(rendu), traites: [...traites] });
+  const cote = { g: "gauche", d: "droit" };
+  function f(n) {
+    pile.push(n);
+    note([1, 2], `Appel de ${c(nom)} sur le sous-arbre de racine ${echap(n.v)}. Il n'est pas vide.`);
+    const res = [];
+    const racine = () => { traites.push(n.v); res.push(n.v); note([4], `On traite la racine de ce sous-arbre : ${echap(n.v)}.`); };
+    const sous = k => {
+      if (!n[k]) { note([2, 3], `Le sous-arbre ${cote[k]} de ${echap(n.v)} est vide : l'appel renvoie ${c("[]")}.`); return; }
+      note([4], `On parcourt le sous-arbre ${cote[k]} de ${echap(n.v)}. L'appel sur ${echap(n.v)} est mis en attente.`);
+      const x = f(n[k]); res.push(...x);
+    };
+    if (nom === "prefixe") { racine(); sous("g"); sous("d"); }
+    if (nom === "infixe") { sous("g"); racine(); sous("d"); }
+    if (nom === "suffixe") { sous("g"); sous("d"); racine(); }
+    rendu.set(n, res); 
+    note([4], `L'appel sur ${echap(n.v)} se termine et renvoie ${L(res)}.`);
+    pile.pop();
+    return res;
+  }
+  note([], `Parcours en profondeur, ordre ${nom.replace("prefixe", "préfixe")}. La racine du sous-arbre est traitée ${ { prefixe: "avant ses deux sous-arbres", infixe: "entre ses deux sous-arbres", suffixe: "après ses deux sous-arbres" }[nom] }.`);
+  const res = f(arbre);
+  note([], `Parcours terminé : ${L(res)}.`);
+  return r;
+}
+function etapesLargeur() {
+  const r = [], file = [], traites = []; let n = null; const faits = new Set();
+  const note = (lignes, msg) => r.push({ lignes, msg, file: [...file], n, faits: new Set(faits), traites: [...traites] });
+  note([], "Parcours en largeur : niveau par niveau, avec une file.");
+  file.push(arbre); note([2, 3, 4, 5], `On enfile la racine, ${echap(arbre.v)}.`);
+  while (file.length) {
+    n = file.shift(); note([6, 7], `On défile ${echap(n.v)}, qui attend depuis le plus longtemps.`);
+    traites.push(n.v); faits.add(n); note([8], `On ajoute ${echap(n.v)} au résultat.`);
+    if (n.g) { file.push(n.g); note([9, 10], `On enfile le fils gauche de ${echap(n.v)} : ${echap(n.g.v)}.`); } else note([9], `${echap(n.v)} n'a pas de fils gauche.`);
+    if (n.d) { file.push(n.d); note([11, 12], `On enfile le fils droit de ${echap(n.v)} : ${echap(n.d.v)}.`); } else note([11], `${echap(n.v)} n'a pas de fils droit.`);
+  }
+  n = null; note([6, 13], `La file est vide : parcours terminé. Résultat : ${L(traites)}.`);
+  return r;
+}
+function montrer(e) {
+  if (mode === "largeur") {
+    dessiner(arbre, n => n === e.n ? "vif" : e.faits.has(n) ? "ok" : e.file.includes(n) ? "attente" : "base", null);
+    el("nomAttente").textContent = "File (tête à gauche) :";
+    el("attente").innerHTML = e.file.map(n => `<span class="jeton attend">${echap(n.v)}</span>`).join("") || "vide";
+  } else {
+    const h = e.pile[e.pile.length - 1];
+    dessiner(arbre, n => n === h ? "vif" : e.rendu.has(n) ? "ok" : e.pile.includes(n) ? "attente" : "base", n => e.rendu.has(n) && arbre !== n ? e.rendu.get(n).join(" ") : "");
+    el("nomAttente").textContent = "Appels en cours :";
+    el("attente").innerHTML = e.pile.map(n => `<span class="jeton ${n === h ? "vif" : "attend"}">${echap(n.v)}</span>`).join("") || "aucun";
+  }
+  el("traites").innerHTML = e.traites.map(v => `<span class="jeton ok">${echap(v)}</span>`).join("") || "aucun";
+}
+function demarrer() {
+  arreter();
+  arbre = ARBRES[el("arbre").value]; mode = el("parcours").value;
+  CODE = mode === "largeur" ? LARGEUR : [`def ${mode}(a):`, "    if a is None:", "        return []", LIGNE[mode]];
+  liste = mode === "largeur" ? etapesLargeur() : etapesProfondeur(mode);
+  pos = 0; afficher();
+}
+el("arbre").onchange = el("parcours").onchange = demarrer;
+
+function afficher() {
+  const e = liste[pos];
+  montrer(e);
+  el("message").innerHTML = e.msg;
+  el("code").innerHTML = CODE.map((l, k) =>
+    `<span class="${e.lignes.includes(k + 1) ? "courante" : ""}"><span class="num">${String(k + 1).padStart(2, " ")}</span>${echap(l) || " "}</span>`).join("");
+  el("progression").textContent = `étape ${pos + 1} / ${liste.length}`;
+  el("prec").disabled = el("debut").disabled = pos === 0;
+  el("suiv").disabled = pos === liste.length - 1;
+  if (pos === liste.length - 1) arreter();
+}
+function arreter() { clearInterval(minuteur); minuteur = null; el("auto").textContent = "▶ Lecture"; }
+el("suiv").onclick = () => { if (pos < liste.length - 1) { pos++; afficher(); } };
+el("prec").onclick = () => { arreter(); if (pos > 0) { pos--; afficher(); } };
+el("debut").onclick = () => { arreter(); pos = 0; afficher(); };
+el("auto").onclick = () => {
+  if (minuteur) { arreter(); return; }
+  if (pos === liste.length - 1) pos = 0;
+  el("auto").textContent = "⏸ Pause";
+  minuteur = setInterval(() => { if (pos < liste.length - 1) { pos++; afficher(); } else arreter(); }, +el("vitesse").value);
+};
+el("vitesse").oninput = () => { if (minuteur) { arreter(); el("auto").click(); } };
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return;
+  if (ev.key === "ArrowRight") el("suiv").click();
+  if (ev.key === "ArrowLeft") el("prec").click();
+});
+demarrer();
+</script>
+</body>
+</html>

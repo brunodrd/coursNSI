@@ -1,0 +1,27 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\begin{scope}[on background layer]
+\draw[refcol, line width=11mm, line cap=round] (2.29,-0.00) -- (2.31,-0.00);
+\draw[refcol, line width=11mm, line cap=round] (1.14,-1.35) -- (4.61,-1.35);
+\draw[refcol, line width=11mm, line cap=round] (-0.01,-2.70) -- (5.76,-2.70);
+\end{scope}
+\node[noeud] (ngg) at (0.00,-2.70) {D};
+\node[noeud] (ng) at (1.15,-1.35) {B};
+\node[noeud] (nr) at (2.30,0.00) {A};
+\node[noeud] (ndg) at (3.45,-2.70) {E};
+\node[noeud] (nd) at (4.60,-1.35) {C};
+\node[noeud] (ndd) at (5.75,-2.70) {F};
+\draw[br] (ng) -- (ngg);
+\draw[br] (nr) -- (ng);
+\draw[br] (nd) -- (ndg);
+\draw[br] (nr) -- (nd);
+\draw[br] (nd) -- (ndd);
+\node[numero, fill=white, draw=accent, circle, inner sep=1.2pt] at (2.72,0.40) {1};
+\node[numero, fill=white, draw=accent, circle, inner sep=1.2pt] at (1.57,-0.95) {2};
+\node[numero, fill=white, draw=accent, circle, inner sep=1.2pt] at (5.02,-0.95) {3};
+\node[numero, fill=white, draw=accent, circle, inner sep=1.2pt] at (0.42,-2.30) {4};
+\node[numero, fill=white, draw=accent, circle, inner sep=1.2pt] at (3.87,-2.30) {5};
+\node[numero, fill=white, draw=accent, circle, inner sep=1.2pt] at (6.17,-2.30) {6};
+\end{tikzpicture}
+\end{document}

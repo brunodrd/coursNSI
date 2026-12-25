@@ -1,0 +1,33 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ugg) at (0.00,-3.90) {5};
+\node[noeud] (ug) at (0.92,-2.55) {10};
+\node[noeud] (ugd) at (1.84,-3.90) {15};
+\node[noeud] (ur) at (2.76,-1.20) {20};
+\node[noeud] (udg) at (3.68,-3.90) {21};
+\node[noeud] (ud) at (4.60,-2.55) {25};
+\node[noeud] (udd) at (5.52,-3.90) {26};
+\draw[br] (ug) -- (ugg);
+\draw[br] (ur) -- (ug);
+\draw[br] (ug) -- (ugd);
+\draw[br] (ud) -- (udg);
+\draw[br] (ur) -- (ud);
+\draw[br] (ud) -- (udd);
+\node[noeud] (vr) at (7.00,0.00) {5};
+\node[noeud] (vd) at (7.85,-0.95) {10};
+\node[noeud] (vdd) at (8.70,-1.90) {15};
+\node[noeud] (vddd) at (9.55,-2.85) {20};
+\node[noeud] (vdddd) at (10.40,-3.80) {21};
+\node[noeud] (vddddd) at (11.25,-4.75) {25};
+\node[noeud] (vdddddd) at (12.10,-5.70) {26};
+\draw[br] (vr) -- (vd);
+\draw[br] (vd) -- (vdd);
+\draw[br] (vdd) -- (vddd);
+\draw[br] (vddd) -- (vdddd);
+\draw[br] (vdddd) -- (vddddd);
+\draw[br] (vddddd) -- (vdddddd);
+\node[note] at (2.76,-5.0) {ordre 20, 10, 25, 5, 15, 21, 26\\hauteur 3};
+\node[note] at (9.0,-6.75) {ordre croissant\\hauteur 7};
+\end{tikzpicture}
+\end{document}

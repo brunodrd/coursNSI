@@ -1,0 +1,20 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ngg) at (0.00,-2.70) {D};
+\node[noeud] (ng) at (1.15,-1.35) {B};
+\node[noeud] (nr) at (2.30,0.00) {A};
+\node[noeud] (ndg) at (3.45,-2.70) {E};
+\node[noeud] (nd) at (4.60,-1.35) {C};
+\node[noeud] (ndd) at (5.75,-2.70) {F};
+\draw[br] (ng) -- (ngg);
+\draw[br] (nr) -- (ng);
+\draw[br] (nd) -- (ndg);
+\draw[br] (nr) -- (nd);
+\draw[br] (nd) -- (ndd);
+\begin{scope}[on background layer]
+\node[cadre, fit=(ng)(ngg), inner sep=7pt] (G) {}; \node[cadre, fit=(nd)(ndg)(ndd), inner sep=7pt] (D) {};
+\end{scope}
+\node[note, below=1mm of G] {sous-arbre\\gauche de A}; \node[note, below=1mm of D] {sous-arbre\\droit de A};
+\end{tikzpicture}
+\end{document}

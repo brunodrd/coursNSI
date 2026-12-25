@@ -1,0 +1,30 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ngg) at (0.00,-2.70) {4};
+\node[noeud] (ng) at (0.95,-1.35) {2};
+\node[noeud] (ngd) at (1.90,-2.70) {5};
+\node[noeud] (nr) at (2.85,0.00) {1};
+\node[noeud] (ndggg) at (3.80,-5.40) {10};
+\node[noeud] (ndgg) at (4.75,-4.05) {8};
+\node[noeud] (ndggd) at (5.70,-5.40) {11};
+\node[noeud] (ndg) at (6.65,-2.70) {6};
+\node[noeud] (ndgdg) at (7.60,-5.40) {12};
+\node[noeud] (ndgd) at (8.55,-4.05) {9};
+\node[noeud] (ndgdd) at (9.50,-5.40) {13};
+\node[noeud] (nd) at (10.45,-1.35) {3};
+\node[noeud] (ndd) at (11.40,-2.70) {7};
+\draw[br] (ng) -- (ngg);
+\draw[br] (nr) -- (ng);
+\draw[br] (ng) -- (ngd);
+\draw[br] (ndgg) -- (ndggg);
+\draw[br] (ndg) -- (ndgg);
+\draw[br] (ndgg) -- (ndggd);
+\draw[br] (nd) -- (ndg);
+\draw[br] (ndgd) -- (ndgdg);
+\draw[br] (ndg) -- (ndgd);
+\draw[br] (ndgd) -- (ndgdd);
+\draw[br] (nr) -- (nd);
+\draw[br] (nd) -- (ndd);
+\end{tikzpicture}
+\end{document}

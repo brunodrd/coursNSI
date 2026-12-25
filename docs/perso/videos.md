@@ -81,7 +81,7 @@ Cette page s'adresse à celles et ceux qui ont envie d'**autre chose** que le co
 
 **Ce qu'on y voit.** Le cours part d'un type abstrait, la **file de priorité** : on y insère des éléments et on en retire toujours le plus grand. Il cherche ensuite une bonne implémentation et trouve le **tas**, un arbre binaire rangé dans un simple tableau, sans aucun pointeur. Un nouvel algorithme de tri en découle presque gratuitement.
 
-**L'intérêt en NSI.** C'est un exemple parfait de la démarche du programme : une interface d'abord, une implémentation ensuite. On y réutilise les [arbres binaires](../NSITerm/SD/C11C1b.md), leur hauteur et le logarithme, et on obtient un tri en $\mathcal{O}(n \log_2 n)$ qui, contrairement au [tri fusion](../NSITerm/ALGO/C10C1.md) habituel, travaille directement dans le tableau.
+**L'intérêt en NSI.** C'est un exemple parfait de la démarche du programme : une interface d'abord, une implémentation ensuite. On y réutilise les [arbres binaires](../NSITerm/SD/C11C1.md), leur hauteur et le logarithme, et on obtient un tri en $\mathcal{O}(n \log_2 n)$ qui, contrairement au [tri fusion](../NSITerm/ALGO/C10C1.md) habituel, travaille directement dans le tableau.
 
 ??? info "Hors programme"
     Ni la file de priorité, ni le tas, ni le tri par tas ne figurent au programme. Ce sont des classiques de première année après le bac.
@@ -129,7 +129,7 @@ Cette page s'adresse à celles et ceux qui ont envie d'**autre chose** que le co
 | [19:05](https://www.youtube.com/watch?v=fYlnfvKVDoM&t=1145s) | Comment une liste peut grandir sans tout recopier | [piles et files](../NSITerm/SD/C2C1.md) |
 | [24:32](https://www.youtube.com/watch?v=fYlnfvKVDoM&t=1472s) | Pourquoi la liste est « dangereuse » | coût des opérations d'une [file](../NSITerm/SD/C2C1.md) |
 | [26:53](https://www.youtube.com/watch?v=fYlnfvKVDoM&t=1613s) | Le dictionnaire : échanger de la place contre du temps | table de hachage, [cours C6C2b](../NSITerm/SD/C6C2b.md), section 2.2 |
-| [33:59](https://www.youtube.com/watch?v=fYlnfvKVDoM&t=2039s) | Où sont passés les listes chaînées et les arbres ? | [arbres binaires](../NSITerm/SD/C11C1b.md) |
+| [33:59](https://www.youtube.com/watch?v=fYlnfvKVDoM&t=2039s) | Où sont passés les listes chaînées et les arbres ? | [arbres binaires](../NSITerm/SD/C11C1.md) |
 
 **L'intérêt en NSI.** Le cours affirme que l'accès à `t[i]` se fait en temps constant, et qu'insérer en tête d'un tableau coûte cher. Ici, on voit **pourquoi**. À retenir aussi, sa méthode pour juger un algorithme : se demander ce qu'il coûte pour mille éléments, puis pour un million. Si le coût gagne deux fois plus de zéros que les données, il est quadratique.
 

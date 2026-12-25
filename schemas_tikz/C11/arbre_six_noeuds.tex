@@ -1,0 +1,21 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\draw[gray!45, densely dotted, thick] (-1,-0.00) -- (6.3,-0.00); \node[note, anchor=east] at (-1.1,-0.00) {niveau 1};
+\draw[gray!45, densely dotted, thick] (-1,-1.35) -- (6.3,-1.35); \node[note, anchor=east] at (-1.1,-1.35) {niveau 2};
+\draw[gray!45, densely dotted, thick] (-1,-2.70) -- (6.3,-2.70); \node[note, anchor=east] at (-1.1,-2.70) {niveau 3};
+\node[feuille] (ngg) at (0.00,-2.70) {D};
+\node[noeud] (ng) at (1.15,-1.35) {B};
+\node[noeud] (nr) at (2.30,0.00) {A};
+\node[feuille] (ndg) at (3.45,-2.70) {E};
+\node[noeud] (nd) at (4.60,-1.35) {C};
+\node[feuille] (ndd) at (5.75,-2.70) {F};
+\draw[br] (ng) -- (ngg);
+\draw[br] (nr) -- (ng);
+\draw[br] (nd) -- (ndg);
+\draw[br] (nr) -- (nd);
+\draw[br] (nd) -- (ndd);
+\node[titre, text=accent, anchor=west, fill=white] at (2.95,0.00) {racine};
+\node[titre, text=vert, anchor=west, fill=white] at (6.4,-2.7) {feuilles};
+\end{tikzpicture}
+\end{document}

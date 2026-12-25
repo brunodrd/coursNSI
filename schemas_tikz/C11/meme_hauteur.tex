@@ -1,0 +1,25 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[noeud] (ug) at (0.00,-1.35) {B};
+\node[noeud] (ugd) at (0.90,-2.70) {C};
+\node[noeud] (ur) at (1.80,0.00) {A};
+\draw[br] (ur) -- (ug);
+\draw[br] (ug) -- (ugd);
+\node[noeud] (vgg) at (5.00,-2.70) {D};
+\node[noeud] (vg) at (5.95,-1.35) {B};
+\node[noeud] (vgd) at (6.90,-2.70) {E};
+\node[noeud] (vr) at (7.85,0.00) {A};
+\node[noeud] (vdg) at (8.80,-2.70) {F};
+\node[noeud] (vd) at (9.75,-1.35) {C};
+\node[noeud] (vdd) at (10.70,-2.70) {G};
+\draw[br] (vg) -- (vgg);
+\draw[br] (vr) -- (vg);
+\draw[br] (vg) -- (vgd);
+\draw[br] (vd) -- (vdg);
+\draw[br] (vr) -- (vd);
+\draw[br] (vd) -- (vdd);
+\node[note] at (.9,-3.75) {arbre filiforme\\3 nœuds, hauteur 3};
+\node[note] at (7.85,-3.75) {tous les niveaux sont remplis\\$1+2+4=7$ nœuds, hauteur 3};
+\end{tikzpicture}
+\end{document}
