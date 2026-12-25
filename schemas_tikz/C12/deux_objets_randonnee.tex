@@ -1,0 +1,20 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\tikzset{meth/.style={draw=trait,thick,fill=vertclair,rounded corners=3pt,font=\ttfamily\small,minimum width=39mm,minimum height=7mm}}
+\foreach \X/\n/\N/\L in {0/littoral/Littoral/{[8, 12, 5, 9]},7.4/foret/Forêt/{[10, 6]}}{
+ \node[font=\ttfamily\bfseries,text=accent] (v) at (\X+2.5,1.35) {\n};
+ \draw[draw=trait,very thick,fill=valcol!45,rounded corners=5pt] (\X,.65) rectangle (\X+5,-3.55);
+ \draw[arc] (v) -- (\X+2.5,.68);
+ \node[titre] at (\X+2.5,.3) {objet Randonnee};
+ \node[anchor=west,font=\ttfamily\small] at (\X+.25,-.35) {nom};
+ \node[draw=trait,thick,fill=white,minimum width=29mm,minimum height=6.5mm,font=\ttfamily\small] at (\X+3.35,-.35) {"\N"};
+ \node[anchor=west,font=\ttfamily\small] at (\X+.25,-1.15) {\_etapes};
+ \node[draw=trait,thick,fill=white,minimum width=29mm,minimum height=6.5mm,font=\ttfamily\small] at (\X+3.35,-1.15) {\L};
+ \node[meth] at (\X+2.5,-2.1) {ajouter\_etape};
+ \node[meth] at (\X+2.5,-2.95) {distance\_totale};
+}
+\node[note] at (6.2,-.75) {état};
+\node[note] at (6.2,-2.52) {méthodes};
+\end{tikzpicture}
+\end{document}

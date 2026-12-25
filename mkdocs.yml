@@ -206,8 +206,9 @@ nav:
 
         - "Chap. XII Paradigmes de programmation":
             - "📖 Cours: Impératif, Fonctionnel & Objet": NSITerm/LP2/C12C1.md
-            - "✏️ Exercices - Série 1": NSITerm/LP2/C12E2.md
-            - "✏️ Exercices - Série 2": NSITerm/LP2/C12E1.md
+            - "✏️ Exercices 1: Reconnaître et choisir": NSITerm/LP2/C12E1.md
+            - "✏️ Exercices 2: Programmer": NSITerm/LP2/C12E2.md
+            - "💻 TP: Chronométrer un trail": NSITerm/LP2/C12TP1.md
 
         - "Chap. XIII Graphes":
             - "📖 Cours": NSITerm/SD/C13C1.md

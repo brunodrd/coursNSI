@@ -1,0 +1,12 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\foreach \v/\x [count=\i from 0] in {0/0,8/2.7,20/5.4,25/8.1,34/10.8}
+  \node[draw=trait,very thick,fill=valcol,minimum width=11mm,minimum height=9mm,font=\sffamily\bfseries] (b\i) at (\x,0) {\v};
+\foreach \a/\b/\d in {0/1/8,1/2/12,2/3/5,3/4/9}
+  \draw[pris] (b\a) -- node[above=1pt,font=\sffamily\small,text=accent]{+ \d} (b\b);
+\node[font=\ttfamily\bfseries,text=accent,anchor=east] at (-.8,0) {total};
+\node[note] at (0,-1) {avant\\la boucle};
+\foreach \x/\t in {2.7/tour 1,5.4/tour 2,8.1/tour 3,10.8/tour 4} \node[note] at (\x,-.8) {\t};
+\end{tikzpicture}
+\end{document}

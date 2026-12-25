@@ -1,0 +1,14 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\node[titre,anchor=west] at (-1.2,1.35) {Au début de l'appel};
+\node[titre,anchor=west] at (6.6,1.35) {Après \texttt{distances.sort()}};
+\foreach \X/\L/\c/\k in {0/{8,12,5,9}/valcol/a,7.8/{5,8,9,12}/refcol/b}{
+ \node[font=\ttfamily\bfseries,text=accent,anchor=east] (e\k) at (\X+.35,.45) {etapes};
+ \node[font=\ttfamily\bfseries,text=accent,anchor=east] (t\k) at (\X+.35,-.45) {distances};
+ \rangee{\X+1.9}{0}{\L}{\c}
+ \draw[arc] (e\k.east) -- (\X+1.85,.12);
+ \draw[arc] (t\k.east) -- (\X+1.85,-.12);
+}
+\end{tikzpicture}
+\end{document}

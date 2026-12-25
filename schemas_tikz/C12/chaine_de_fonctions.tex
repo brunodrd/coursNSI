@@ -1,0 +1,17 @@
+\input{pre.tex}
+\tikzset{fonc/.style={draw=trait,very thick,fill=vertclair,rounded corners=8pt,minimum height=11mm,align=center,font=\sffamily\small,inner sep=5pt}}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily]
+\newcommand{\suite}[4]{\foreach \v [count=\n from 0] in {#2} \node[draw=trait,thick,fill=#3,minimum width=#4,minimum height=8mm,inner sep=0pt,font=\sffamily] at ($(#1,0)+\n*(#4,0)$) {\v};}
+\suite{0}{8,12,5,9}{valcol}{7mm}
+\node[fonc] (f) at (4.1,0) {appliquer\\duree};
+\suite{6.4}{2.0,3.0,1.25,2.25}{valcol}{9.5mm}
+\node[fonc] (g) at (11.45,0) {additionner};
+\node[draw=trait,thick,fill=refcol,minimum width=9mm,minimum height=8mm,font=\sffamily\bfseries,inner sep=1pt] (r) at (13.9,0) {8.5};
+\draw[arc] (2.5,0) -- (f); \draw[arc] (f) -- (5.9,0);
+\draw[arc] (9.75,0) -- (g); \draw[arc] (g) -- (r);
+\node[note] at (1.05,-.85) {distances (km)};
+\node[note] at (7.8,-.85) {durées (h)};
+\node[note] at (13.75,-.85) {total (h)};
+\end{tikzpicture}
+\end{document}

@@ -179,8 +179,8 @@ Dans les tableaux de cette page, les deux premières colonnes sont recopiées **
 | Modularité. | Utiliser des API (Application Programming Interface) ou des bibliothèques. | [III, TP](NSITerm/LP2/C3TP1.md) |
 |  | Exploiter leur documentation. | [III, TP](NSITerm/LP2/C3TP1.md) |
 |  | Créer des modules simples et les documenter. | [III, activité](NSITerm/LP2/C3A1.md), [III, TP](NSITerm/LP2/C3TP1.md) |
-| Paradigmes de programmation. | Distinguer sur des exemples les paradigmes impératif, fonctionnel et objet. | [XII, cours](NSITerm/LP2/C12C1.md) |
-|  | Choisir le paradigme de programmation selon le champ d'application d'un programme. | [XII, cours](NSITerm/LP2/C12C1.md) |
+| Paradigmes de programmation. | Distinguer sur des exemples les paradigmes impératif, fonctionnel et objet. | [XII, cours](NSITerm/LP2/C12C1.md), [XII, TP](NSITerm/LP2/C12TP1.md) |
+|  | Choisir le paradigme de programmation selon le champ d'application d'un programme. | [XII, cours](NSITerm/LP2/C12C1.md), [XII, TP](NSITerm/LP2/C12TP1.md) |
 | Mise au point des programmes. Gestion des bugs. | Dans la pratique de la programmation, savoir répondre aux causes typiques de bugs : problèmes liés au typage, effets de bord non désirés, débordements dans les tableaux, instruction conditionnelle non exhaustive, choix des inégalités, comparaisons et calculs entre flottants, mauvais nommage des variables, etc. | [II, cours](NSITerm/LP2/C5C1.md) |
 
 ### Algorithmique
