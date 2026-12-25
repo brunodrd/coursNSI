@@ -35,7 +35,7 @@ Le **Chapitre XIII** de Terminale est entièrement réécrit autour d'un réseau
 2. **Des sens uniques bien réels :** la ligne 13 ne suit pas les mêmes rues à l'aller et au retour. Elle sert à comprendre les graphes orientés, les successeurs et les prédécesseurs.
 3. **Du code Python dans le cours :** les deux représentations, les fonctions pour passer de l'une à l'autre, et une classe `GrapheOriente`.
 4. **Une méthode pour choisir :** quand prendre une matrice, quand prendre des listes d'adjacence.
-5. **Dix exercices,** dont quatre sur papier comme à l'épreuve écrite, et deux prolongements ⭐ : un jeu de mots et une énigme de famille à Grand Anse.
+5. **Onze exercices,** dont quatre sur papier comme à l'épreuve écrite, un plan de bus perdu à retrouver à partir de six cartes, et deux prolongements ⭐ : un jeu de mots et une énigme de famille à Grand Anse.
 6. **Un nouveau TP :** construire par programme le graphe de 37 arrêts autour du lycée.
 
 ### 🎯 L'essentiel à retenir
