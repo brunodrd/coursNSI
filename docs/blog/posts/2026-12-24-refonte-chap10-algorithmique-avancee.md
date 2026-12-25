@@ -45,7 +45,7 @@ Le **Chapitre X** de Terminale est entièrement réécrit, et il ne se lit plus 
 5. **La programmation dynamique en quatre questions :** une méthode pour aborder un problème que l'on n'a jamais vu.
 6. **L'algorithme de Boyer-Moore :** pourquoi un mot long se trouve plus vite qu'un mot court, et comment sauter des lettres sans rien rater.
 7. **Des situations concrètes :** les retenues collinaires de La Plaine des Cafres, une alerte à la crue, un score de rugby, ou une recherche dans *Le Rouge et le Noir*.
-8. **Trente-quatre exercices,** répartis en quatre feuilles, dont six prolongements ⭐, et trois TP à faire sur Capytale.
+8. **Trente-six exercices,** répartis en quatre feuilles, dont huit prolongements ⭐, et trois TP à faire sur Capytale.
 
 ### 🎯 L'essentiel à retenir
 
