@@ -1,0 +1,30 @@
+\input{pre.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily,
+  eau/.style={draw=trait!55!cyan, line cap=round},
+  lab/.style={noeud, minimum size=6.5mm, font=\sffamily\small\bfseries}]
+\fill[valcol] (-5,0) -- (4.9,0) -- (4.9,-.9) -- (-5,-.9) -- cycle;
+\draw[trait, thick] (-5,0) -- (4.9,0);
+\node[titre] at (-3.4,-.45) {océan};
+\coordinate (m) at (0,0); \coordinate (a) at (0.1,1.7);
+\coordinate (b) at (-2.1,3.2); \coordinate (c) at (2.2,3.0); \coordinate (d) at (-3.3,4.9); \coordinate (h) at (1.5,4.8);
+\begin{scope}[line width=2pt]
+\draw[eau] (m) to[bend left=12] node[lab,pos=.55](A){A} (a);
+\draw[eau] (a) to[bend right=14] node[lab]{B} (b);
+\draw[eau] (a) to[bend left=14] node[lab]{C} (c);
+\draw[eau] (b) to[bend left=12] node[lab]{D} (d);
+\draw[eau] (b) to[bend right=14] node[lab]{E} (-1,5.6);
+\draw[eau] (d) to[bend left=12] node[lab]{F} (-4.6,6.6);
+\draw[eau] (d) to[bend right=12] node[lab]{G} (-2.4,6.8);
+\draw[eau] (c) to[bend left=12] node[lab]{H} (h);
+\draw[eau] (c) to[bend right=14] node[lab]{I} (4.2,5.0);
+\draw[eau] (h) to[bend left=12] node[lab]{J} (.6,6.7);
+\draw[eau] (h) to[bend right=12] node[lab]{K} (2.8,6.7);
+\end{scope}
+\foreach \p in {a,b,c,d,h} \fill[accent] (\p) circle (3pt);
+\draw[draw=trait!55!cyan,fill=white,thick] (-1,5.6) circle (2.5pt) (-4.6,6.6) circle (2.5pt) (-2.4,6.8) circle (2.5pt) (4.2,5.0) circle (2.5pt) (.6,6.7) circle (2.5pt) (2.8,6.7) circle (2.5pt);
+\node[note,anchor=west] at (.55,1.6) {confluence};
+\node[note,anchor=west] at (.2,.35) {embouchure};
+\node[note,anchor=west] at (2.95,6.7) {source};
+\end{tikzpicture}
+\end{document}

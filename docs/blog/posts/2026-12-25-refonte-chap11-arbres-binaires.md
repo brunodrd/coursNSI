@@ -37,7 +37,7 @@ Le **Chapitre XI** de Terminale est entièrement réécrit. Il part d'une fiche 
 2. **Des schémas à chaque étape,** où la gauche et la droite se distinguent toujours.
 3. **Deux simulateurs :** les [parcours d'un arbre](../../NSITerm/SD/outils/parcours_arbre.html) et la [recherche dans un ABR](../../NSITerm/SD/outils/abr.html), ligne par ligne.
 4. **Un vrai cours sur les arbres binaires de recherche :** chercher, insérer, et comprendre pourquoi la forme de l'arbre décide de la vitesse.
-5. **Vingt et un exercices,** dont neuf sur papier comme à l'épreuve écrite, des programmes faux à corriger et des prolongements ⭐.
+5. **Vingt-trois exercices,** dont neuf sur papier comme à l'épreuve écrite, des programmes faux à corriger et des prolongements ⭐.
 6. **Un nouveau TP :** ranger les 24 communes de La Réunion et trouver le meilleur ordre d'insertion.
 
 ### 🎯 L'essentiel à retenir
