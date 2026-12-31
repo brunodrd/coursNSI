@@ -149,3 +149,6 @@ ecrire("dossiers_en_arbre", r"""
 \foreach \x/\y in {r/e,r/h,h/a,h/b,h/c} \draw[br] (\x) -- (\y);
 """)
 ecrire("calcul_en_arbre", dessin(places(T("$\\times$", T("$+$", T(7), T(3)), T(4)), dx=1.1)))
+# --- C11E2, exercice 12 ---
+tunnel = T(140, T(125, T(148, T(132)), T(119, T(123), T(135))), T(110, T(127, None, T(98)), T(116)))
+ecrire("exo_tunnel_creux", dessin(places(tunnel, dx=1.05)))
